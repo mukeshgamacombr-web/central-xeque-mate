@@ -1,4 +1,4 @@
-"""Plano de Venda · versão da Rede Xeque-Mate · gerador do PDF (marca eXp, 1920x1080).
+"""Plano de Venda · versão da Rede Xeque-Mate · gerador do PDF (marca do corretor; sem ela, a eXp; 1920x1080).
 Base: gerador do Plano completo de venda. A oferta de cada corretor vem do bloco "oferta" do plano.json
 (preenchido a partir do oferta.md do corretor); nada da oferta fica fixo aqui.
 Uso: python3 gerador.py <pasta>   (a pasta tem regua.json, plano.json e as imagens citadas)
@@ -133,6 +133,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:#8A8898;text-und
 .note{position:absolute;left:128px;bottom:112px;width:1664px;font-size:24px;line-height:1.4}.spacer{flex:1}"""
 
 C = P['corretor']; I = P['imovel']
+CORES = C.get('cores') or {}
 RODAPE = f"{C['nome']} · {C.get('marca') or 'eXp Realty'} · Plano de Venda"
 EST = RODAPE   # um rodapé só em todo o plano
 FEM = I.get('genero') == 'f' or I['tipo'].split()[0].lower() in ('casa', 'chácara', 'chacara', 'cobertura', 'sala', 'loja', 'kitnet', 'fazenda', 'área')
@@ -283,7 +284,7 @@ cb_txt = (f'Começar em <b>{mil(caminho_b)}</b> por 30 dias, com a volta para {m
 page(hd('Resposta 2 · Por quanto vender · a decisão', RS_['titulo'] if RS_ else f'Lançar a {mil(LANC)} para receber cerca de {mil(FECH)}.') + regua_svg +
      f'<div class="g{min(len(cards), 4)}">' + ''.join(kpi(c[0], c[1], c[2], len(c) > 3 and c[3]).replace('class="c', 'class="kc c').replace(' style="padding:36px"', '') for c in cards) + '</div>' +
      ''.join(x.replace('class="bar', 'class="bar sl') for x in [bar('Por quê', RS_['porque']) if RS_ and RS_.get('porque') else '', bar('Outra opção', cb_txt) if cb_txt else '']),
-     f"Em azul, a faixa dos {n_regua} parecidos: {mil(faixa[0])} a {mil(faixa[1])}" + ("" if BRUTO else f", em {AREA} m²") + (" · preços pedidos, não é avaliação" if SO_FAIXA else " · estimativa"), 'tight')
+     (f"Em azul, a faixa dos {n_regua} parecidos:" if not CORES.get("escuro") else f"A barra mostra a faixa dos {n_regua} parecidos:") + f" {mil(faixa[0])} a {mil(faixa[1])}" + ("" if BRUTO else f", em {AREA} m²") + (" · preços pedidos, não é avaliação" if SO_FAIXA else " · estimativa"), 'tight')
 
 # ---- quanto tempo e quanto custa esperar (ritmo e fila da região)
 custo_txt = (f'Em um ano, são <b>{mil(rend12)}</b>. Para valer a pena esperar, ele teria que vender por <b>{mil(empate)}</b> daqui a um ano.')
@@ -436,6 +437,19 @@ for k, (body, foot, cls, logo) in enumerate(PAGES, 1):
     lg = f'<img class="logo" src="{img(P["fotos"]["logo"])}">' if logo else ''
     html.append(f'<section class="s {cls}">{lg}{body}<div class="foot"><p>{foot}</p>{"" if cls == "capa" else f"<p>{k}</p>"}</div></section>')
 out = '\n'.join(html) + '</body></html>'
+# Marca do corretor: com "corretor.cores" no plano.json (vindo do marca.md), troca a paleta eXp pela dele.
+# Sem o bloco, fica a paleta eXp (padrão, ou quando o corretor escolhe a eXp). O desenho é escuro: fundo = "escuro" dele.
+if CORES.get('escuro'):
+    def _rgb(h): h = h.lstrip('#'); return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    def _mist(a, b, f): return '#' + ''.join(f'{round(x + (y - x) * f):02X}' for x, y in zip(_rgb(a), _rgb(b)))
+    esc = CORES['escuro']; claro = CORES.get('claro_sobre_escuro') or '#FFFFFF'
+    dest = CORES.get('destaque_sobre_escuro') or CORES.get('destaque') or '#506CAA'
+    troca = {'#0C0F24': esc, '#31303F': _mist(esc, claro, .12), '#686672': _mist(esc, claro, .38),
+             '#506CAA': dest, '#D3DAE9': _mist(dest, claro, .7), '#EEEEEE': _mist(claro, esc, .06),
+             '#9FB6E8': _mist(dest, claro, .45), '#8FA6DA': _mist(dest, claro, .4), '#1A1D36': _mist(esc, claro, .06),
+             '#4A4960': _mist(esc, claro, .25), '#5A5970': _mist(esc, claro, .3), '#8A8898': _mist(esc, claro, .5)}
+    for de, para in troca.items():
+        out = re.sub(re.escape(de), para, out, flags=re.I)
 out = re.sub(r'(R|US)\$ ', r'\1$&nbsp;', out); out = re.sub(r'(\d) (mil|bi|mi|milhão|milhões)\b', r'\1&nbsp;\2', out)
 open(f'{D}/plano.html', 'w').write(out)
 

@@ -1,9 +1,12 @@
 ---
 name: comecar
-description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Chrome, Conector da Rede, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", /comecar ou /ajuda."
+description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", /comecar ou /ajuda."
 ---
 
 # Começar (Rede Xeque-Mate) · v0.4
+
+**Na jornada:** Base · passo 1 de 2 (a instalação, antes de tudo) · **Quem faz:** Gerente
+**A ronda sugere quando:** não sugere: é a instalação. O corretor chama ("começar", "ajuda"); "ligar as rondas" também é aqui.
 
 É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A skill ensina um passo, o corretor faz e responde "ok". A skill confere e só então passa para o próximo. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
 
@@ -134,7 +137,8 @@ Na conferência final, sempre nesta ordem e com estes nomes. Marcas: ✅ ligado 
 
 No modo ajuda, a seção Instalação mostra só o que não está ✅. A última linha diz "O resto está ligado." quando for verdade.
 
-## 6a. Ligar as rondas (obrigatório perguntar, depois da entrevista)
+## 6a. Ligar as rondas (só a pedido: "ligar as rondas")
+Quem pergunta das rondas é a `entrevista`, no fim (`entrega-e-qualidade.md`). Aqui só roda quando o corretor pede "ligar as rondas": quem instalou antes, quem recusou e mudou de ideia, ou quem desligou. Nunca pergunte das rondas por conta própria na instalação.
 Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado, e às 17h30, de segunda a sexta. Ela lê, prepara e cria cartões. Nada sai sem o seu ok. Posso ligar? Quer outro horário?"
 Com o sim:
 1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
@@ -147,7 +151,7 @@ Diga também: "Para ela ler o WhatsApp, deixe o computador ligado com o Xeque-Ma
 Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez.
 
 ## 6b. Configuração concluída
-Vale quando os obrigatórios estão ligados, a entrevista fechou e a 6a foi feita ou recusada. É o último passo da configuração: a `entrevista` manda este bloco no fim, e a `comecar` manda se o corretor digitar "começar" ou "terminei" com tudo pronto.
+Vale quando os obrigatórios estão ligados, a entrevista fechou e as rondas foram ligadas ou recusadas (a pergunta é da entrevista). É o último passo da configuração: a `entrevista` manda este bloco no fim, e a `comecar` manda se o corretor digitar "começar" ou "terminei" com tudo pronto.
 
 ```
 ✅ Configuração concluída.

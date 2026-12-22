@@ -58,7 +58,7 @@
    "fala": "Não custa nada. Toca no botão e me manda o *nome do prédio* no WhatsApp.",
    "tela": "cheio",
    "balao": {
-    "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+    "texto": "Quero saber quanto vale meu imóvel. O prédio é: Edifício Exemplo",
     "quando": "botão"
    }
   }

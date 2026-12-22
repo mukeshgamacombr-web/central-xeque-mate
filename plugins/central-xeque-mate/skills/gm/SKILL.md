@@ -1,6 +1,6 @@
 ---
 name: gm
-description: "O GM, gestor e mentor do corretor na Central Xeque-Mate, em personagem: cobra, analisa os lances e aponta a próxima jogada. Faz a ronda, que procura o trabalho e cria cartões para aprovar, e a revisão do fim de tarde. Monta o plano de atividades do mês. Use quando o corretor chamar o GM, pedir um plano, perguntar o que fazer para captar ou vender mais, digitar /gm, pedir rodada ou ronda, perguntar o que está no automático, pedir mentoria ou conselho, disser que está travado ou desanimado, ou outra skill passar para o mentor."
+description: "O GM, gestor e mentor do corretor na Central Xeque-Mate, em personagem: cobra, analisa os lances e aponta a próxima jogada. Faz a ronda, que procura o trabalho e cria cartões para aprovar, a revisão do fim de tarde e o plano de atividades do mês. Use quando o corretor chamar o GM, pedir o plano de atividades, perguntar o que fazer para captar ou vender mais, digitar /gm, pedir rodada ou ronda, perguntar o que está no automático, pedir mentoria ou conselho, disser que está travado ou desanimado, ou outra skill passar para o mentor."
 ---
 
 # gm (Rede Xeque-Mate)

@@ -1,6 +1,6 @@
 ---
 name: diligencia-da-captacao
-description: "Opcional: levanta as certidões do imóvel e dos vendedores, abre uma aba por certidão no Chrome com o que não é documento já preenchido, para você pôr o CPF e emitir, lê os PDFs e devolve o parecer de risco com semáforo. Use quando o corretor pedir diligência, certidões, \"ver se o imóvel tem problema\" ou digitar /diligencia-da-captacao."
+description: "Recomendada em toda captação e quase obrigatória na exclusividade: levanta as certidões do imóvel e dos vendedores, abre uma aba por certidão no Chrome com o que não é documento já preenchido, para você pôr o CPF e emitir, lê os PDFs e devolve o parecer de risco com semáforo. Use quando o corretor pedir diligência, certidões, \"ver se o imóvel tem problema\" ou digitar /diligencia-da-captacao."
 ---
 
 # diligencia-da-captacao (Rede Xeque-Mate)

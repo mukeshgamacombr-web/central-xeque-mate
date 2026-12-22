@@ -1,6 +1,6 @@
 ---
 name: pos-venda
-description: "Fecha a venda e vira relacionamento: Número da Chave, pasta final e lembretes de D+7, D+30, avaliação no Google e aniversário da compra, com as mensagens de cada um e o post de vendido. Use quando o corretor disser que entregou as chaves, pedir pós-venda, indicação, avaliação no Google ou digitar /pos-venda."
+description: "Fecha a venda e vira relacionamento: Número da Chave, pasta final e lembretes de D+7, D+30, avaliação no Google e aniversário da compra, com as mensagens até o D+30 e o texto do post de vendido (a arte sai no carrossel-do-imovel). Use quando o corretor disser que entregou as chaves, pedir pós-venda, indicação, avaliação no Google ou digitar /pos-venda."
 ---
 
 # pos-venda (Rede Xeque-Mate)

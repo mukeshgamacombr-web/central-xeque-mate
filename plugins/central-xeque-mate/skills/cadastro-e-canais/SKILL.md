@@ -1,6 +1,6 @@
 ---
 name: cadastro-e-canais
-description: "Coloca o imóvel captado no ar: Ficha do anúncio no Drive, cadastro e anúncio em rascunho no Nexus, primeiro atendimento no Xeque-Mate CRM e textos do portal, WhatsApp e grupos. Use quando as fotos estiverem prontas, em \"cadastra\", \"anuncia\", \"publiquei\", \"o preço mudou\" ou /cadastro-e-canais."
+description: "Coloca o imóvel captado no ar, sem anúncio pago: Ficha do anúncio no Drive, cadastro e anúncio em rascunho no Nexus, primeiro atendimento no Xeque-Mate CRM e textos do portal, do WhatsApp e dos grupos de corretores. Use quando as fotos estiverem prontas, em \"cadastra\", \"põe no portal\", \"manda nos grupos de corretores\", \"publiquei\", \"o preço mudou\" ou /cadastro-e-canais. Anúncio pago na Meta é do gestor-de-trafego-imoveis."
 ---
 
 # cadastro-e-canais (Rede Xeque-Mate)

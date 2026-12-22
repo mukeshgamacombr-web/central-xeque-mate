@@ -1,6 +1,6 @@
 ---
 name: tour-anuncio
-description: "Transforma vídeos de celular e drone de um imóvel num tour vertical para anúncio e geração de lead, com ficha completa (bairro, dormitórios, metragem, preço) e chamada para ação. Use quando o corretor quiser vender um imóvel com vídeo, pedir tour do imóvel, vídeo para anúncio ou criativo de anúncio."
+description: "Transforma vídeos de celular e drone de um imóvel num tour vertical para anúncio e geração de lead, com ficha completa (bairro, dormitórios, metragem, preço) e chamada para ação. Use quando o corretor quiser vender um imóvel com vídeo, pedir tour do imóvel, vídeo para anúncio ou criativo de anúncio, ou digitar /tour-anuncio."
 ---
 
 # tour-anuncio (Rede Xeque-Mate)

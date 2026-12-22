@@ -1,6 +1,6 @@
 ---
 name: levantada-de-mao
-description: "Levantada de mão para comprador: monta posts com imóveis de verdade para stories, status, grupos e Marketplace, e leva quem responde para o atendimento. Use em \"levantada de mão\", \"postar nos grupos\", \"anunciar no Marketplace\", \"quero achar comprador sem gastar\" ou /levantada-de-mao."
+description: "Levantada de mão para comprador: monta posts com imóveis de verdade para stories, status, grupos de compradores e Marketplace, e leva quem responde para o atendimento. Use em \"levantada de mão\", \"postar nos grupos de compradores\", \"anunciar no Marketplace\", \"quero achar comprador sem gastar\" ou /levantada-de-mao. Grupos de corretores são do cadastro-e-canais."
 ---
 
 # levantada-de-mao (Rede Xeque-Mate)

@@ -1,6 +1,6 @@
 ---
 name: reels-alcance
-description: "Transforma vídeos de celular e drone de um imóvel em Reels curtos de alcance (meme com áudio, esquete, ironia, vídeo cru, emocional, galeria), seguindo formatos que viralizaram, para ganhar views e seguidores. Use quando o corretor quiser aparecer, viralizar ou fazer meme ou Reel engraçado com um imóvel."
+description: "Transforma vídeos de celular e drone de um imóvel em Reels curtos de alcance (meme com áudio, esquete, ironia, vídeo cru, emocional, galeria), seguindo formatos que viralizaram, para ganhar views e seguidores. Use quando o corretor quiser aparecer, viralizar ou fazer meme ou Reel engraçado com um imóvel, ou digitar /reels-alcance."
 ---
 
 # reels-alcance (Rede Xeque-Mate)

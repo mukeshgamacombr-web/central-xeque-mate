@@ -1,6 +1,6 @@
 ---
 name: pasta-do-imovel
-description: "Depois da autorização assinada, cria a pasta padrão do imóvel no Drive, o pedido de arquivos ao proprietário, o cronograma e os lembretes da jornada, e confere o que já chegou. Use em \"captei\", \"autorização assinada\", \"abrir a pasta\", \"pedir os documentos\", \"o que falta do imóvel\" ou /pasta-do-imovel."
+description: "Logo depois da autorização de venda, cria a pasta padrão do imóvel no Drive, o pedido de arquivos ao proprietário, o cronograma e os lembretes da jornada, e confere o que já chegou. Use em \"captei\", \"abrir a pasta\", \"pedir os documentos\", \"o que falta do imóvel\" ou /pasta-do-imovel."
 ---
 
 # pasta-do-imovel (Rede Xeque-Mate)

@@ -1,6 +1,6 @@
 ---
 name: carrossel-do-imovel
-description: "Monta carrosséis 4:5 de um imóvel na marca do corretor, com as fotos reais, em 2 ou 3 versões com lógicas diferentes, para perfil ou anúncio, mais a legenda. Use quando o corretor pedir carrossel, post, artes ou cards de um imóvel, ou digitar /carrossel-do-imovel."
+description: "Monta carrosséis 4:5 de um imóvel específico na marca do corretor, com as fotos reais, em 2 ou 3 versões com lógicas diferentes, para perfil ou anúncio, mais a legenda. Faz também o post de vendido. Use quando o corretor pedir carrossel, artes, cards ou post de um imóvel (inclusive vendido), ou digitar /carrossel-do-imovel. Ideia de post sem imóvel é da conteudo-da-semana."
 ---
 
 # carrossel-do-imovel (Rede Xeque-Mate)

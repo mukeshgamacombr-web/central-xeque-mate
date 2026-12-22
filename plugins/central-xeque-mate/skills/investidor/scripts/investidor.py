@@ -180,7 +180,7 @@ def pagina(c, cab, linhas, notas, avisos, extra, base):
     foto = f'<img class=foto src="{embutir(m["foto"], base)}" alt="">' if m.get("foto") else ""
     logo = f'<img class=logo src="{embutir(m["logo"], base)}" alt="">' if m.get("logo") else ""
     nome = m.get("nome") or c.get("corretor", "")
-    linha_nome = " · ".join(e(x) for x in (nome, m.get("empresa", "eXp Realty") if nome else "", f"CRECI {m['creci']}" if m.get("creci") else "") if x)
+    linha_nome = " · ".join(e(x) for x in (nome, m.get("empresa", "eXp Realty") if nome else "") if x)  # sem CRECI: regra 22
     contato = " · ".join(e(x) for x in (m.get("telefone"), m.get("email"), m.get("instagram")) if x)
     aviso = f"<section class=aviso><b>Antes de ler a conta</b>{lista(avisos)}</section>" if avisos else ""
     frase = f"<p class=frase>{e(c['frase_cliente'])}</p>" if c.get("frase_cliente") else ""

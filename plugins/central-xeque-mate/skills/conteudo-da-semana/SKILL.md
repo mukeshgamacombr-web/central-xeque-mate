@@ -1,6 +1,6 @@
 ---
 name: conteudo-da-semana
-description: "Dá a ideia de conteúdo do dia e da semana para o corretor atrair proprietário e comprador, e escreve roteiro, legenda e carrossel na voz dele. Use em \"o que eu posto\", \"conteúdo da semana\", \"roteiro de vídeo\", \"ideia de post\" ou /conteudo-da-semana."
+description: "Dá a ideia de conteúdo do dia e da semana para o corretor atrair proprietário e comprador, e escreve roteiro, legenda e carrossel na voz dele. Use em \"o que eu posto\", \"conteúdo da semana\", \"roteiro de vídeo\", \"ideia de post\" ou /conteudo-da-semana. Post de um imóvel específico é do carrossel-do-imovel."
 ---
 
 # conteudo-da-semana (Rede Xeque-Mate)

@@ -1,6 +1,6 @@
 ---
 name: criativos-de-captacao
-description: "Faz os anúncios que trazem proprietário oferecendo uma visita e um estudo com o preço real: vídeos animados com a sua voz ou com você falando, artes, legendas e as mensagens do WhatsApp até a visita marcada. Use em \"anúncio para captar\", \"criativo de captação\", \"vídeo para captar\", \"preço real do apartamento\" ou /criativos-de-captacao."
+description: "Faz as peças do anúncio que traz proprietário oferecendo uma visita e um estudo com o preço real: vídeos animados com a sua voz ou com você falando, artes, legendas e as mensagens do WhatsApp até a visita marcada. Use em \"criativo de captação\", \"vídeo para captar\", \"artes para captar proprietário\", \"preço real do apartamento\" ou /criativos-de-captacao. A campanha na Meta, depois, é do gestor-de-trafego-imoveis."
 ---
 
 # criativos-de-captacao (Rede Xeque-Mate)

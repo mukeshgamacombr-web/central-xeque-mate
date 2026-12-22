@@ -1,6 +1,6 @@
 ---
 name: gestor-de-trafego-imoveis
-description: "Gestor de tráfego no Meta para imóveis: monta a campanha como rascunho pausado, para comprador de um imóvel ou captação de proprietários pelo WhatsApp, e propõe a resposta automática do anúncio. Faz o anúncio completo (artes, textos, formulário e campanha), impulsiona posts, revisa e investiga lead caro. Use em \"anúncio completo\", /anuncio-q3x, \"anunciar o imóvel\", \"captar por anúncio\", \"impulsionar\" ou \"revisar a Meta\"."
+description: "Gestor de tráfego no Meta para imóveis: monta a campanha paga como rascunho pausado, para comprador de um imóvel ou captação de proprietários pelo WhatsApp, e propõe a resposta automática do anúncio. Faz o anúncio completo (artes, textos, formulário e campanha), impulsiona posts, revisa e investiga lead caro. Use em \"anúncio pago\", \"campanha\", \"anúncio completo\", /anuncio-q3x, \"campanha de captação\", \"impulsionar\", \"revisar a Meta\" ou /gestor-de-trafego-imoveis. Os vídeos e artes do anúncio de captação são da criativos-de-captacao."
 ---
 
 # gestor-de-trafego-imoveis (Rede Xeque-Mate)
