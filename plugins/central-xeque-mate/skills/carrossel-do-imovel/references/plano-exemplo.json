@@ -22,7 +22,7 @@
      0.5
     ]
    },
-   "kicker": "Praia do Perequê · Porto Belo-SC",
+   "kicker": "Praia Exemplo · Cidade Exemplo-SC",
    "frase": "Um sábado inteiro sem tirar o carro da garagem.",
    "sombra": 0.88,
    "seta": true,
@@ -60,7 +60,7 @@
    "modelo": "revelacao",
    "kicker": "A ficha",
    "preco": "R$ 3.750.000",
-   "frase": "Praia do Perequê, Porto Belo-SC.",
+   "frase": "Praia Exemplo, Cidade Exemplo-SC.",
    "contador": true,
    "ficha": [
     {
@@ -92,7 +92,7 @@
     {
      "icone": "localizacao",
      "titulo": "Frente mar",
-     "sub": "Perequê · Porto Belo-SC"
+     "sub": "Praia Exemplo · SC"
     }
    ],
    "titulo_meta": "R$ 3.750.000 · a ficha"
@@ -118,14 +118,14 @@
   {
    "modelo": "fechamento-lead",
    "foto": "fotos/2-piscina.jpg",
-   "kicker": "Residencial Cadenza",
+   "kicker": "Residencial Exemplo",
    "preco": "R$ 3.750.000",
    "condicao": "Mobiliado, porteira fechada.",
-   "cta": "COMENTE CADENZA",
+   "cta": "COMENTE EXEMPLO",
    "cta_sub": "Mando a ficha completa e as fotos no direct. Ou toque em Saiba mais.",
    "contador": true,
    "extras_claro": true,
-   "titulo_meta": "Comente CADENZA"
+   "titulo_meta": "Comente EXEMPLO"
   }
  ],
  "destino": "perfil",
@@ -139,7 +139,7 @@
      0.35
     ]
    },
-   "kicker": "Praia do Perequê · Porto Belo-SC",
+   "kicker": "Praia Exemplo · Cidade Exemplo-SC",
    "frase": "Frente mar, mobiliado e pronto para morar.",
    "chip": "R$ 3.750.000",
    "seta": true,
