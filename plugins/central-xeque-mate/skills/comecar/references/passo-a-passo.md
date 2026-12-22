@@ -12,12 +12,13 @@ Não é a skill que manda isso: ela ainda não existe na conta. É o WhatsApp qu
 
 ```
 Oi, [nome]! Sua Central Xeque-Mate está pronta para instalar.
-Antes, 3 coisas rápidas:
+Antes, 5 passos rápidos:
 1. Assine o Claude Pro em claude.ai, em Configurações > Cobrança.
 2. No Claude, clique em Projetos > Novo projeto. Dê o nome Central Xeque-Mate.
-3. No Claude, vá em Personalizar > Plugins > Adicionar marketplace e cole: https://github.com/mukeshgamacombr-web/central-xeque-mate. Instale o central-xeque-mate e ligue a sincronização automática. As atualizações chegam sozinhas.
+3. No Claude, clique no seu nome > Configurações > Capacidades e ligue "Execução de código e criação de arquivos".
+4. Na barra do lado, clique em Plugins (em telas antigas, Personalizar) > Adicionar > Adicionar marketplace > Adicionar de um repositório. Cole: https://github.com/mukeshgamacombr-web/central-xeque-mate. Na aba Descobrir, adicione o central-xeque-mate. Se aparecer sincronização automática, ligue.
    Já subiu o arquivo .zip antes? Remova esse plugin antes, para não ficar em dobro.
-4. Embaixo da caixa de mensagem, escolha o modelo Sonnet.
+5. Embaixo da caixa de mensagem, escolha o modelo Sonnet.
 Pronto? Abra uma conversa dentro do Projeto e digite: começar.
 Daí em diante eu te guio no próprio Claude.
 ```
@@ -54,7 +55,7 @@ Porquê: é dele que vêm as skills e os modelos da Rede, sempre atualizados.
 1. Abra https://claude.ai/customize/connectors.
 2. Clique em + Adicionar e depois em Adicionar conector personalizado.
 3. Nome: Rede Xeque-Mate. Endereço: https://conector-rede.zapcrm.workers.dev/mcp
-4. Clique em Adicionar e depois em Conectar.
+4. Clique em Continuar, depois em Adicionar e em Conectar.
 5. Digite o e-mail que você usa no My eXp. O código chega no seu e-mail. Você digita o código lá, não aqui.
 
 Versão curta (login venceu): Em Conectores, clique em Rede Xeque-Mate > Conectar. Entre de novo com o e-mail do My eXp.
@@ -91,7 +92,7 @@ Porquê: é lá que moram seus clientes e seus imóveis.
 1. Abra https://claude.ai/customize/connectors.
 2. Clique em + Adicionar e depois em Adicionar conector personalizado.
 3. Nome: Nexus. Endereço: https://prodgtrxoxbsczmqstmz.supabase.co/functions/v1/nexus-mcp
-4. Clique em Adicionar e depois em Conectar.
+4. Clique em Continuar, depois em Adicionar e em Conectar.
 5. Entre com a sua conta do Nexus.
 
 Se o endereço não funcionar (plano B, pelo Chrome do corretor, que já está ligado):
@@ -110,7 +111,7 @@ O Xeque-Mate CRM é um app que fica no seu computador. Ele cria um endereço só
 2. Leia o QR code com o celular (WhatsApp > Aparelhos conectados > Conectar aparelho).
 3. No app, copie o endereço do conector.
 4. Em https://claude.ai/customize/connectors, clique em + Adicionar > Adicionar conector personalizado.
-5. Nome: Xeque-Mate CRM. Cole o endereço. Clique em Adicionar e depois em Conectar.
+5. Nome: Xeque-Mate CRM. Cole o endereço. Clique em Continuar, depois em Adicionar e em Conectar.
 
 Qual Mac é o dele (se ele não souber): menu da maçã > Sobre este Mac. "Chip Apple M1, M2..." é Mac novo. "Processador Intel" é Mac Intel.
 A pasta tem uma subpasta com versões antigas: não usar. O link não abriu: "A equipe da Rede te manda o app pelo WhatsApp."
@@ -137,6 +138,14 @@ Vale ligar antes do primeiro imóvel captado. Se preferir depois, me responda pu
 4. Marque a sua página e a sua conta de anúncio quando o Facebook perguntar.
 
 Versão curta: Em Conectores, clique em Meta Ads > Conectar. Entre de novo com o mesmo Facebook.
+
+## My eXp (complementar, só quando ele pedir a minha-rede)
+Porquê: com ele eu vejo a sua linha na eXp, o seu CAP e quem merece parabéns.
+Não é passo da instalação e não entra na contagem.
+1. Em https://claude.ai/customize/connectors, clique em + Adicionar > Adicionar conector personalizado.
+2. Nome: My eXp MCP. Endereço: https://expmcp.exprealty.com/functions/v1/mcp
+3. Clique em Continuar. Deixe entrar agora (Sign in now) e registrar automaticamente (Register automatically). ID e segredo em branco.
+4. Clique em Adicionar, depois em Conectar, e entre com a sua conta da eXp.
 
 ## Plano grátis (só se o corretor disser que é grátis)
 Porquê: sem o plano pago o Chrome e as ligações não funcionam.
