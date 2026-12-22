@@ -38,13 +38,13 @@ Faz:
 - no modo **Trazer a carteira**, depois da entrevista, traz os imóveis que o corretor já tem no Nexus para o sistema, de 5 em 5 (`references/trazer-a-carteira.md`).
 
 ## 2. Antes de começar
-**Passo 0 acontece fora da skill.** Assinar o Claude pago, criar o Projeto e instalar o pacote vêm antes de a skill existir na conta. É a mensagem de boas-vindas que a Rede manda pelo WhatsApp, com o link do pacote (`references/passo-a-passo.md`, "Passo 0"). A skill começa do Passo 1.
+**Passo 0 acontece fora da skill.** Assinar o Claude pago, criar o Projeto e instalar o plugin vêm antes de a skill existir na conta. É a mensagem de boas-vindas que a Rede manda pelo WhatsApp, com o endereço do repositório (`references/passo-a-passo.md`, "Passo 0"). A skill começa do Passo 1.
 
 O que é obrigatório e o que é opcional:
 
 | Passo | Item | Tipo | Por que o cérebro precisa |
 |---|---|---|---|
-| 0 | Plano pago do Claude (Pro ou acima) + Projeto + pacote | obrigatório, fora da skill | sem plano pago não tem Chrome, conectores nem conversa longa |
+| 0 | Plano pago do Claude (Pro ou acima) + Projeto + plugin | obrigatório, fora da skill | sem plano pago não tem Chrome, conectores nem conversa longa |
 | 1 | Conector da Rede | obrigatório, o primeiro | é dele que vêm as skills e os modelos atualizados. Só entra quem tem o e-mail na lista de membros |
 | 2 | Claude no Chrome (extensão) | obrigatório | é com ela que o cérebro abre o Nexus, os portais e o Gerenciador de Anúncios quando a ligação direta não alcança |
 | 3 | Google Drive | obrigatório | a pasta do cérebro, a pasta de cada imóvel e todas as entregas |
@@ -134,8 +134,19 @@ Na conferência final, sempre nesta ordem e com estes nomes. Marcas: ✅ ligado 
 
 No modo ajuda, a seção Instalação mostra só o que não está ✅. A última linha diz "O resto está ligado." quando for verdade.
 
+## 6a. Ligar as rondas (obrigatório perguntar, depois da entrevista)
+Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado, e às 17h30, de segunda a sexta. Ela lê, prepara e cria cartões. Nada sai sem o seu ok. Posso ligar? Quer outro horário?"
+Com o sim:
+1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
+2. Peça para deixar "sempre permitir" nas leituras e em criar tarefa no Nexus.
+3. Rode a primeira ronda agora e mostre o resultado.
+4. Grave no Registro: `tarefa da manhã ligada` e `tarefa da tarde ligada`.
+
+Diga também: "Para ela ler o WhatsApp, deixe o computador ligado com o Xeque-Mate CRM aberto."
+Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez.
+
 ## 6b. Configuração concluída
-Vale quando os obrigatórios estão ligados e a entrevista fechou. É o último passo da configuração: a `entrevista` manda este bloco no fim, e a `comecar` manda se o corretor digitar "começar" ou "terminei" com tudo pronto.
+Vale quando os obrigatórios estão ligados, a entrevista fechou e a 6a foi feita ou recusada. É o último passo da configuração: a `entrevista` manda este bloco no fim, e a `comecar` manda se o corretor digitar "começar" ou "terminei" com tudo pronto.
 
 ```
 ✅ Configuração concluída.

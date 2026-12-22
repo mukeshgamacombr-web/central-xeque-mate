@@ -258,6 +258,8 @@ class Pagina:
 
     def logo_entre_filetes(self, cy, cor_logo=None, cor_fil=None):
         lw = self.logo(self.w / 2, cy, 78, "centro", cor_logo)
+        if not lw:
+            return self.filete(self.mg, self.w - self.mg, cy, cor_fil)
         g = 40 * self.u
         self.filete(self.mg, self.w / 2 - lw / 2 - g, cy, cor_fil)
         self.filete(self.w / 2 + lw / 2 + g, self.w - self.mg, cy, cor_fil)

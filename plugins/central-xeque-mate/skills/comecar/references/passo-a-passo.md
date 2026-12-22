@@ -8,14 +8,15 @@ Página das ligações do Claude: https://claude.ai/customize/connectors
 (Pelo menu: clique no seu nome, embaixo à esquerda > Configurações > Conectores.)
 
 ## Passo 0 · fora da skill (WhatsApp de boas-vindas da Rede)
-Não é a skill que manda isso: ela ainda não existe na conta. É o WhatsApp que a Rede manda com o link do pacote.
+Não é a skill que manda isso: ela ainda não existe na conta. É o WhatsApp que a Rede manda com o endereço do repositório da Central.
 
 ```
 Oi, [nome]! Sua Central Xeque-Mate está pronta para instalar.
 Antes, 3 coisas rápidas:
 1. Assine o Claude Pro em claude.ai, em Configurações > Cobrança.
 2. No Claude, clique em Projetos > Novo projeto. Dê o nome Central Xeque-Mate.
-3. Baixe o pacote aqui: <LINK DO PACOTE>. No Claude, vá em Personalizar > Plugins e suba o arquivo. Se não achar, vá em Configurações > Capacidades > Skills.
+3. No Claude, vá em Personalizar > Plugins > Adicionar marketplace e cole: https://github.com/mukeshgamacombr-web/central-xeque-mate. Instale o central-xeque-mate e ligue a sincronização automática. As atualizações chegam sozinhas.
+   Já subiu o arquivo .zip antes? Remova esse plugin antes, para não ficar em dobro.
 4. Embaixo da caixa de mensagem, escolha o modelo Sonnet.
 Pronto? Abra uma conversa dentro do Projeto e digite: começar.
 Daí em diante eu te guio no próprio Claude.

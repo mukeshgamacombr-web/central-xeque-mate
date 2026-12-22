@@ -26,6 +26,8 @@ Regras:
 
 - Se o Claude no Chrome não foi conferido na instalação, teste na primeira vez que precisar dele e me avise.
 
+- Em conversa nova, em dia útil, veja a última ronda no Registro do Cérebro. Se a de hoje não rodou, avise em uma linha e ofereça rodar agora. Se eu recusei as rondas, não avise.
+
 Se algo parar de funcionar, eu digito "ajuda" e você testa a instalação de novo.
 ```
 
