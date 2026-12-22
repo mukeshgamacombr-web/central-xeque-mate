@@ -1,0 +1,15 @@
+{
+  "anunciado": 540000,
+  "decisao": 500000,
+  "comissao": 0.05,
+  "selic": 0.1375,
+  "custo_mes": 1200,
+  "fila_meses": 7.5,
+  "provavel": 515000,
+  "propostas": [
+    {"nome": "Proposta 1 · financiada", "valor": 470000, "sinal": 15000, "dias_escritura": 90,
+     "forma": "financiado", "condicoes": ["sujeita à aprovação do crédito em até 30 dias"]},
+    {"nome": "Proposta 2 · à vista", "valor": 455000, "sinal": 45500, "dias_escritura": 30,
+     "forma": "à vista", "condicoes": []}
+  ]
+}

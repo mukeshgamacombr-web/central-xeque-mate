@@ -1,0 +1,223 @@
+{
+ "proprietario": "Sr. Exemplo",
+ "data": "05/11/2026",
+ "portal": "VivaReal",
+ "corretor": {
+  "nome": "Corretora Teste",
+  "marca": "Rede Xeque-Mate",
+  "creci": "CRECI-PR 00000-F"
+ },
+ "imovel": {
+  "titulo": "Edifício Exemplo · apto 0000",
+  "linha": "2 dormitórios · 58 m² · mobiliado e equipado · Bairro Exemplo",
+  "tipo": "apartamento",
+  "onde": "no Edifício Exemplo",
+  "curto": "Edifício Exemplo (exemplo)"
+ },
+ "fotos": {
+  "ficha": [
+   "assets/sala.jpg",
+   "assets/cozinha.jpg"
+  ],
+  "logo": "exp-logo.png"
+ },
+ "ficha": [
+  [
+   "Prédio",
+   "Edifício Exemplo, Av. Exemplo, 100"
+  ],
+  [
+   "Unidade",
+   "Apto 0000 · 2 dormitórios · 58 m² · 1 vaga (a confirmar)"
+  ],
+  [
+   "Ocupação",
+   "Vendido mobiliado e equipado (hoje no Airbnb)"
+  ],
+  [
+   "Acabamento",
+   "Marcenaria com LED, gesso com spots, piso amadeirado, ar na sala e nos 2 quartos"
+  ],
+  [
+   "Estado e padrão",
+   "Personalizado, conservado · padrão alto · vista alta"
+  ],
+  [
+   "A confirmar",
+   "Condomínio R$ [____] · IPTU R$ [____] · ano do prédio [____]"
+  ]
+ ],
+ "mercado": {
+  "municipio": "Ribeirão Preto",
+  "domicilios": 265935,
+  "moradores": 698642,
+  "fonte_domicilios": "IBGE, Censo 2022 · domicílios particulares permanentes ocupados",
+  "perfil_busca": "um 2 dormitórios mobiliado perto da Bairro Exemplo",
+  "sem_banco": "em SP, uma em cada três vendas de usados sai sem banco",
+  "sem_banco_fonte": "CRECI-SP, mar/2026",
+  "sem_banco_detalhe": "CRECI-SP, pesquisa de usados de março/2026: 21,5% à vista e 12,9% direto com o proprietário."
+ },
+ "juros": {
+  "selic": 0.1375,
+  "copom_txt": "Copom de 04/11/2026 manteve",
+  "taxas_titulo": "Os juros de financiamento subiram no fim de outubro",
+  "fonte_taxas": "Folhapress, 30/10/2026; Caixa: Banco Central, set/2026",
+  "taxas": [
+   {
+    "nome": "Caixa, média SBPE em setembro (Banco Central)",
+    "taxa": 0.1205
+   },
+   {
+    "nome": "Santander, mínima desde 30/10",
+    "taxa": 0.1249
+   },
+   {
+    "nome": "Itaú, mínima desde 29/10",
+    "taxa": 0.1295,
+    "ref": true
+   },
+   {
+    "nome": "Bradesco, desde o reajuste de outubro",
+    "taxa": 0.136
+   }
+  ]
+ },
+ "premissas": {
+  "jornada": [
+   0.05,
+   0.1
+  ]
+ },
+ "preco": {
+  "lancamento": 475000,
+  "desconto": 0.05,
+  "desconto_fonte": "CRECI-SP, junho/2026: 50,3% das vendas pelo valor anunciado e 24,3% com até 5% de desconto. Usado 5%.",
+  "ref": {
+   "nome": "do mobiliado do Edifício Exemplo",
+   "preco": 480000
+  },
+  "caminho_b": true,
+  "esperado": 520000,
+  "mostrar_esperado": true
+ },
+ "renda_imovel": "do Airbnb",
+ "textos": {
+  "ficha_titulo": "Alto padrão, mobiliado e no 12º andar.",
+  "predio_titulo": "No Edifício Exemplo, o mobiliado pede R$ 480 mil; os semimobiliados pedem de R$ 455 a 550 mil.",
+  "predio_diz": "O mercado já recusou R$ 500 mil no Edifício Exemplo. <b>Por isso o lançamento fica abaixo do mobiliado do prédio</b>, e o seu precisa aparecer melhor que ele.",
+  "predio_obs": {
+   "1000000001": "Baixou de <a href=\"https://example.com/anuncio/1000000002/\">R$ 490 mil</a>",
+   "1000000003": "Também para locação",
+   "1000000004": "Confirmar se é Edifício Exemplo"
+  },
+  "bairro_titulo": "Na Bairro Exemplo, um 2 dormitórios pede em torno de R$ 8 mil por m².",
+  "bairro_nomes": {
+   "Bairro Exemplo e Nova Bairro Exemplo": "Bairro Exemplo"
+  },
+  "busca_desc": "2 dormitórios, 52 a 66 m², Bairro Exemplo e 8 bairros vizinhos",
+  "busca_desc_curta": "de 2 dormitórios na Bairro Exemplo e em 8 bairros vizinhos",
+  "lanc_sub": "Abaixo da unidade mobiliada do próprio Edifício Exemplo (R$ 480 mil)",
+  "confirmar": "Vendido mobiliado e equipado. Área, condomínio e IPTU ainda a confirmar na visita.",
+  "empate_extra": "Mais do que o mobiliado do próprio Edifício Exemplo pede hoje.",
+  "apresentacao": {
+   "titulo": "Quem comprar o seu entra e já mora. Não precisa reformar nem mobiliar. É isso que vamos mostrar.",
+   "cards": [
+    {
+     "lbl": "Categoria",
+     "titulo": "Pronto para morar ou alugar.",
+     "texto": "O mobiliado de padrão mais alto do Edifício Exemplo: marcenaria com LED, gesso, ar nos 3 ambientes e cozinha equipada."
+    },
+    {
+     "lbl": "Fotos",
+     "titulo": "Vista e marcenaria na frente.",
+     "texto": "Fotos e vídeo profissionais, abrindo pela vista do 12º andar e pela sala iluminada."
+    },
+    {
+     "lbl": "Renda",
+     "titulo": "O Airbnb vira argumento.",
+     "texto": "Ocupação e receita dos últimos 12 meses mostram ao investidor quanto ele rende: R$ [____] por mês."
+    }
+   ],
+   "diz": "Pelo mesmo preço dos parecidos, o comprador escolhe o que ele vê melhor. <b>O seu vai aparecer melhor que os outros 2 dormitórios do prédio.</b>"
+  },
+  "rede_extra": [
+   "Moradores e investidores do Edifício Exemplo"
+  ],
+  "vizinhanca": [
+   "Moradores e investidores do Edifício Exemplo",
+   "Grupos do bairro e da UNAERP",
+   "Prospecção ativa no prédio"
+  ],
+  "producao": "Anunciado como mobiliado e equipado · fotos e vídeo profissionais · vista e marcenaria em destaque · extrato do Airbnb para o investidor",
+  "percepcao_antes": [
+   "Calendário do Airbnb livre para foto e visitas",
+   "Enxoval e decoração arrumados",
+   "Iluminação da marcenaria acesa"
+  ],
+  "visita_inicio": "Começa pela vista do 12º andar",
+  "seus_extra": [
+   "Datas de foto e visita bloqueadas no Airbnb"
+  ],
+  "funil": [
+   "anúncios de 2 dormitórios em 9 bairros",
+   "abertos um a um",
+   "com móveis nas fotos",
+   "mobiliados de padrão parecido",
+   "anunciados há até 6 meses",
+   "os que mais competem com o seu"
+  ],
+  "fora": "6 estavam vazios ou só com os móveis da construtora, 2 eram imagens de lançamento, 1 não tinha fotos, 1 tinha padrão inferior e 4 eram o mesmo imóvel anunciado de novo.",
+  "a_confirmar": "Área de 58 m², vaga, condomínio, IPTU, ano do prédio e receita do Airbnb.",
+  "preparo_titulo": "Como deixar o apartamento pronto para as fotos e as visitas.",
+  "preparo": [
+   [
+    "Calendário do Airbnb",
+    "Bloquear o dia da produção e janelas fixas de visita por semana, sem hóspede no apartamento."
+   ],
+   [
+    "Pronto como para um hóspede",
+    "Cama feita, enxoval novo, cozinha arrumada e nenhum item pessoal à vista."
+   ],
+   [
+    "Consertar o pequeno",
+    "Lâmpadas e LEDs da marcenaria funcionando, silicone de pia e box, retoques de pintura."
+   ],
+   [
+    "Dia da foto e da visita",
+    "Cortinas abertas para a vista, luzes acesas, ar ligado e a sacada livre."
+   ]
+  ],
+  "contou": [
+   [
+    "Por que vender",
+    "Comprou outro imóvel e quer usar o dinheiro na entrada."
+   ],
+   [
+    "Prazo",
+    "Quer vender até junho."
+   ],
+   [
+    "O que preocupa",
+    "Se vender mobiliado ajuda ou atrapalha."
+   ],
+   [
+    "Hoje",
+    "Está no Airbnb, com hóspedes quase toda semana."
+   ]
+  ]
+ },
+ "oferta": {
+  "comissao": 0.05,
+  "prazo_dias": 120,
+  "meta_contatos": 30,
+  "garantia": "Se eu não cumprir um dos meus compromissos, você encerra a autorização sem multa.",
+  "verba": "R$ 900 por mês em anúncio pago, por minha conta."
+ },
+ "ritmo": {
+  "dias_medios": 110,
+  "fila_meses": 7.5,
+  "confianca": "média",
+  "fonte": "estoque do VivaReal em 2 rodadas e 3 imobiliárias da região"
+ },
+ "_comentario": "Exemplo fictício sobre um estudo real. contou e esperado só entram quando já houve conversa antes do plano; mostrar_esperado só se o corretor quiser."
+}

@@ -1,0 +1,468 @@
+{
+ "ficha": {
+  "predio": "Edifício Exemplo",
+  "endereco": "Av. Exemplo, 100 · Bairro Exemplo · Ribeirão Preto/SP",
+  "unidade": "apto 0000 (exemplo)",
+  "tipo": "apartamento padrão, 2 dormitórios",
+  "area": 58,
+  "area_fonte": "anúncios do prédio (57–58 m²); confirmar na visita",
+  "ocupacao": "vendido mobiliado e equipado (hoje no Airbnb)",
+  "padrao": "alto",
+  "condominio": null,
+  "iptu": null,
+  "vagas": 1,
+  "idade": "não confirmada",
+  "tipo_estudo": "apartamento",
+  "quartos": 2,
+  "estado": "REFORMADO",
+  "ocupacao_estudo": "com_moveis",
+  "fotos_lidas": 10
+ },
+ "geral": {
+  "total_cartoes": 358,
+  "sem_repetidos": 291,
+  "todos": {
+   "n": 291,
+   "med": 6667,
+   "q1": 4553,
+   "q3": 7983,
+   "med_area": 386667
+  },
+  "Bairro Exemplo e Nova Bairro Exemplo": {
+   "n": 98,
+   "med": 8023,
+   "q1": 7298,
+   "q3": 9133,
+   "med_area": 465362
+  },
+  "Bairros vizinhos": {
+   "n": 193,
+   "med": 5650,
+   "q1": 4035,
+   "q3": 6981,
+   "med_area": 327700
+  }
+ },
+ "mesmo_predio": [
+  {
+   "id": "1000000001",
+   "m2": 58,
+   "pr": 480000,
+   "co": 550,
+   "desde": "2026-10-08",
+   "ocup": "mobiliado e decorado",
+   "obs": "mesma unidade já anunciada a R$ 490 mil desde jun (id 1000000002)",
+   "ppm": 8276,
+   "dias": 26,
+   "href": "https://example.com/anuncio/1000000001/"
+  },
+  {
+   "id": "1000000003",
+   "m2": 57,
+   "pr": 455000,
+   "co": 650,
+   "desde": "2026-06-25",
+   "ocup": "semimobiliado (camas)",
+   "obs": "anunciado como kitnet; também para locação",
+   "ppm": 7982,
+   "dias": 131,
+   "href": "https://example.com/anuncio/1000000003/"
+  },
+  {
+   "id": "1000000005",
+   "m2": 58,
+   "pr": 499000,
+   "co": 350,
+   "desde": "2026-05-02",
+   "ocup": "semimobiliado, kit da construtora",
+   "obs": "",
+   "ppm": 8603,
+   "dias": 185,
+   "href": "https://example.com/anuncio/1000000005/"
+  },
+  {
+   "id": "1000000006",
+   "m2": 58,
+   "pr": 500000,
+   "co": 500,
+   "desde": "2024-05-09",
+   "ocup": "semimobiliado, kit da construtora",
+   "obs": "parado há 2 anos e meio",
+   "ppm": 8621,
+   "dias": 908,
+   "href": "https://example.com/anuncio/1000000006/"
+  },
+  {
+   "id": "1000000007",
+   "m2": 58,
+   "pr": 550000,
+   "co": 510,
+   "desde": "2026-10-31",
+   "ocup": "semimobiliado, kit da construtora",
+   "obs": "anúncio novo",
+   "ppm": 9483,
+   "dias": 3,
+   "href": "https://example.com/anuncio/1000000007/"
+  },
+  {
+   "id": "1000000004",
+   "m2": 58,
+   "pr": 500000,
+   "co": 600,
+   "desde": "2025-10-16",
+   "ocup": "mobiliado (só fotos de lazer)",
+   "obs": "possivelmente no Edifício Exemplo; confirmar",
+   "ppm": 8621,
+   "dias": 383,
+   "href": "https://example.com/anuncio/1000000004/"
+  }
+ ],
+ "vizinhanca": [
+  {
+   "id": "1000000001",
+   "local": "Edifício Exemplo · Av. Exemplo, 100",
+   "nivel": "mesmo prédio",
+   "ord": 1,
+   "m2": 58,
+   "pr": 480000,
+   "co": 550,
+   "desde": "2026-10-08",
+   "dias": 26,
+   "estado": "BOM",
+   "padrao": "médio-alto",
+   "anun": "Connectt Imóveis",
+   "ppm": 8276,
+   "em_area": 480000,
+   "href": "https://example.com/anuncio/1000000001/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Sala e quartos com móveis planejados, piso amadeirado e cozinha montada."
+  },
+  {
+   "id": "1000000008",
+   "local": "Rua Exemplo, 200 · Bairro Exemplo",
+   "nivel": "mesmo bairro",
+   "ord": 2,
+   "m2": 62,
+   "pr": 570000,
+   "co": 534,
+   "desde": "2026-08-18",
+   "dias": 77,
+   "estado": "REFORMADO",
+   "padrao": "alto",
+   "anun": "Mundial Imóveis",
+   "ppm": 9194,
+   "em_area": 533226,
+   "href": "https://example.com/anuncio/1000000008/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Reforma recente, marcenaria com LED e ar nos dois quartos."
+  },
+  {
+   "id": "1000000009",
+   "local": "Jardim Paulista",
+   "nivel": "bairro vizinho",
+   "ord": 3,
+   "m2": 58,
+   "pr": 470000,
+   "co": 560,
+   "desde": "2026-09-24",
+   "dias": 40,
+   "estado": "REFORMADO",
+   "padrao": "alto",
+   "anun": "Martinelli Imobiliária",
+   "ppm": 8103,
+   "em_area": 470000,
+   "href": "https://example.com/anuncio/1000000009/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Apartamento decorado, gesso com spots e bancada de granito."
+  },
+  {
+   "id": "1000000010",
+   "local": "R. Piracicaba, 500 · Jd. Paulista",
+   "nivel": "bairro vizinho",
+   "ord": 3,
+   "m2": 57,
+   "pr": 460000,
+   "co": 521,
+   "desde": "2026-08-04",
+   "dias": 91,
+   "estado": "BOM",
+   "padrao": "médio",
+   "anun": "Imovan Imóveis",
+   "ppm": 8070,
+   "em_area": 468070,
+   "href": "https://example.com/anuncio/1000000010/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Móveis simples e completos, pintura conservada, sem sinal de umidade."
+  },
+  {
+   "id": "1000000011",
+   "local": "Av. Caramuru, 3500 · Jd. República",
+   "nivel": "bairro vizinho",
+   "ord": 3,
+   "m2": 57,
+   "pr": 460000,
+   "co": 500,
+   "desde": "2026-07-09",
+   "dias": 117,
+   "estado": "BOM",
+   "padrao": "médio-alto",
+   "anun": "Santa Maria Tem",
+   "ppm": 8070,
+   "em_area": 468070,
+   "href": "https://example.com/anuncio/1000000011/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Conservado e mobiliado, cozinha pequena e varanda fechada."
+  },
+  {
+   "id": "1000000012",
+   "local": "Jardim Sumaré",
+   "nivel": "bairro vizinho",
+   "ord": 3,
+   "m2": 61,
+   "pr": 389000,
+   "co": 550,
+   "desde": "2026-10-20",
+   "dias": 14,
+   "estado": "BOM",
+   "padrao": "médio",
+   "anun": "Alianzzo Gestão Imobiliária",
+   "ppm": 6377,
+   "em_area": 369869,
+   "href": "https://example.com/anuncio/1000000012/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Mobília padronizada, banheiros claros e armários em bom estado."
+  },
+  {
+   "id": "1000000013",
+   "local": "Jardim Sumaré",
+   "nivel": "bairro vizinho",
+   "ord": 3,
+   "m2": 59,
+   "pr": 730000,
+   "co": 540,
+   "desde": "2026-10-06",
+   "dias": 28,
+   "estado": "REFORMADO",
+   "padrao": "alto",
+   "anun": "Lago Imobiliária",
+   "ppm": 12373,
+   "em_area": 717627,
+   "href": "https://example.com/anuncio/1000000013/",
+   "quartos": 2,
+   "vagas": 1,
+   "ocupacao": "com_moveis",
+   "fotos_lidas": 6,
+   "evidencia": "Mobiliado, com piso vinílico e vista aberta na varanda."
+  }
+ ],
+ "med_viz_ppm": 8103,
+ "pede": 470000,
+ "n_regua": 5,
+ "regua": [
+  "1000000012",
+  "1000000010",
+  "1000000011",
+  "1000000009",
+  "1000000001"
+ ],
+ "med_regua_ppm": 8070,
+ "q1_ppm": 8070,
+ "q3_ppm": 8103,
+ "min_ppm": 6377,
+ "max_ppm": 8276,
+ "concorre": 468070,
+ "faixa": [
+  369869,
+  480000
+ ],
+ "quartis": [
+  468070,
+  470000
+ ],
+ "suspeitos": [],
+ "fora_da_regua": [
+  "1000000008",
+  "1000000013"
+ ],
+ "referencias_paradas": [
+  {
+   "id": "1000000014",
+   "local": "Ed. Trend · Av. Leão XIII, 2656",
+   "m2": 56,
+   "pr": 615000,
+   "desde": "2026-03-02",
+   "obs": "mesmo imóvel em 3 anúncios (619 mil nos outros)",
+   "ppm": 10982,
+   "dias": 246,
+   "href": "https://example.com/anuncio/1000000014/"
+  },
+  {
+   "id": "1000000015",
+   "local": "Cond. Trend · Av. Leão XIII",
+   "m2": 56,
+   "pr": 535000,
+   "desde": "2026-04-28",
+   "obs": "",
+   "ppm": 9554,
+   "dias": 189,
+   "href": "https://example.com/anuncio/1000000015/"
+  },
+  {
+   "id": "1000000016",
+   "local": "Alto da Boa Vista",
+   "m2": 56,
+   "pr": 429000,
+   "desde": "2026-02-10",
+   "obs": "",
+   "ppm": 7661,
+   "dias": 266,
+   "href": "https://example.com/anuncio/1000000016/"
+  },
+  {
+   "id": "1000000017",
+   "local": "Jardim Califórnia",
+   "m2": 62,
+   "pr": 395000,
+   "desde": "2024-02-18",
+   "obs": "2 anúncios do mesmo imóvel",
+   "ppm": 6371,
+   "dias": 989,
+   "href": "https://example.com/anuncio/1000000017/"
+  },
+  {
+   "id": "1000000018",
+   "local": "Av. Caramuru · Alto da Boa Vista",
+   "m2": 60,
+   "pr": 380000,
+   "desde": "2024-12-18",
+   "obs": "",
+   "ppm": 6333,
+   "dias": 685,
+   "href": "https://example.com/anuncio/1000000018/"
+  },
+  {
+   "id": "1000000019",
+   "local": "Av. Caramuru, 2550 · Alto da Boa Vista",
+   "m2": 57,
+   "pr": 380000,
+   "desde": "2026-02-24",
+   "obs": "",
+   "ppm": 6667,
+   "dias": 252,
+   "href": "https://example.com/anuncio/1000000019/"
+  },
+  {
+   "id": "1000000004",
+   "local": "Bairro Exemplo (possivelmente Edifício Exemplo)",
+   "m2": 58,
+   "pr": 500000,
+   "desde": "2025-10-16",
+   "obs": "só fotos de lazer",
+   "ppm": 8621,
+   "dias": 383,
+   "href": "https://example.com/anuncio/1000000004/"
+  }
+ ],
+ "excluidos": {
+  "vazio_ou_so_kit": [
+   "1000000020",
+   "1000000021",
+   "1000000022",
+   "1000000023",
+   "1000000024",
+   "1000000025"
+  ],
+  "render_lancamento": [
+   "1000000026",
+   "1000000027"
+  ],
+  "sem_fotos": [
+   "1000000028"
+  ],
+  "padrao_estado_abaixo": [
+   "1000000029"
+  ],
+  "repetidos": [
+   "1000000002 (=1000000001)",
+   "1000000030 (=1000000010)",
+   "1000000031/1000000032 (=1000000014)",
+   "1000000033 (=1000000017)"
+  ]
+ },
+ "afrouxamentos": "vizinhança com só 7 mobiliados recentes mesmo incluindo 8 bairros vizinhos (Nova Bairro Exemplo, Jd. Paulista, Alto da Boa Vista/Jd. República, Jd. Sumaré, Jd. Califórnia, Lagoinha, Vila Seixas, Jd. Irajá); padrão médio a alto aceito",
+ "lancamento": 475000,
+ "lanc_opcoes": [
+  470000,
+  475000
+ ],
+ "desconto": 0.05,
+ "fechamento": 451250,
+ "piso": 468070,
+ "fonte_desconto": "CRECI-SP, pesquisa estadual de junho/2026: 50,3% das vendas pelo valor anunciado e 24,3% com até 5% de desconto (74,6% somados); usado 5%, o teto do intervalo típico",
+ "selic": 13.75,
+ "selic_fonte": "Copom de 16/09/2026 (próxima decisão em 04/11/2026)",
+ "r_liq": 0.1126,
+ "comissao": 0.06,
+ "P": 451250,
+ "custo_12m": 47767,
+ "custo_mes": 3981,
+ "empate_12m": 502066,
+ "posicao": "a R$ 8,190/m², 4 dos 7 mobiliados da vizinhança pedem menos",
+ "funil": {
+  "cartoes": 358,
+  "abertos": 144,
+  "candidatos_fotos": 33,
+  "mobiliados_confirmados": 14,
+  "recentes": 7,
+  "regua": 5
+ },
+ "data": "2026-11-03",
+ "fonte": "VivaReal, busca de 03/11/2026: 2 quartos, 52–66 m²",
+ "reservas": [
+  "1000000008",
+  "1000000013",
+  "1000000015",
+  "1000000016",
+  "1000000004"
+ ],
+ "corretor": {
+  "nome": "Corretora Teste",
+  "creci": null
+ },
+ "busca": {
+  "portais": [
+   "VivaReal"
+  ],
+  "bairros": [
+   "Bairro Exemplo",
+   "Nova Bairro Exemplo",
+   "Jardim Paulista",
+   "Alto da Boa Vista",
+   "Jardim Sumaré",
+   "Jardim Califórnia",
+   "Lagoinha",
+   "Vila Seixas",
+   "Jardim Irajá"
+  ],
+  "motivo_um_portal": "Só o VivaReal foi pesquisado: havia 358 anúncios nos 9 bairros."
+ },
+ "_comentario": "Exemplo fictício sobre um estudo real. Os campos do conferidor (fotos_lidas, evidencia, quartos, vagas, ocupacao) são ilustrativos."
+}

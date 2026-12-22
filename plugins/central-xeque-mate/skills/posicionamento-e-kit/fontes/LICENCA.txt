@@ -1,0 +1,3 @@
+Libre Caslon Text e Manrope: fontes do Google Fonts sob a SIL Open Font License 1.1 (uso e redistribuição livres, inclusive comercial). https://openfontlicense.org
+EB Garamond e Josefin Sans: Google Fonts, SIL Open Font License 1.1 (instâncias estáticas geradas dos arquivos variáveis).
+Cormorant Garamond foi retirada em 14/12/2026: os acentos (ê, í) saíam deslocados no Pillow.

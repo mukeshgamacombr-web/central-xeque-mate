@@ -1,0 +1,149 @@
+{
+ "marca": {
+  "fundo": "#FFFFFF (marca padrão eXp; com marca.md, as cores dele)",
+  "texto": "#0C0F24",
+  "destaque": "#506CAA",
+  "escuro": "#0C0F24",
+  "claro_sobre_escuro": "#FFFFFF",
+  "logo": "logo.png (do marca.md)",
+  "logo_cor": "#0C0F24"
+ },
+ "formatos": [
+  "4x5"
+ ],
+ "saida": "saida-D",
+ "paginas": [
+  {
+   "modelo": "capa-gancho",
+   "foto": {
+    "foto": "fotos/1-vista-mar.jpg",
+    "foco": [
+     0.12,
+     0.5
+    ]
+   },
+   "kicker": "Praia do Perequê · Porto Belo-SC",
+   "frase": "Um sábado inteiro sem tirar o carro da garagem.",
+   "sombra": 0.88,
+   "seta": true,
+   "extras_claro": true,
+   "titulo_meta": "Um sábado sem tirar o carro"
+  },
+  {
+   "modelo": "foto-frase",
+   "foto": "fotos/1-jantar.jpg",
+   "frase": "Chegue com a mala. O resto já está aqui.",
+   "sub": "Mobiliado · porteira fechada",
+   "contador": true,
+   "extras_claro": true,
+   "titulo_meta": "Chegue com a mala"
+  },
+  {
+   "modelo": "foto-frase",
+   "foto": "fotos/2-piscina.jpg",
+   "frase": "Piscinas, academia e box de praia. Tudo no prédio.",
+   "sub": "O que o condomínio tem",
+   "contador": true,
+   "extras_claro": true,
+   "titulo_meta": "Piscinas, academia e box de praia"
+  },
+  {
+   "modelo": "foto-frase",
+   "foto": "fotos/1-suite.jpg",
+   "frase": "3 suítes. Cada um no seu canto.",
+   "sub": "Andar alto · 2 por andar",
+   "contador": true,
+   "extras_claro": true,
+   "titulo_meta": "3 suítes, mobiliado"
+  },
+  {
+   "modelo": "revelacao",
+   "kicker": "A ficha",
+   "preco": "R$ 3.750.000",
+   "frase": "Praia do Perequê, Porto Belo-SC.",
+   "contador": true,
+   "ficha": [
+    {
+     "icone": "area",
+     "titulo": "___ m²",
+     "sub": "a confirmar",
+     "pendente": true
+    },
+    {
+     "icone": "suite",
+     "titulo": "3 suítes",
+     "sub": "mobiliado"
+    },
+    {
+     "icone": "vaga",
+     "titulo": "2 vagas",
+     "sub": "de garagem"
+    },
+    {
+     "icone": "andar",
+     "titulo": "Andar alto",
+     "sub": "2 por andar"
+    },
+    {
+     "icone": "piscina",
+     "titulo": "Piscinas e academia",
+     "sub": "box de praia no prédio"
+    },
+    {
+     "icone": "localizacao",
+     "titulo": "Frente mar",
+     "sub": "Perequê · Porto Belo-SC"
+    }
+   ],
+   "titulo_meta": "R$ 3.750.000 · a ficha"
+  },
+  {
+   "modelo": "para-quem",
+   "foto": {
+    "foto": "fotos/1-fachada.jpg",
+    "foco": [
+     0.5,
+     0.35
+    ]
+   },
+   "titulo": "É para quem:",
+   "itens": [
+    "Quer chegar e usar, sem obra.",
+    "Recebe a família: 3 suítes e 2 vagas.",
+    "Quer passar o fim de semana sem sair do prédio."
+   ],
+   "contador": true,
+   "titulo_meta": "É para quem"
+  },
+  {
+   "modelo": "fechamento-lead",
+   "foto": "fotos/2-piscina.jpg",
+   "kicker": "Residencial Cadenza",
+   "preco": "R$ 3.750.000",
+   "condicao": "Mobiliado, porteira fechada.",
+   "cta": "COMENTE CADENZA",
+   "cta_sub": "Mando a ficha completa e as fotos no direct. Ou toque em Saiba mais.",
+   "contador": true,
+   "extras_claro": true,
+   "titulo_meta": "Comente CADENZA"
+  }
+ ],
+ "destino": "perfil",
+ "capas_extras": [
+  {
+   "modelo": "capa-gancho",
+   "foto": {
+    "foto": "fotos/1-fachada.jpg",
+    "foco": [
+     0.5,
+     0.35
+    ]
+   },
+   "kicker": "Praia do Perequê · Porto Belo-SC",
+   "frase": "Frente mar, mobiliado e pronto para morar.",
+   "chip": "R$ 3.750.000",
+   "seta": true,
+   "extras_claro": true
+  }
+ ]
+}

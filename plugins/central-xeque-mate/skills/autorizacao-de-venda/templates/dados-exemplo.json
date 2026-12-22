@@ -1,0 +1,211 @@
+{
+ "titulo": "AUTORIZAÇÃO DE VENDA COM EXCLUSIVIDADE",
+ "subtitulo": "Representação exclusiva na venda",
+ "contratantes": [
+  {
+   "nome": "CARLA EXEMPLO DA SILVA",
+   "estado_civil": "casada, comunhão parcial de bens"
+  }
+ ],
+ "contratada": "EXP BRASIL CONSULTORIA IMOBILIÁRIA LTDA., CNPJ 40.812.440/0001-68, CRECI PR [nº]",
+ "corretor": "Corretor responsável: [nome], CRECI [nº]",
+ "imovel": {
+  "endereco": "Rua Fictícia, 100, apto 302, Ecoville, Curitiba-PR",
+  "descricao": "apartamento de 98 m² privativos, 3 quartos (1 suíte), 2 vagas",
+  "matricula": "nº 00.000, [cartório]",
+  "preco": "R$ 890.000,00 (oitocentos e noventa mil reais)"
+ },
+ "preambulo": "Pelo presente instrumento, os PROPRIETÁRIOS qualificados acima autorizam, **com exclusividade**, a EXP BRASIL CONSULTORIA IMOBILIÁRIA LTDA. (\"EXP\"), por meio do corretor responsável **[NOME DO CORRETOR]** (\"CORRETOR\"), a intermediar a venda do Imóvel, nos termos dos artigos 722 a 729 do Código Civil e das condições abaixo.",
+ "secoes": [
+  {
+   "titulo": "1. OBJETO, PRAZO E EXCLUSIVIDADE",
+   "itens": [
+    [
+     "1.1",
+     "A EXP conduzirá a venda do Imóvel, com exclusividade, por **[N] ([por extenso]) dias** contados da assinatura. Não há renovação automática; a prorrogação depende de aditivo escrito."
+    ],
+    [
+     "1.2",
+     "O PROPRIETÁRIO autoriza a EXP a promover visitas, divulgar o Imóvel com fotos, vídeos, planta e dados, instalar placa e receber propostas por escrito. A EXP não aceita proposta nem assina compromisso em nome do PROPRIETÁRIO. O sinal (arras) pertence ao PROPRIETÁRIO e pode ser pago diretamente a ele, contra recibo, ou depositado na conta de pagadoria da EXP, que o guarda como intermediária e o repassa nas condições da proposta aceita."
+    ],
+    [
+     "1.3",
+     "A EXP pode trabalhar em parceria com corretores e imobiliárias inscritos no CRECI, **sem acréscimo de honorários para o PROPRIETÁRIO**. Os parceiros não publicam anúncio próprio, e toda visita é conduzida ou acompanhada pelo CORRETOR."
+    ]
+   ]
+  },
+  {
+   "titulo": "2. HONORÁRIOS",
+   "itens": [
+    [
+     "2.1",
+     "Concretizada a venda, o PROPRIETÁRIO pagará à EXP honorários de **6% (seis por cento)** sobre o preço total da venda, em parcela única, no ato em que receber o valor total devido pela venda, salvo acordo escrito em sentido diverso."
+    ],
+    [
+     "2.2",
+     "Os honorários também são devidos: (i) se o Imóvel for vendido durante a vigência pelo próprio PROPRIETÁRIO ou por terceiros (art. 726 do Código Civil), salvo no encerramento da Cláusula 5; e (ii) se, aceita a proposta por escrito, o negócio não se concluir por arrependimento de qualquer das partes (art. 725 do Código Civil)."
+    ],
+    [
+     "2.3",
+     "Nenhum outro valor é cobrado do PROPRIETÁRIO. Produção e anúncio pago são custeados pela EXP e pelo CORRETOR, havendo venda ou não, ressalvadas as Cláusulas 7.1 e 8.1."
+    ]
+   ]
+  },
+  {
+   "titulo": "3. COMPROMISSOS DA EXP",
+   "itens": [
+    [
+     "3.1",
+     "A EXP, por meio do CORRETOR, assume os compromissos abaixo. Os prazos são em dias corridos, contados da assinatura, salvo outro marco indicado."
+    ],
+    {
+     "tabela": {
+      "colunas": [
+       "Compromisso",
+       "Prazo"
+      ],
+      "linhas": [
+       [
+        "a) Produção: fotos, vídeo curto, tour e planta",
+        "Até 5 dias após o preparo concluído"
+       ],
+       [
+        "b) Divulgação para a rede: base de compradores, corretores eXp e parceiros",
+        "Do 1º ao 14º dia"
+       ],
+       [
+        "c) Anúncio pago no ar (Meta e destaque em portais)",
+        "Até o 15º dia"
+       ],
+       [
+        "d) Visitas conduzidas pelo CORRETOR, um comprador por vez",
+        "Em toda visita"
+       ],
+       [
+        "e) Ficha de cada visita, com as notas do comprador",
+        "Até 24 horas após a visita"
+       ],
+       [
+        "f) Relatório do imóvel: contatos, contatos qualificados, visitas, notas das visitas, propostas e extrato do anúncio",
+        "A cada 7 dias"
+       ],
+       [
+        "g) Meta de 30 contatos por mês; abaixo disso, a EXP aumenta o investimento no mês seguinte e mostra no relatório",
+        "Mensal"
+       ]
+      ]
+     }
+    },
+    [
+     "3.2",
+     "Estes compromissos são de execução e de investimento, não de resultado: a EXP não promete prazo de venda, preço mínimo, número de visitas ou de propostas. Toda entrega é feita por e-mail ou WhatsApp do PROPRIETÁRIO, e o registro de envio vale como prova."
+    ]
+   ]
+  },
+  {
+   "titulo": "4. COMPROMISSOS DO PROPRIETÁRIO",
+   "itens": [
+    [
+     "4.1",
+     "O PROPRIETÁRIO se compromete a:"
+    ],
+    [
+     "",
+     "a) entregar, até o 3º dia, a matrícula atualizada, os carnês de IPTU e os documentos pessoais solicitados;"
+    ],
+    [
+     "",
+     "b) retirar, até o 7º dia, os anúncios do Imóvel publicados por terceiros e não contratar outro corretor durante a vigência;"
+    ],
+    [
+     "",
+     "c) concluir o preparo do Imóvel, conforme o checklist entregue pelo CORRETOR, no prazo combinado por escrito conforme os reparos listados;"
+    ],
+    [
+     "",
+     "d) permitir as visitas em horários combinados previamente com o CORRETOR, sem estar presente durante as visitas;"
+    ],
+    [
+     "",
+     "e) responder às propostas em até 5 dias e encaminhar ao CORRETOR quem o procurar diretamente;"
+    ],
+    [
+     "",
+     "f) manter em dia impostos e taxas até a entrega das chaves ao comprador."
+    ],
+    [
+     "4.2",
+     "Os prazos da EXP que dependem de providência do PROPRIETÁRIO contam a partir do cumprimento dessa providência."
+    ]
+   ]
+  },
+  {
+   "titulo": "5. GARANTIA · SAÍDA SEM ÔNUS",
+   "itens": [
+    [
+     "5.1",
+     "Se a EXP deixar de cumprir, no prazo, qualquer compromisso da Cláusula 3, o PROPRIETÁRIO poderá encerrar este contrato e a exclusividade **sem pagar multa, honorários, reembolso ou qualquer outro valor**. As partes reconhecem esta Cláusula como o critério objetivo de inércia ou ociosidade do art. 726 do Código Civil."
+    ],
+    [
+     "5.2",
+     "Para isso, o PROPRIETÁRIO informa por escrito qual compromisso não foi cumprido. A EXP terá 2 (dois) dias úteis para comprovar que o cumpriu dentro do prazo; entrega feita depois do prazo não impede o encerramento."
+    ],
+    [
+     "5.3",
+     "O encerramento não alcança negócio cuja proposta já tenha sido aceita por escrito pelo PROPRIETÁRIO antes da comunicação."
+    ]
+   ]
+  },
+  {
+   "titulo": "6. PREÇO",
+   "itens": [
+    [
+     "6.1",
+     "O preço inicial de anúncio é o do quadro acima. Qualquer alteração posterior só vale com a concordância escrita do PROPRIETÁRIO. Propostas abaixo do preço vigente são encaminhadas a ele, que decide livremente."
+    ]
+   ]
+  },
+  {
+   "titulo": "7. ENCERRAMENTO",
+   "itens": [
+    [
+     "7.1",
+     "O PROPRIETÁRIO pode rescindir este contrato sem motivo, a qualquer tempo, por escrito, reembolsando à EXP as despesas de produção e de anúncio pago realizadas até a data, comprovadas nos relatórios, sem honorários."
+    ],
+    [
+     "7.2",
+     "Encerrado o contrato pelo fim do prazo ou pela rescisão da Cláusula 7.1, os honorários serão devidos se o Imóvel for vendido, em até 12 (doze) meses, a comprador apresentado pela EXP e incluído na relação de interessados entregue por escrito ao PROPRIETÁRIO no encerramento (art. 727 do Código Civil). Esta regra não se aplica ao encerramento da Cláusula 5."
+    ]
+   ]
+  },
+  {
+   "titulo": "8. DISPOSIÇÕES GERAIS",
+   "itens": [
+    [
+     "8.1",
+     "O PROPRIETÁRIO declara que o Imóvel está livre de ônus, dívidas e ações que impeçam a venda, ressalvado: [o que a leitura da matrícula apontou, ou \"nada\"]. Se a venda não se concretizar por pendência não informada aqui, reembolsará à EXP as despesas comprovadas com certidões, documentos e anúncio."
+    ],
+    [
+     "8.2",
+     "As comunicações são válidas por e-mail ou WhatsApp, nos contatos deste instrumento. Havendo mais de um proprietário, todos assinam e respondem em conjunto; o cônjuge ou companheiro também assina, salvo no regime de separação absoluta de bens. Admite-se a assinatura eletrônica."
+    ],
+    [
+     "8.3",
+     "A EXP trata os dados pessoais do PROPRIETÁRIO somente para executar este contrato, na forma da Lei n.º 13.709/2018 (LGPD), compartilhando-os apenas com quem participa da venda."
+    ],
+    [
+     "8.4",
+     "Fica eleito o foro da Comarca de [cidade do imóvel]/[UF]."
+    ]
+   ]
+  }
+ ],
+ "local_data": "Curitiba/PR, ____ de __________ de 20__.",
+ "assinaturas": [
+  "CARLA EXEMPLO DA SILVA",
+  "[cônjuge, se precisar assinar]",
+  "EXP, por seu corretor [nome] · CRECI [nº]",
+  "Testemunha 1 · nome e CPF",
+  "Testemunha 2 · nome e CPF"
+ ]
+}

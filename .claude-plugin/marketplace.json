@@ -1,0 +1,14 @@
+{
+  "name": "rede-xeque-mate",
+  "description": "Central Xeque-Mate: o cérebro do corretor",
+  "owner": {
+    "name": "Rede Xeque-Mate"
+  },
+  "plugins": [
+    {
+      "name": "central-xeque-mate",
+      "source": "./plugins/central-xeque-mate",
+      "description": "Central Xeque-Mate: o cérebro do corretor"
+    }
+  ]
+}
