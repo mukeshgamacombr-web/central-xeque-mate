@@ -1,0 +1,12 @@
+{
+ "marca": {"escuro": "#0C0F24", "destaque": "#506CAA", "claro": "#FFFFFF"},
+ "pergunta": "Procura apartamento no Bigorrilho até R$ 800 mil?",
+ "titulo": "3 opções à venda hoje",
+ "imoveis": [
+  {"foto": "foto-0.jpg", "preco": "R$ 690 mil", "linha": "2 quartos, 68 m², 1 vaga"},
+  {"foto": "foto-1.jpg", "preco": "R$ 760 mil", "linha": "3 quartos, 82 m², 1 vaga"},
+  {"foto": "foto-2.jpg", "preco": "R$ 799 mil", "linha": "3 quartos, 90 m², 2 vagas"}
+ ],
+ "pedido": "Quer as fotos de cada um?",
+ "botao": "Me responde QUERO"
+}
