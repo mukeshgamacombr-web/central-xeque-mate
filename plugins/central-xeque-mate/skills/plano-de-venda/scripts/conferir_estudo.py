@@ -200,7 +200,7 @@ def conferir(R):
     tel = sum(1 for c in viz if c.get('conferido_em'))
     if viz and tel < len(viz):
         ressalvas.append(f'{tel} de {len(viz)} parecidos foram conferidos por telefone. Os preços são os pedidos no anúncio: ligar antes da reunião mostra quem já vendeu e quem aceita menos.')
-    regras = [[k, v[0], v[1], '; '.join(v[2][:4])] for k, v in conta.items()]
+    regras = [[k, v[0], v[1], '; '.join(v[2])] for k, v in conta.items()]
     return fim('reprovado' if faltas else modo, faltas, ressalvas, regras, itens, len(aprov), tel)
 
 
@@ -224,12 +224,15 @@ def relatorio(c):
     if c['faltas']: o += ['## Falta fazer', *[f'- {x}' for x in c['faltas']], '']
     if c['regras']:
         o += ['## Regra a regra', '| Regra | Passaram | Quem não passou |', '|---|---|---|', *[f'| {r} | {p} de {t} | {d or "nenhum"} |' for r, p, t, d in c['regras']], '']
+    if c.get('paradas'): o += ['## Parados, fora da conta', *[f'- {p.get("local") or p.get("id")}: R$ {p.get("pr", "?")}, {p.get("dias", "?")} dias no ar, {p.get("href", "sem link")}' for p in c['paradas']], '']
     if c['ressalvas']: o += ['## Ressalvas para o corretor', *[f'- {x}' for x in c['ressalvas']], '']
     return '\n'.join(o)
 
 
 def rodar(pasta):
-    c = conferir(json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')))
+    d = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8'))
+    c = conferir(d)
+    c['paradas'] = d.get('referencias_paradas', [])
     open(os.path.join(pasta, 'conferencia.md'), 'w', encoding='utf-8').write(relatorio(c))
     json.dump(c, open(os.path.join(pasta, 'conferencia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return c

@@ -18,6 +18,8 @@ Os nomes das ferramentas mudam de conector para conector. Use a que fizer a leit
 | Google Agenda | listar as agendas (ex.: `list_calendars`) | responde |
 | Meta Ads (opcional) | listar contas de anúncio (ex.: `ads_get_ad_accounts`) | responde com pelo menos 1 conta |
 
+**Transcrição de áudio:** testar 1 áudio (`transcribe_audios`). Se não funcionar, avisar em uma linha e pedir na entrevista 2 áudios recentes. Não trava a instalação.
+
 ## Linha de cada item na conferência final
 Na instalação guiada, o passo completo vem de `passo-a-passo.md`. Estas linhas são só para a lista da conferência final e para o modo ajuda.
 Uma linha. Copie e ajuste só o estado.

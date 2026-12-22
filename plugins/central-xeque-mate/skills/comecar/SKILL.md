@@ -139,8 +139,9 @@ Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado
 Com o sim:
 1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
 2. Peça para deixar "sempre permitir" nas leituras e em criar tarefa no Nexus.
-3. Rode a primeira ronda agora e mostre o resultado.
-4. Grave no Registro: `tarefa da manhã ligada` e `tarefa da tarde ligada`.
+3. Antes da primeira ronda, separe quem é cliente: mostre quem escreveu nos últimos 30 dias e não é lead, de 10 em 10 (nome ou número e data, sem o texto), com "proprietário, comprador, parceiro ou pessoal?". Ele para quando quiser. Não classificar sozinho. Regra em `ronda.md`, "Quem é cliente?".
+4. Rode a primeira ronda agora e mostre o resultado.
+5. Grave no Registro: `tarefa da manhã ligada` e `tarefa da tarde ligada`.
 
 Diga também: "Para ela ler o WhatsApp, deixe o computador ligado com o Xeque-Mate CRM aberto."
 Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez.
