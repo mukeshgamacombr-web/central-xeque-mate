@@ -1,0 +1,115 @@
+{
+ "saida": "v4-um-ano-parado.mp4",
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "cenas": [
+  {
+   "fala": "Um apartamento de R$ 1,2 milhão parado por 1 ano custa quase *R$ 150 mil* ao proprietário.",
+   "animacao": "coluna",
+   "dados": {
+    "valores": [
+     [
+      "condomínio e IPTU",
+      22800
+     ],
+     [
+      "dinheiro parado",
+      127027
+     ]
+    ]
+   },
+   "quando": {
+    "conta": "inicio",
+    "abre": "custa"
+   }
+  },
+  {
+   "fala": "Uma parte é o condomínio e o IPTU, que você *continua pagando*.",
+   "animacao": "coluna",
+   "quando": {
+    "um": "condomínio"
+   }
+  },
+  {
+   "fala": "O resto é o que o dinheiro da venda *renderia no banco* nesse ano.",
+   "animacao": "coluna",
+   "quando": {
+    "dois": "dinheiro"
+   }
+  },
+  {
+   "fala": "Se você tem um apartamento parado que não consegue vender, eu vou até ele e entendo *o que está atrapalhando*.",
+   "animacao": "planta",
+   "quando": {
+    "acende": "apartamento",
+    "vira": "eu",
+    "anda": "vou"
+   }
+  },
+  {
+   "fala": "Comparo com tudo que está à venda no seu prédio e ao redor, *um por um*.",
+   "animacao": "predio",
+   "quando": {
+    "acende": "tudo"
+   }
+  },
+  {
+   "fala": "E te entrego um estudo detalhado com o *preço real*, e não uma estimativa.",
+   "animacao": "folha",
+   "quando": {
+    "linhas": "entrego",
+    "tempo": "estudo",
+    "real": "preço"
+   }
+  },
+  {
+   "fala": "Não custa nada. Toca no botão e me manda o *nome do prédio* no WhatsApp.",
+   "animacao": "conversa",
+   "dados": {
+    "mensagens": [
+     {
+      "de": "ele",
+      "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+      "cena": 7,
+      "quando": "botão"
+     },
+     {
+      "de": "corretor",
+      "texto": "Recebi o seu pedido. Me diz o tamanho do apartamento? Aí a gente marca a visita.",
+      "cena": 7,
+      "quando": "prédio"
+     }
+    ]
+   }
+  }
+ ],
+ "botao_desde": {
+  "cena": 2
+ },
+ "final": {
+  "pergunta": "Seu apartamento está parado?",
+  "pedido": "Peça o seu estudo. Sem custo.",
+  "botao": "Pedir meu estudo",
+  "segundos": 3
+ },
+ "curto": {
+  "cenas": [
+   1,
+   4,
+   6,
+   7
+  ],
+  "ajustes": {
+   "1": {
+    "quando": {
+     "conta": "inicio",
+     "abre": "parado",
+     "um": "custa",
+     "dois": "quase"
+    }
+   }
+  }
+ }
+}

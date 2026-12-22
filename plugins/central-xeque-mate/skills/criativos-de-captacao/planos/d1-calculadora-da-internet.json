@@ -1,0 +1,92 @@
+{
+ "saida": "d1-calculadora-da-internet.mp4",
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "video": "/caminho/gravacao.mov",
+ "cenas": [
+  {
+   "fala": "A *calculadora de preço* de imóveis da internet nunca viu a sua cozinha.",
+   "tela": "cheio"
+  },
+  {
+   "fala": "Mesmo assim, ela te deu um *preço* para o seu apartamento.",
+   "tela": "dividido",
+   "animacao": "planta",
+   "dados": {
+    "comodo": "cozinha",
+    "preco": true
+   },
+   "quando": {
+    "acende": "preço"
+   }
+  },
+  {
+   "fala": "Ela não sabe se você reformou, nem se bate *sol de manhã*.",
+   "tela": "dividido",
+   "animacao": "sol"
+  },
+  {
+   "fala": "Eu vou até o seu imóvel e entendo as *particularidades* dele.",
+   "tela": "dividido",
+   "animacao": "planta",
+   "quando": {
+    "acende": "imóvel",
+    "vira": "vou",
+    "anda": "até"
+   }
+  },
+  {
+   "fala": "Comparo com tudo que está à venda no seu prédio e ao redor, *um por um*.",
+   "animacao": "predio",
+   "quando": {
+    "acende": "tudo"
+   }
+  },
+  {
+   "fala": "E te entrego um estudo detalhado com o *preço real*, e não uma estimativa.",
+   "animacao": "folha",
+   "quando": {
+    "linhas": "entrego",
+    "tempo": "estudo",
+    "real": "preço"
+   },
+   "tela": "dividido"
+  },
+  {
+   "fala": "Não custa nada. Toca no botão e me manda o *nome do prédio* no WhatsApp.",
+   "tela": "cheio",
+   "balao": {
+    "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+    "quando": "botão"
+   }
+  }
+ ],
+ "botao_desde": {
+  "cena": 5
+ },
+ "final": {
+  "pergunta": "Qual é o preço real do seu apartamento?",
+  "pedido": "Peça o seu estudo. Sem custo.",
+  "botao": "Pedir meu estudo",
+  "segundos": 3
+ },
+ "curto": {
+  "cenas": [
+   1,
+   2,
+   4,
+   6,
+   7
+  ],
+  "botao_desde": {
+   "cena": 5
+  },
+  "ajustes": {
+   "4": {
+    "nova": true
+   }
+  }
+ }
+}

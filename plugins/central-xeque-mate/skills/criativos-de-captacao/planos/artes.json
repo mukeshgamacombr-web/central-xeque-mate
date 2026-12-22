@@ -1,0 +1,36 @@
+{
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "artes": [
+  {
+   "nome": "a1-nao-vende",
+   "titulo": "Seu apartamento está anunciado há meses e não vende?",
+   "apoio": "Eu vou até ele, entendo o que está atrapalhando e te entrego um estudo com o preço real. Sem custo.",
+   "animacao": "anuncio",
+   "dados": {
+    "dias": [
+     1,
+     1,
+     247
+    ]
+   }
+  },
+  {
+   "nome": "a2-quanto-pedir",
+   "titulo": "Vai vender e não sabe quanto pedir?",
+   "apoio": "Eu vou até o seu apartamento e te entrego um estudo com o preço mais alto que ainda vende. Sem custo.",
+   "animacao": "barra",
+   "mostra": [
+    "volta"
+   ]
+  },
+  {
+   "nome": "a3-preco-real",
+   "titulo": "Qual é o preço real do seu apartamento?",
+   "apoio": "Eu vou até ele, comparo com tudo que está à venda por perto e te entrego um estudo detalhado. Sem custo.",
+   "animacao": "predio"
+  }
+ ]
+}

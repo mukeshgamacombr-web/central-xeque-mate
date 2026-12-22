@@ -1,0 +1,112 @@
+{
+ "saida": "v2-quanto-pedir.mp4",
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "cenas": [
+  {
+   "fala": "Está pensando em vender seu apartamento e *não sabe quanto pedir*?",
+   "animacao": "preco",
+   "quando": {
+    "para": "pedir"
+   }
+  },
+  {
+   "fala": "Se você pedir demais, ninguém liga e ele fica *meses parado*.",
+   "animacao": "barra",
+   "quando": {
+    "passa": "demais"
+   }
+  },
+  {
+   "fala": "Se você pedir de menos, vende rápido, mas *perde dinheiro*.",
+   "animacao": "barra",
+   "quando": {
+    "pouco": "menos"
+   }
+  },
+  {
+   "fala": "Eu vou até o seu apartamento e entendo as *particularidades* dele.",
+   "animacao": "planta",
+   "quando": {
+    "acende": "apartamento",
+    "vira": "vou",
+    "anda": "até"
+   }
+  },
+  {
+   "fala": "Comparo com tudo que está à venda no seu prédio e ao redor, *um por um*.",
+   "animacao": "predio",
+   "quando": {
+    "acende": "tudo"
+   }
+  },
+  {
+   "fala": "E te entrego um estudo detalhado com o preço *mais alto* que ainda vende.",
+   "animacao": "barra",
+   "dados": {
+    "comeca": "parado"
+   },
+   "quando": {
+    "volta": "mais"
+   }
+  },
+  {
+   "fala": "Não custa nada, e você não precisa decidir vender agora.",
+   "animacao": "folha",
+   "quando": {
+    "linhas": "inicio",
+    "tempo": 0.3,
+    "real": 0.7,
+    "carimbo1": "nada",
+    "carimbo2": "agora"
+   },
+   "dados": {
+    "carimbos": [
+     "SEM CUSTO",
+     "SEM COMPROMISSO"
+    ]
+   }
+  },
+  {
+   "fala": "Toca no botão e me manda o *nome do prédio* no WhatsApp.",
+   "animacao": "conversa",
+   "dados": {
+    "mensagens": [
+     {
+      "de": "ele",
+      "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+      "cena": 8,
+      "quando": "botão"
+     },
+     {
+      "de": "corretor",
+      "texto": "Recebi o seu pedido. Me diz o tamanho do apartamento? Aí a gente marca a visita.",
+      "cena": 8,
+      "quando": "prédio"
+     }
+    ]
+   }
+  }
+ ],
+ "botao_desde": {
+  "cena": 2,
+  "quando": "fica"
+ },
+ "final": {
+  "pergunta": "Pensando em vender?",
+  "pedido": "Descubra o preço mais alto que ainda vende.",
+  "botao": "Pedir meu estudo",
+  "segundos": 3
+ },
+ "curto": {
+  "cenas": [
+   1,
+   4,
+   6,
+   7,
+   8
+  ]
+ }
+}

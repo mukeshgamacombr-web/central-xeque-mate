@@ -1,0 +1,93 @@
+{
+ "saida": "v3-o-comprador-compara.mp4",
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "cenas": [
+  {
+   "fala": "Quem quer comprar no seu prédio *compara o seu apartamento* com todos os outros à venda.",
+   "animacao": "celular",
+   "quando": {
+    "meu": "apartamento"
+   }
+  },
+  {
+   "fala": "Se o seu está mais caro e a pessoa não entende o motivo, ela *nem liga*.",
+   "animacao": "celular",
+   "quando": {
+    "passa": "motivo"
+   }
+  },
+  {
+   "fala": "Você sabe *quanto estão pedindo* nos outros?",
+   "animacao": "celular",
+   "quando": {
+    "borra": "quanto"
+   }
+  },
+  {
+   "fala": "Eu vou até o seu apartamento e entendo as *particularidades* dele.",
+   "animacao": "planta",
+   "quando": {
+    "acende": "apartamento",
+    "vira": "vou",
+    "anda": "até"
+   }
+  },
+  {
+   "fala": "Comparo com tudo que está à venda no seu prédio e ao redor, *um por um*.",
+   "animacao": "predio",
+   "quando": {
+    "acende": "tudo"
+   }
+  },
+  {
+   "fala": "E te entrego um estudo detalhado com o *preço real*, e não uma estimativa.",
+   "animacao": "folha",
+   "quando": {
+    "linhas": "entrego",
+    "tempo": "estudo",
+    "real": "preço"
+   }
+  },
+  {
+   "fala": "Não custa nada. Toca no botão e me manda o *nome do prédio* no WhatsApp.",
+   "animacao": "conversa",
+   "dados": {
+    "mensagens": [
+     {
+      "de": "ele",
+      "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+      "cena": 7,
+      "quando": "botão"
+     },
+     {
+      "de": "corretor",
+      "texto": "Recebi o seu pedido. Me diz o tamanho do apartamento? Aí a gente marca a visita.",
+      "cena": 7,
+      "quando": "prédio"
+     }
+    ]
+   }
+  }
+ ],
+ "botao_desde": {
+  "cena": 2,
+  "quando": "caro"
+ },
+ "final": {
+  "pergunta": "Qual é o preço real do seu apartamento?",
+  "pedido": "Peça o seu estudo. Sem custo.",
+  "botao": "Pedir meu estudo",
+  "segundos": 3
+ },
+ "curto": {
+  "cenas": [
+   1,
+   4,
+   6,
+   7
+  ]
+ }
+}

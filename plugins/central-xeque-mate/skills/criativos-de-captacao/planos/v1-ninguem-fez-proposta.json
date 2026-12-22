@@ -1,0 +1,97 @@
+{
+ "saida": "v1-ninguem-fez-proposta.mp4",
+ "marca": {
+  "nome": "",
+  "assinatura": ""
+ },
+ "cenas": [
+  {
+   "fala": "Seu apartamento está anunciado há meses e *ninguém fez proposta*?",
+   "animacao": "anuncio",
+   "quando": {
+    "solta": "inicio",
+    "dispara": "há",
+    "carimbo": "proposta"
+   },
+   "dados": {
+    "dias": [
+     1,
+     30,
+     247
+    ]
+   }
+  },
+  {
+   "fala": "Pode ser o preço, pode ser o anúncio, pode ser a *visita*.",
+   "animacao": "paradas",
+   "quando": {
+    "p1": "preço",
+    "p2": "anúncio",
+    "p3": "visita"
+   }
+  },
+  {
+   "fala": "Eu vou até o seu apartamento e entendo as *particularidades* dele.",
+   "animacao": "planta",
+   "quando": {
+    "acende": "apartamento",
+    "vira": "vou",
+    "anda": "até"
+   }
+  },
+  {
+   "fala": "Comparo com tudo que está à venda no seu prédio e ao redor, *um por um*.",
+   "animacao": "predio",
+   "quando": {
+    "acende": "tudo"
+   }
+  },
+  {
+   "fala": "E te entrego um estudo detalhado, com o motivo de não ter vendido e o *preço real* dele.",
+   "animacao": "folha",
+   "quando": {
+    "linhas": "entrego",
+    "tempo": "estudo",
+    "real": "preço"
+   }
+  },
+  {
+   "fala": "Não custa nada. Toca no botão e me manda o *nome do prédio* no WhatsApp.",
+   "animacao": "conversa",
+   "dados": {
+    "mensagens": [
+     {
+      "de": "ele",
+      "texto": "Quero o estudo do meu apartamento. O prédio é: Edifício Exemplo",
+      "cena": 6,
+      "quando": "botão"
+     },
+     {
+      "de": "corretor",
+      "texto": "Recebi o seu pedido. Me diz o tamanho do apartamento? Aí a gente marca a visita.",
+      "cena": 6,
+      "quando": "prédio"
+     }
+    ]
+   }
+  }
+ ],
+ "botao_desde": {
+  "cena": 2,
+  "quando": "anúncio"
+ },
+ "final": {
+  "pergunta": "Seu apartamento não vende?",
+  "pedido": "Peça o seu estudo. Sem custo.",
+  "botao": "Pedir meu estudo",
+  "segundos": 3
+ },
+ "curto": {
+  "cenas": [
+   1,
+   3,
+   5,
+   6
+  ]
+ }
+}
