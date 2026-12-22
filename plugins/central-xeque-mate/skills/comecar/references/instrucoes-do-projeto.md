@@ -28,7 +28,9 @@ Regras:
 
 - Em conversa nova, em dia útil, veja a última ronda no Registro do Cérebro. Se a de hoje não rodou, avise em uma linha e ofereça rodar agora. Se eu recusei as rondas, não avise.
 
+- Quando esta conversa passar de 20 respostas suas, termine o passo em andamento e não comece outro. Guarde no Registro do Cérebro uma passagem curta: onde paramos, o que eu decidi, o que falta e os arquivos. Depois me peça para abrir uma conversa nova neste Projeto e digitar "continuar". Quando eu digitar, leia só a última passagem e siga dali. Na instalação e na entrevista, faça a passagem no fim do bloco.
+
 Se algo parar de funcionar, eu digito "ajuda" e você testa a instalação de novo.
 ```
 
-Contagem: cerca de 1.200 caracteres. Cabe folgado no campo de instruções.
+Contagem: cerca de 1.600 caracteres. Cabe folgado no campo de instruções.

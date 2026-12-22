@@ -1,6 +1,6 @@
 ---
 name: contato-com-proprietario
-description: "Responde o proprietário que quer vender, do primeiro oi até a reunião marcada, e cuida de quem ficou pensando: pede prédio, bairro e metragem, oferece 2 horários, nunca fala preço por mensagem. Use ao colar conversa ou aviso de proprietário, em \"marca a reunião\", \"véspera\", \"nutrição\" ou /contato-com-proprietario."
+description: "Marca a reunião com o proprietário que quer vender e lembra de quem ficou pensando: oferece 2 horários, escreve a mensagem, cria o evento, prepara a véspera e a data de retorno. Use em \"marca com o João\", \"marca a reunião\", \"véspera\", \"ficou de pensar\", \"nutrição\" ou ao colar conversa de proprietário."
 ---
 
 # contato-com-proprietario (Rede Xeque-Mate)
