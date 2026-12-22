@@ -61,7 +61,7 @@ Uma linha. Copie e ajuste só o estado.
 `✅ Meu placar: contando desde [DD/MM]. Ele fica na aba Placar do Xeque-Mate CRM.`
 
 **Xeque-Mate CRM, versão antiga**
-`❌ Xeque-Mate CRM: sua versão é antiga. Baixe a 1.9 (<LINK DA PASTA DO CRM>), instale por cima e abra.`
+`❌ Xeque-Mate CRM: sua versão é antiga. Baixe a 1.9 (https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing), instale por cima e abra.`
 
 **Claude no Chrome, não conferido aqui**
 `➖ Claude no Chrome: não deu para testar nesta conversa. Testo na primeira vez que precisar.`

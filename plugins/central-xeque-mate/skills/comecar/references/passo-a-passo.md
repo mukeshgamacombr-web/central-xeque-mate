@@ -105,16 +105,17 @@ Versão curta: Em Conectores, clique em Nexus > Conectar. Entre de novo com a co
 ## 6. Xeque-Mate CRM
 Porquê: é por ele que eu leio seu WhatsApp e deixo mensagem pronta para você mandar.
 O Xeque-Mate CRM é um app que fica no seu computador. Ele cria um endereço só seu. Precisa ser a versão 1.9 ou mais nova.
-1. Baixe o app: <LINK DA PASTA DO CRM>. Escolha o arquivo do seu computador, instale e abra.
+1. Baixe o app: https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing
+   Escolha o arquivo da versão 1.9 do seu computador: **Windows** (Windows-x64), **Mac com chip Apple** (Mac-AppleSilicon) ou **Mac com Intel** (Mac-Intel). Instale e abra.
 2. Leia o QR code com o celular (WhatsApp > Aparelhos conectados > Conectar aparelho).
 3. No app, copie o endereço do conector.
 4. Em https://claude.ai/customize/connectors, clique em + Adicionar > Adicionar conector personalizado.
 5. Nome: Xeque-Mate CRM. Cole o endereço. Clique em Adicionar e depois em Conectar.
 
 Qual Mac é o dele (se ele não souber): menu da maçã > Sobre este Mac. "Chip Apple M1, M2..." é Mac novo. "Processador Intel" é Mac Intel.
-Enquanto `<LINK DA PASTA DO CRM>` estiver sem endereço, diga no lugar do item 1: "A equipe da Rede te manda o app pelo WhatsApp. Instale e abra."
+A pasta tem uma subpasta com versões antigas: não usar. O link não abriu: "A equipe da Rede te manda o app pelo WhatsApp."
 App fechado (a ligação responde que o Xeque-Mate CRM está offline): não é erro de instalação. "O Xeque-Mate CRM está fechado no seu computador. Abra o app e me responda ok." O computador precisa ficar ligado com o app aberto para eu ler o WhatsApp.
-App antigo (versão abaixo de 1.9): "Seu Xeque-Mate CRM está numa versão antiga. Baixe a 1.9, instale por cima e abra." Conta como falta até atualizar. Não ofereça deixar para depois.
+App antigo (versão abaixo de 1.9): "Seu Xeque-Mate CRM está numa versão antiga. Baixe a 1.9 na mesma pasta, instale por cima e abra." Conta como falta até atualizar. Não ofereça deixar para depois.
 Versão curta (o WhatsApp saiu): A ligação está certa, mas o seu WhatsApp desconectou. No app do Xeque-Mate CRM, leia o QR code de novo pelo celular.
 Sincronizando o histórico (aparece uma porcentagem): "O Xeque-Mate CRM está puxando suas conversas antigas. Deixe o app aberto até chegar a 100%. A leitura do seu jeito de escrever precisa disso."
 Recebimento parado: "O Xeque-Mate CRM parou de receber mensagens. Feche e abra o app. Se continuar, leia o QR code de novo."

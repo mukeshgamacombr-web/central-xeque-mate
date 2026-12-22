@@ -3,9 +3,11 @@
 
 Gera placa, cartão (frente e verso), foto de perfil, capa, assinatura e apresentação
 de uma página, na marca do corretor. O texto que entra é o texto que sai.
+Obrigatórios: nome, telefone (com DDD) e creci. "empresa" é "eXp Realty" se não vier.
 """
 import json
 import os
+import re
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -13,10 +15,26 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fontes")
 
 
+def conferir_telefone(tel):
+    """Telefone errado numa placa custa caro: confere DDD e quantidade de dígitos."""
+    n = re.sub(r"\D", "", str(tel))
+    if len(n) in (12, 13) and n.startswith("55"):
+        n = n[2:]
+    if len(n) not in (10, 11):
+        return f"telefone '{tel}' tem {len(n)} dígitos; precisa de DDD + 8 ou 9 (ex.: (16) 99000-0000)"
+    if n[0] == "0" or n[1] == "0":
+        return f"telefone '{tel}': o DDD {n[:2]} não existe"
+    if len(n) == 11 and n[2] != "9":
+        return f"telefone '{tel}': celular com 9 dígitos começa com 9"
+    return None
+
+
 class Kit:
     def __init__(self, d, saida):
         self.d, self.saida = d, saida
         m = d.get("marca", {})
+        self.empresa = d.get("empresa") or "eXp Realty"
+        self.registro = f"{self.empresa} · CRECI {d['creci']}"
         self.escuro = m.get("escuro", "#0C0F24")
         self.destaque = m.get("destaque", "#506CAA")
         self.fundo = m.get("fundo", "#FFFFFF")
@@ -26,7 +44,19 @@ class Kit:
         self.fina = m.get("fonte_texto_arquivo", os.path.join(FONTES, "Manrope-SemiBold.ttf"))
 
     def fonte(self, tam, forte=True):
-        return ImageFont.truetype(self.forte if forte else self.fina, tam)
+        fo = ImageFont.truetype(self.forte if forte else self.fina, tam)
+        try:
+            eixos = fo.get_variation_axes()
+        except OSError:  # fonte comum, sem eixos
+            return fo
+        # fonte variável abre no peso mais fino: fixa 700 no título e 500 no texto
+        valores = []
+        for e in eixos:
+            nome = e["name"].decode() if isinstance(e["name"], bytes) else str(e["name"])
+            v = (700 if forte else 500) if nome.lower() in ("weight", "wght") else e["default"]
+            valores.append(max(e["minimum"], min(e["maximum"], v)))
+        fo.set_variation_by_axes(valores)
+        return fo
 
     def linhas(self, dr, texto, f, largura):
         out, atual = [], ""
@@ -75,7 +105,7 @@ class Kit:
         dr.rectangle((200, 900, 3000, 940), fill=self.destaque)
         self.escrever(dr, 200, 1060, self.d["telefone"], 330, self.claro, 2800, max_linhas=1)
         self.escrever(dr, 200, 1680, self.d["nome"], 170, self.claro, 2800, max_linhas=1)
-        self.escrever(dr, 200, 1980, "CRECI " + self.d["creci"], 110, self.claro, 2800, False, 1)
+        self.escrever(dr, 200, 1980, self.registro, 110, self.claro, 2800, False, 1)
         self.salvar(img, "placa-80x60.png", 102)
 
     def cartao(self):
@@ -93,7 +123,7 @@ class Kit:
         dr.rectangle((0, 0, 40, 697), fill=self.destaque)
         y = self.escrever(dr, 100, 90, self.d["nome"], 72, self.texto, 920)
         y = self.escrever(dr, 100, y + 8, self.d.get("frase", ""), 36, self.destaque, 920, False, 2)
-        for t in [self.d["telefone"], self.d.get("email"), self.d.get("instagram"), "CRECI " + self.d["creci"]]:
+        for t in [self.d["telefone"], self.d.get("email"), self.d.get("instagram"), self.registro]:
             y = self.escrever(dr, 100, max(y + 6, 340) if t == self.d["telefone"] else y + 6, t, 40, self.texto, 920, False, 1)
         self.salvar(img, "cartao-verso.png", 300)
 
@@ -122,7 +152,7 @@ class Kit:
         img, dr = self.nova(600, 200, self.fundo)
         dr.rectangle((0, 0, 10, 200), fill=self.destaque)
         y = self.escrever(dr, 34, 24, self.d["nome"], 34, self.texto, 540, True, 1)
-        for t in [self.d.get("frase"), self.d["telefone"], "CRECI " + self.d["creci"]]:
+        for t in [self.d.get("frase"), self.d["telefone"], self.registro]:
             y = self.escrever(dr, 34, y + 2, t, 20, self.texto, 540, False, 1)
         self.salvar(img, "assinatura.png")
 
@@ -142,7 +172,7 @@ class Kit:
             y += 36
         if y > 1620:
             sys.exit("apresentação: texto demais para uma página, encurte os blocos")
-        self.escrever(dr, 90, 1650, f"{self.d['telefone']} · {self.d.get('instagram', '')} · CRECI {self.d['creci']}", 30, self.texto, 1060, False, 1)
+        self.escrever(dr, 90, 1650, f"{self.d['telefone']} · {self.d.get('instagram', '')} · {self.registro}", 30, self.texto, 1060, False, 1)
         self.salvar(img, "apresentacao-a4.png", 150)
         img.save(os.path.join(self.saida, "apresentacao-a4.pdf"), resolution=150)
 
@@ -152,6 +182,9 @@ def main():
     for campo in ("nome", "telefone", "creci"):
         if not d.get(campo):
             sys.exit(f"falta '{campo}' no kit.json")
+    erro = conferir_telefone(d["telefone"])
+    if erro:
+        sys.exit(erro)
     os.makedirs(sys.argv[2], exist_ok=True)
     k = Kit(d, sys.argv[2])
     for peca in d.get("pecas", ["placa", "cartao", "perfil", "capa", "assinatura", "apresentacao"]):

@@ -16,8 +16,8 @@ Modelos de página (detalhes em references/estrutura.md):
         com os 6 dados), fechamento-lead, capa-quiz e pista (só story)
   v0.1  capa, destaque, foto-icones, dividido, grade, colagem, galeria, fechamento
 
-Conferência automática (trava o card e manda para _reprovado/): texto encostando em
-texto, letra menor que 28 px, contraste baixo e fonte que desenha acento fora do lugar.
+Conferência automática (trava o card e manda para _reprovado/): texto fora da tela,
+texto em cima da foto num modelo de fundo liso, texto encostando em texto, letra menor que 28 px, contraste baixo e fonte que desenha acento fora do lugar.
 Saídas: um PNG por card, _folha.jpg (para a conferência visual) e meta.json
 (título por card, quando o plano tem "titulo_meta"). "capas_extras" gera 01b, 01c.
 Formatos: 4x5 (1080x1350, padrão), 3x4 (1080x1440), 1x1 (1080x1080), 9x16 (1080x1920).
@@ -45,6 +45,8 @@ MARCA_PADRAO = {
     # Creme/caramelo só entra se vier no marca.md do corretor.
     "fundo": "#FFFFFF", "texto": "#0C0F24", "destaque": "#506CAA", "escuro": "#0C0F24",
     "claro_sobre_escuro": "#FFFFFF",
+    # cor do preço e dos detalhes em card escuro; None = o código clareia o destaque até dar para ler
+    "destaque_sobre_escuro": None,
     "fonte_titulo": "Manrope-Bold.ttf",
     "fonte_italico": "Manrope-SemiBold.ttf",
     "fonte_numero": "Manrope-Bold.ttf",
@@ -66,6 +68,55 @@ def tom(cor, fator):
     return tuple(int(c * 255) for c in colorsys.hls_to_rgb(hh, max(0, min(1, l * fator)), s))
 
 
+def luminancia(cor):
+    c = [v / 255 for v in cor]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contraste(a, b):
+    a, b = luminancia(a), luminancia(b)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def destaque_no_escuro(marca):
+    """Cor de destaque que dá para ler sobre o escuro da marca (mínimo 4,5:1, com folga)."""
+    esc = rgb(marca["escuro"])
+    painel = [esc, tom(esc, 1.6)]  # o fechamento usa um degradê entre os dois
+    le = lambda cor: min(contraste(cor, p) for p in painel) >= 5.0
+    pedido = marca.get("destaque_sobre_escuro")
+    if pedido:
+        if le(rgb(pedido)):
+            return rgb(pedido)
+        print(f"AVISO: destaque_sobre_escuro {pedido} não dá leitura sobre {marca['escuro']}; clareei a cor.", file=sys.stderr)
+    base = rgb(pedido or marca["destaque"])
+    for passo in range(135, 400, 5):
+        cor = tom(base, passo / 100)
+        if le(cor):
+            return cor
+    return rgb(marca["claro_sobre_escuro"])
+
+
+# fonte variável abre no peso mais fino: o peso é fixado aqui, pelo uso
+PESO = {"fonte_titulo": 700, "fonte_titulo_forte": 700, "fonte_numero": 700, "fonte_forte": 700,
+        "fonte_texto": 500, "fonte_italico": 500}
+
+
+def abrir_fonte(caminho, tam, uso):
+    fo = ImageFont.truetype(caminho, tam)
+    try:
+        eixos = fo.get_variation_axes()
+    except OSError:  # fonte comum, sem eixos
+        return fo
+    valores = []
+    for e in eixos:
+        nome = e["name"].decode() if isinstance(e["name"], bytes) else str(e["name"])
+        v = PESO.get(uso, 500) if nome.lower() in ("weight", "wght") else e["default"]
+        valores.append(max(e["minimum"], min(e["maximum"], v)))
+    fo.set_variation_by_axes(valores)
+    return fo
+
+
 def caminho_fonte(nome):
     if os.path.isabs(nome) and os.path.exists(nome):
         return nome
@@ -77,6 +128,7 @@ class Pagina:
         self.m, self.w, self.h, self.base = marca, w, h, base
         self.fundo, self.tx = rgb(marca["fundo"]), rgb(marca["texto"])
         self.ds, self.esc = rgb(marca["destaque"]), rgb(marca["escuro"])
+        self.ds_esc = destaque_no_escuro(marca)
         self.img = Image.new("RGB", (w, h), self.fundo)
         self.d = ImageDraw.Draw(self.img)
         self.u = w / 1080.0
@@ -86,13 +138,14 @@ class Pagina:
         # conferência automática: mapa de quem ocupa cada pixel de texto + problemas achados
         self.rotulos = np.zeros((h, w), dtype=np.int16)
         self.textos = [""]
+        self.sobre_foto = np.zeros((h, w), dtype=bool)  # foto que ocupa só parte do card
         self.problemas = []
 
     # ---------------- utilidades ----------------
     def f(self, qual, tam):
         k = (qual, int(tam))
         if k not in self._c:
-            self._c[k] = ImageFont.truetype(caminho_fonte(self.m[qual]), max(8, int(tam * self.u)))
+            self._c[k] = abrir_fonte(caminho_fonte(self.m[qual]), max(8, int(tam * self.u)), qual)
         return self._c[k]
 
     def foto(self, f, caixa):
@@ -105,6 +158,8 @@ class Pagina:
             print(f"AVISO: {os.path.basename(cam)} ampliada {esc:.1f}x (foto pequena demais, vai ficar borrada)", file=sys.stderr)
         im = ImageOps.fit(im, (x1 - x0, y1 - y0), Image.LANCZOS, centering=foco)
         self.img.paste(im, (x0, y0))
+        if (x1 - x0) < self.w or (y1 - y0) < self.h:  # foto de card inteiro leva texto por cima, com sombra
+            self.sobre_foto[max(0, y0):y1, max(0, x0):x1] = True
 
     def esmaecer(self, y0, y1, de_cima, forca=0.92):
         alt = int(y1 - y0)
@@ -130,6 +185,7 @@ class Pagina:
             x -= w
         if not str(txt).strip():
             return w
+        self._dentro_da_tela(x, y, txt, fo, w, esp)
         # máscara só deste texto (para conferir encosto e contraste antes de desenhar)
         mask = Image.new("L", (self.w, self.h), 0)
         dm = ImageDraw.Draw(mask)
@@ -137,6 +193,16 @@ class Pagina:
         self._conferir(txt, fo, cor, mask)
         self._desenhar(self.d, x, y, txt, fo, cor, esp)
         return w
+
+    def _dentro_da_tela(self, x, y, txt, fo, w, esp):
+        """A máscara corta o que passa da borda, então a medida vem da caixa do texto."""
+        cx = self.d.textbbox((x, y), txt, font=fo, **FEAT)
+        x0, y0, x1, y1 = cx[0], cx[1], (x + w if esp else cx[2]), cx[3]
+        lados = [n for n, fora in (("esquerda", x0 < -1), ("direita", x1 > self.w + 1),
+                                   ("em cima", y0 < -1), ("embaixo", y1 > self.h + 1)) if fora]
+        if lados:
+            curto = (txt[:28] + "…") if len(txt) > 28 else txt
+            self.problemas.append(f"texto cortado ({', '.join(lados)}) em \"{curto}\"")
 
     def _desenhar(self, d, x, y, txt, fo, cor, esp):
         if not esp:
@@ -167,6 +233,9 @@ class Pagina:
         minimo = 3.0 if fo.size >= 40 * self.u else 4.5
         if razao < minimo:
             self.problemas.append(f"contraste baixo ({razao:.1f}:1) em \"{curto}\"")
+        # texto que devia ficar no fundo liso e subiu na foto
+        if self.sobre_foto[m].mean() > 0.01:
+            self.problemas.append(f"texto em cima da foto em \"{curto}\"")
         # 3) encosto: a letra (com 3 px de folga) não pode tocar outro texto
         folga = np.asarray(mask.filter(ImageFilter.MaxFilter(7))) > 100
         outros = self.rotulos[folga]
@@ -523,21 +592,22 @@ class Pagina:
             t = max(0, 1 - i / (alt * 0.55))
             dp.line([(0, i), (self.w, i)], fill=tuple(int(self.esc[k] + (claro[k] - self.esc[k]) * t) for k in range(3)))
         self.img.paste(painel, (0, int(yb)))
+        self.sobre_foto[int(yb):, :] = False
         cl = rgb(self.m["claro_sobre_escuro"])
-        ouro = tom(self.ds, 1.35)
+        ouro = self.ds_esc
         self.filete(0, self.w, yb, ouro, 2.5)
         # distribui os blocos no painel
         blocos = []
         if p.get("kicker"):
             blocos.append(("kicker", 40))
-        blocos.append(("titulo", 84))
+        blocos.append(("titulo", 102))
         if p.get("sub"):
             blocos.append(("sub", 40))
         blocos.append(("fil", 14))
         if p.get("preco"):
-            blocos.append(("preco", 112))
+            blocos.append(("preco", 138))
         if p.get("condicao"):
-            blocos.append(("condicao", 70))
+            blocos.append(("condicao", 86))
         if p.get("itens"):
             blocos += [("itens", 104)]
         blocos.append(("fil", 14))
@@ -570,7 +640,7 @@ class Pagina:
                 fo = self.caber(p["preco"], "fonte_numero", 118 * k, self.w - 2 * self.mg, 0, 1)
                 self.texto(self.w / 2, y - 8 * self.u, p["preco"], fo, ouro, 0, "centro")
             elif nome == "condicao":
-                fo = self.f("fonte_italico", 62 * k)
+                fo = self.caber(p["condicao"], "fonte_italico", 62 * k, self.w - 2 * self.mg, 0, 1)
                 self.texto(self.w / 2, y, p["condicao"], fo, cl, 0, "centro")
             elif nome == "itens":
                 its = p["itens"][:3]
@@ -616,6 +686,7 @@ class Pagina:
         x0 = cx - tw / 2 - pad * self.u
         self.d.rounded_rectangle([x0, cy - h / 2, cx + tw / 2 + pad * self.u, cy + h / 2],
                                  radius=h / 2, fill=fundo)
+        self.sobre_foto[max(0, int(cy - h / 2)):int(cy + h / 2), max(0, int(x0)):int(cx + tw / 2 + pad * self.u)] = False
         self.texto(cx, cy - fo.size * 0.58, txt, fo, cor, esp, "centro")
         return x0
 
@@ -684,14 +755,15 @@ class Pagina:
         yb = self.h * 0.52
         self.foto(p["foto"], (0, 0, self.w, yb))
         x = 72 * self.u
-        fo = self.f("fonte_numero", 360)
+        lw = self.w - 2 * x
+        fo = self.caber(str(p["numero"]), "fonte_numero", 360, lw, 0, 1)
         topo_num = yb + 20 * self.u - self.d.textbbox((0, 0), str(p["numero"]), font=fo, **FEAT)[1]
         self.texto(x, topo_num, str(p["numero"]), fo, self.ds)
         y = topo_num + self.d.textbbox((0, 0), str(p["numero"]), font=fo, **FEAT)[3] + 24 * self.u
-        self.texto(x, y, p["rotulo"].upper(), self.f("fonte_forte", 50), self.tx, 6)
+        self.texto(x, y, p["rotulo"].upper(), self.caber(p["rotulo"].upper(), "fonte_forte", 50, lw, 6, 1), self.tx, 6)
         y += 85 * self.u
         if p.get("frase"):
-            self.bloco(x, y, p["frase"], self.f("fonte_italico", 58), self.tx, self.w - 2 * x, 0, 1.12)
+            self.bloco(x, y, p["frase"], self.caber(p["frase"], "fonte_italico", 58, lw, 0, 3), self.tx, lw, 0, 1.12)
         self.logo(self.w - self.mg, self.h - 70 * self.u, 52)
 
     def pergunta(self, p):
@@ -735,21 +807,21 @@ class Pagina:
         self.img.paste(Image.new("RGB", (self.w, self.h), self.esc))
         if p.get("foto"):
             self.foto(p["foto"], (0, 0, self.w, self.h * 0.30))
-            self.filete(0, self.w, self.h * 0.30, tom(self.ds, 1.35), 2.5)
+            self.filete(0, self.w, self.h * 0.30, self.ds_esc, 2.5)
         cl = rgb(self.m["claro_sobre_escuro"])
-        ouro = tom(self.ds, 1.35)
+        ouro = self.ds_esc
         topo = self.h * 0.30 if p.get("foto") else 0
-        y = topo + (self.h - 140 * self.u - topo - 560 * self.u) / 2
+        y = topo + (self.h - 140 * self.u - topo - 600 * self.u) / 2
         if p.get("kicker"):
             self.texto(self.w / 2, y, p["kicker"].upper(), self.f("fonte_texto", 32), ouro, 8, "centro")
             y += 70 * self.u
         fo = self.caber(p["preco"], "fonte_numero", 150, self.w - 2 * self.mg, 0, 1)
         self.texto(self.w / 2, y, p["preco"], fo, ouro, 0, "centro")
-        y += fo.size * 1.1
+        y += fo.size * 1.22 + 26 * self.u  # respiro entre o preço e a condição
         if p.get("condicao"):
-            fo = self.f("fonte_italico", 66)
+            fo = self.caber(p["condicao"], "fonte_italico", 66, self.w - 2 * self.mg, 0, 1)
             self.texto(self.w / 2, y, p["condicao"], fo, cl, 0, "centro")
-            y += fo.size * 1.7
+            y += max(fo.size * 1.7, 104 * self.u)
         if p.get("cta"):  # carrossel de perfil; no anúncio o botão do Meta já é a chamada
             fo = self.caber(p["cta"], "fonte_forte", 50, self.w * 0.78, 2, 1)
             self.pilula(self.w / 2, y + fo.size * 0.9, p["cta"], fo, self.ds, cl, 2, 44)
@@ -792,7 +864,7 @@ class Pagina:
                 cx0 = x + i * (cw + gap)
                 self.d.rounded_rectangle([cx0, y, cx0 + cw, y + ch], radius=18 * self.u,
                                          outline=cl, width=max(2, int(3 * self.u)))
-                self.texto(cx0 + cw / 2, y + 12 * self.u, letra, fl, tom(self.ds, 1.45), 3, "centro")
+                self.texto(cx0 + cw / 2, y + 12 * self.u, letra, fl, self.ds_esc, 3, "centro")
                 self.texto(cx0 + cw / 2, y + 40 * self.u, valor, fv, cl, 0, "centro")
             y += ch
         if p.get("rodape"):
@@ -889,7 +961,7 @@ def conferir_acentos(marca):
     for chave, nome in marca.items():
         if not chave.startswith("fonte_") or not nome:
             continue
-        fo = ImageFont.truetype(caminho_fonte(nome), 120)
+        fo = abrir_fonte(caminho_fonte(nome), 120, chave)
         d0 = ImageDraw.Draw(Image.new("L", (10, 10)))
         # palavra com acento x mesma palavra sem acento: o acento tem que cair sobre a sua letra
         for com, sem, k in (("Perequê", "Pereque", 6), ("Itajaí", "Itajaı", 5), ("você", "voce", 3),
