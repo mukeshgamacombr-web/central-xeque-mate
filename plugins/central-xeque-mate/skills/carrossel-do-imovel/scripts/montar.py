@@ -327,8 +327,8 @@ class Pagina:
 
     def logo_entre_filetes(self, cy, cor_logo=None, cor_fil=None):
         lw = self.logo(self.w / 2, cy, 78, "centro", cor_logo)
-        if not lw:
-            return self.filete(self.mg, self.w - self.mg, cy, cor_fil)
+        if not lw:  # sem logo, sem filete solto
+            return
         g = 40 * self.u
         self.filete(self.mg, self.w / 2 - lw / 2 - g, cy, cor_fil)
         self.filete(self.w / 2 + lw / 2 + g, self.w - self.mg, cy, cor_fil)
@@ -391,7 +391,7 @@ class Pagina:
         fo = self.caber(nome, "fonte_titulo", 128, self.w * 0.56, 0, 1)
         nw = self.texto(x, y - fo.size * 0.10, nome, fo, tom(self.ds, 0.72))
         self.filete(x + nw + 30 * self.u, self.w - self.mg - 120 * self.u, y + fo.size * 0.55)
-        y += fo.size * 0.98
+        y += fo.size * 1.14  # o título não encosta no que vem embaixo
         if p.get("local"):
             fo = self.caber(p["local"].upper(), "fonte_forte", 30, self.w - x - self.mg - 50 * self.u, 7, 1)
             self.icone("localizacao", x + 14 * self.u, y + fo.size * 0.5, 40 * self.u, self.ds)
@@ -602,8 +602,8 @@ class Pagina:
             blocos.append(("kicker", 40))
         blocos.append(("titulo", 102))
         if p.get("sub"):
-            blocos.append(("sub", 40))
-        blocos.append(("fil", 14))
+            blocos.append(("sub", 46))
+        blocos.append(("fil", 24))
         if p.get("preco"):
             blocos.append(("preco", 138))
         if p.get("condicao"):
@@ -612,11 +612,11 @@ class Pagina:
             blocos += [("itens", 104)]
         blocos.append(("fil", 14))
         for _ in p.get("linhas", []):
-            blocos.append(("linha", 50))
+            blocos.append(("linha", 64))
         if p.get("chamada"):
-            blocos += [("fil", 14), ("chamada", 74)]
+            blocos += [("fil", 24), ("chamada", 92)]
         if p.get("chamada_sub"):
-            blocos.append(("chamada_sub", 34))
+            blocos.append(("chamada_sub", 40))
         total = sum(b[1] for b in blocos) * self.u
         disp = (self.h - 120 * self.u) - (yb + 22 * self.u)
         k = min(1.0, disp / total)
@@ -625,7 +625,7 @@ class Pagina:
         for nome, alt_b in blocos:
             a = alt_b * self.u * k
             if nome == "kicker":
-                fo = self.f("fonte_texto", 30 * k)
+                fo = self.f("fonte_texto", max(28, 30 * k))
                 w = self.texto(self.w / 2, y, p["kicker"].upper(), fo, ouro, 8, "centro")
                 self.filete(self.mg + 90 * self.u, self.w / 2 - w / 2 - 24 * self.u, y + fo.size * 0.45, ouro)
                 self.filete(self.w / 2 + w / 2 + 24 * self.u, self.w - self.mg - 90 * self.u, y + fo.size * 0.45, ouro)
@@ -633,7 +633,7 @@ class Pagina:
                 fo = self.caber(p["titulo"], "fonte_italico", 78 * k, self.w - 2 * self.mg, 0, 1)
                 self.texto(self.w / 2, y, p["titulo"], fo, cl, 0, "centro")
             elif nome == "sub":
-                self.texto(self.w / 2, y, p["sub"].upper(), self.f("fonte_texto", 24 * k), cl, 6, "centro")
+                self.texto(self.w / 2, y, p["sub"].upper(), self.f("fonte_texto", max(28, 30 * k)), cl, 6, "centro")
             elif nome == "fil":
                 self.filete(self.mg + 30 * self.u, self.w - self.mg - 30 * self.u, y + a / 2, ouro, 1.4)
             elif nome == "preco":
@@ -664,7 +664,7 @@ class Pagina:
                 fo = self.f("fonte_italico", 66 * k)
                 self.texto(self.w / 2, y, p["chamada"], fo, cl, 0, "centro")
             elif nome == "chamada_sub":
-                self.texto(self.w / 2, y, p["chamada_sub"].upper(), self.f("fonte_texto", 22 * k), ouro, 6, "centro")
+                self.texto(self.w / 2, y, p["chamada_sub"].upper(), self.f("fonte_texto", max(28, 30 * k)), ouro, 6, "centro")
             y += a
         self.logo_entre_filetes(self.h - 66 * self.u, cl, ouro)
 

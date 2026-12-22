@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fontes")
 
@@ -27,6 +27,15 @@ def conferir_telefone(tel):
     if len(n) == 11 and n[2] != "9":
         return f"telefone '{tel}': celular com 9 dígitos começa com 9"
     return None
+
+
+def contraste(a, b):
+    def lum(cor):
+        c = [v / 255 for v in ImageColor.getrgb(cor)[:3]]
+        c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    a, b = lum(a), lum(b)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
 
 
 class Kit:
@@ -101,11 +110,18 @@ class Kit:
 
     def placa(self):
         img, dr = self.nova(3200, 2400, self.escuro)
-        self.escrever(dr, 200, 180, "VENDE", 520, self.claro, 2800, max_linhas=1)
-        dr.rectangle((200, 900, 3000, 940), fill=self.destaque)
-        self.escrever(dr, 200, 1060, self.d["telefone"], 330, self.claro, 2800, max_linhas=1)
-        self.escrever(dr, 200, 1680, self.d["nome"], 170, self.claro, 2800, max_linhas=1)
-        self.escrever(dr, 200, 1980, self.registro, 110, self.claro, 2800, False, 1)
+        self.escrever(dr, 200, 130, "VENDE", 520, self.claro, 2800, max_linhas=1)
+        self.escrever(dr, 200, 850, self.d["telefone"], 330, self.claro, 2800, max_linhas=1)
+        # faixa na cor da marca: é o que faz a placa ser reconhecida de longe
+        dr.rectangle((0, 1500, 3200, 2400), fill=self.destaque)
+        sobre = max((self.claro, self.escuro), key=lambda c: contraste(c, self.destaque))
+        logo = self.imagem("logo_claro" if sobre == self.claro else "logo", (900, 500))
+        largura = 2800
+        if logo:
+            img.paste(logo, (3000 - logo.width, 1950 - logo.height // 2), logo)
+            largura -= logo.width + 120
+        self.escrever(dr, 200, 1700, self.d["nome"], 210, sobre, largura, max_linhas=1)
+        self.escrever(dr, 200, 2050, self.registro, 120, sobre, largura, False, 1)
         self.salvar(img, "placa-80x60.png", 102)
 
     def cartao(self):
