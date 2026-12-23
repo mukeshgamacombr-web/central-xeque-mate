@@ -1,0 +1,13 @@
+# Abrir e fechar conversas do Projeto
+
+Algumas etapas vão em conversa nova, porque pesam. Só existe quando o Projeto tem as conversas coordenadas (abas Conversas e Contexto).
+
+## Abrir a próxima
+Pergunte antes, em uma linha: "Agora vem [etapa]. Vai em uma conversa nova. Posso abrir?"
+- Sim, e você tem como pedir ou abrir uma conversa do Projeto (ex.: mandar mensagem ao coordenador): peça, com o que ela deve fazer em uma frase ("minha voz", "entrevista", "trazer minha carteira"). Depois: "Abri. Ela está na lista de conversas, com o nome [etapa]. Clique nela."
+- Não tem como: siga nesta conversa mesmo, ou, se a etapa for pesada (voz), peça: "Abra uma conversa nova neste Projeto e digite: [palavra]."
+Nunca diga que abriu sem ter aberto.
+
+## Fechar a que acabou
+Etapa concluída, nada esperando o corretor, e a continuação está em outro lugar: se você tem como marcar a conversa como resolvida, marque. Sem a ferramenta, não fale nada.
+Nunca feche conversa com pergunta sem resposta.

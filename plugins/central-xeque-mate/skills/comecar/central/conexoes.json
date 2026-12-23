@@ -1,0 +1,42 @@
+{
+ "desktop": {},
+ "mcp": {
+  "servers": [
+   {
+    "server": "Rede Xeque-Mate",
+    "tools": [
+     "status_membro",
+     "placar_da_rede"
+    ]
+   },
+   {
+    "server": "Nexus",
+    "tools": [
+     "list_tasks",
+     "update_task",
+     "create_task",
+     "list_pipelines",
+     "search_deals",
+     "search_listings"
+    ]
+   },
+   {
+    "server": "Xeque-Mate CRM",
+    "tools": [
+     "list_conversations",
+     "whatsapp_status",
+     "update_lead",
+     "meus_numeros"
+    ]
+   },
+   {
+    "server": "Google Drive",
+    "tools": [
+     "search_files",
+     "read_file_content"
+    ]
+   }
+  ]
+ },
+ "sample": {}
+}

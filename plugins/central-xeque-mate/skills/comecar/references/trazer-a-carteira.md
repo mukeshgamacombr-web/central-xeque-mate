@@ -2,7 +2,7 @@
 
 Para o corretor que chega com imóveis já no Nexus e nenhuma pasta no Drive. No fim, cada imóvel da carteira tem pasta, anotações, fotos à mão (no Nexus), o que falta listado e UMA próxima ação com data. A Abertura do Dia passa a enxergar tudo.
 
-Quando: logo depois da entrevista (a `entrevista` oferece no fecho), ou quando o corretor disser "trazer minha carteira", "importar meus imóveis", "meus imóveis não têm pasta". Peso: inventário leve; cada lote padrão (Sonnet).
+Quando: logo depois da entrevista, é passo obrigatório da instalação; ou quando o corretor disser "trazer minha carteira", "importar meus imóveis", "meus imóveis não têm pasta". Peso: inventário leve; cada lote padrão (Sonnet).
 
 ## Nunca faz
 - mandar mensagem a proprietário ou comprador;
@@ -14,21 +14,22 @@ Quando: logo depois da entrevista (a `entrevista` oferece no fecho), ou quando o
 - inventar dado: o que o Nexus não tem fica `?` e vai para "Falta".
 
 ## 1. Inventário (1 conversa, leve)
-1. Lê no Nexus: `search_properties` (do corretor, todas as páginas), `search_listings` (todas as situações) e `search_deals` nos funis Captação, Imóveis à venda e Compradores. Para cada imóvel no ar, confere se o negócio de Imóveis à venda tem `com_exclusividade` ou `sem_exclusividade`. Sem etiqueta: pergunta na tabela do inventário ("tem exclusividade?") e põe com `add_deal_tags`, porque a meta de carteira conta por ela.
+1. Lê no Nexus: `search_properties` (do corretor, todas as páginas), `search_listings` (todas as situações) e `search_deals` nos funis Captação, Imóveis à venda e Compradores. A exclusividade está no anúncio: a caixa "Exclusivo" (`is_exclusive` em `search_listings`). Leia a de todos os anúncios. Não pergunte imóvel por imóvel.
 2. Junta por imóvel e mostra UMA tabela, ordenada pelo que está à venda primeiro:
 
-| # | Imóvel (apelido) | Código | No Nexus | Preço | Fotos | Proprietário | Endereço no portal |
-|---|---|---|---|---|---|---|---|
+| # | Imóvel (apelido) | Código | No Nexus | Preço | Fotos | Proprietário | Endereço no portal | Exclusivo |
+|---|---|---|---|---|---|---|---|---|
 
    - Apelido: tipo + bairro + cidade (nunca rua e número).
    - "No Nexus": à venda, rascunho, em negociação, vendido, retirado.
    - Proprietário: "ok" se tem contato ligado (`owner_contact_id`), senão "falta".
    - Endereço no portal: "aparece" se o anúncio está publicado com `hide_address=false`; "oculto"; "não publicado".
 3. Pergunta UMA coisa: "Quais destes ainda estão com você? Responda com os números (ex.: 1, 2, 4 a 9). Os outros eu deixo de fora, sem apagar nada."
+3b. Depois da resposta, a exclusividade em lote, numa pergunta só: "No Nexus, estes estão como exclusivos: [números]. Estes não: [números]. Algum está errado? Responda com o número, ou diga está certo." Com o ok: corrige a caixa (`update_listing`, `is_exclusive`) e, no negócio de Imóveis à venda que já existir, a etiqueta (`com_exclusividade` ou `sem_exclusividade`). Imóvel no ar sem negócio nesse funil: mostra quantos são e cria todos com um ok só.
 4. Vendido, retirado ou cancelado: só entra se o corretor marcar (vendido vai para Relacionamento, sem pasta nova).
-5. Compradores em andamento: lista à parte (primeiro nome e etapa), sem pasta. Eles seguem pela `atendimento-do-comprador`.
+5. Contatos, numa mensagem só dela: quantos são proprietários, compradores e parados (`search_contacts`, negócios). Compradores em andamento: lista à parte (primeiro nome e etapa), sem pasta. Eles seguem pela `atendimento-do-comprador`.
 6. Grava a lista confirmada no Registro do Cérebro (`AAAA-MM-DD,comecar,carteira: N imóveis confirmados,<link>`) e divide em lotes de 5, na ordem: à venda com mais movimento, à venda parados, captações em andamento.
-7. Fecho: "São N imóveis. Vou fazer de 5 em 5, uma conversa para cada lote. Abra uma conversa nova e digite trazer carteira lote 1."
+7. Fecho: "São N imóveis, [X] com exclusividade. Se a sua Central estiver aberta, clique em Atualizar." Na instalação, siga o fim da instalação (Central). As pastas vêm depois, de 5 em 5: "Quando quiser, escreva: trazer carteira lote 1."
 
 **Carteira vazia** (nenhum imóvel dele no Nexus, ou só teste e rascunho antigo que ele não confirma): não insista. Diga "Não tem imóvel seu para trazer. O próximo passo é achar quem pode vender. Abra uma conversa nova e digite: base e esfera." A próxima skill é a `base-e-esfera`, não a `contato-com-proprietario`.
 
@@ -53,7 +54,7 @@ Para cada imóvel, nesta ordem:
    - estudo de mercado com mais de 45 dias ou nenhum;
    - algum dos 6 dados faltando;
    - menos de 20 fotos ou nenhum vídeo vertical;
-   - endereço oculto no portal → "Quer que o endereço apareça? O padrão da Rede é mostrar. (sim/não)". Sim: `update_listing(hide_address=false)`. Não: anota que foi pedido.
+   - endereço oculto no portal → "Quer que o endereço apareça? O mais usado é mostrar. (sim/não)". Sim: `update_listing(hide_address=false)`. Não: anota que foi pedido.
 8. **UMA próxima ação com data** (a mais importante da lista acima, ou o relatório ao proprietário pelo ritmo: com movimento nas últimas 2 semanas = semanal; parado 2 semanas = quinzenal; parado 6+ semanas = mensal). Vira `create_task` no negócio do Nexus (título `<apelido> · <ação>`) e `update_lead(next_action, next_action_at)` no lead do proprietário. Antes de criar, `list_tasks` do negócio: tarefa aberta igual já existe = não cria outra. Tarefas vencidas antigas: lista ao corretor, não mexe.
 9. **Registro:** uma linha por imóvel no Registro do Cérebro.
 
@@ -73,11 +74,11 @@ Nada de copiar fotos em massa nem pedir autorização ao Google. As fotos da car
 ```
 Achei 7 imóveis seus no Nexus.
 
-| # | Imóvel | Código | No Nexus | Preço | Fotos | Proprietário | Endereço no portal |
-|---|---|---|---|---|---|---|---|
-| 1 | Apto Jardim Botânico, Ribeirão Preto | NX-A1B2C3D4 | à venda | R$ 890 mil | 18 | ok | aparece |
-| 2 | Casa Alto da Boa Vista, Ribeirão Preto | NX-E5F6G7H8 | rascunho | R$ 720 mil | 22 | falta | não publicado |
-| 3 | Sobrado Bairro Exemplo, Ribeirão Preto | NX-J9K8L7M6 | vendido | R$ 640 mil | 12 | ok | oculto |
+| # | Imóvel | Código | No Nexus | Preço | Fotos | Proprietário | Endereço no portal | Exclusivo |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Apto Jardim Botânico, Ribeirão Preto | NX-A1B2C3D4 | à venda | R$ 890 mil | 18 | ok | aparece | sim |
+| 2 | Casa Alto da Boa Vista, Ribeirão Preto | NX-E5F6G7H8 | rascunho | R$ 720 mil | 22 | falta | não publicado | não |
+| 3 | Sobrado Bairro Exemplo, Ribeirão Preto | NX-J9K8L7M6 | vendido | R$ 640 mil | 12 | ok | oculto | não |
 
 Compradores em andamento: Paula (visita marcada), Renato (proposta).
 
