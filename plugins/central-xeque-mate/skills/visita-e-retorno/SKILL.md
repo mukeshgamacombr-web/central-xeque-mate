@@ -1,6 +1,6 @@
 ---
 name: visita-e-retorno
-description: "Cuida da visita dos dois lados: agenda e confirma, cria os lembretes, manda ao comprador o link ou QR da ficha de visita, lê as respostas e, em até 24 h, monta o retorno ao proprietário e o próximo passo. Use em \"marquei uma visita\", \"como foi a visita\", \"ficha de visita\" ou /visita-e-retorno."
+description: "Cuida da visita dos dois lados: agenda e confirma, cria os lembretes, manda ao comprador o link ou QR da ficha de visita, lê as respostas e, em até 24 h, monta o retorno ao proprietário com o relatório da visita em PDF e o próximo passo. Use em \"marquei uma visita\", \"como foi a visita\", \"relatório da visita\", \"ficha de visita\" ou /visita-e-retorno."
 ---
 
 # visita-e-retorno (Rede Xeque-Mate)
