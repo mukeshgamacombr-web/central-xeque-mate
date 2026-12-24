@@ -1,6 +1,6 @@
-# Central nova: criar e responder (em teste)
+# A Central com o GM e a equipe: criar e responder
 
-Só quando o corretor pedir a "Central nova". Quem não pediu segue com `central.md`. A Central antiga dele fica como está, até ele dizer que gostou da nova.
+Vale em dois casos: instalação do zero (quem chama é `central.md`) e corretor com a Central antiga que pediu a "Central nova". Quem tem a antiga e não pediu continua com ela. A antiga fica como está, até ele dizer que gostou da nova.
 
 ## 1. Criar
 A Central nova precisa ter uma conversa só dela: é nesta conversa que chegam os pedidos feitos na tela. Já é uma conversa com outro assunto: siga `conversas.md` e peça uma nova, com o que ela deve fazer: "criar a minha Central nova".
@@ -11,13 +11,13 @@ A Central nova precisa ter uma conversa só dela: é nesta conversa que chegam o
 4. O aviso de que a página pede permissões é esperado: ela é da Rede. Declare as permissões de `central/nova/conexoes.json` (o que está em `capabilities`), todas de uma vez. Nome de ligação diferente na conta dele (ex.: "Nexus CRM"): use o dele no `conexoes.json` e acrescente na linha `const NOMES=` do `index.html`.
 5. Leia de volta as permissões e confira: privada, com `comments`, `db`, `sample`, `assets`, `downloads` e as ligações, com `send_message` no Xeque-Mate CRM. Faltou alguma: corrija antes de entregar.
 6. Grave no Registro do Cérebro: data · `comecar` · `central nova · versão 3.0` · endereço.
-7. Diga: "Criei a sua Central nova. Só você vê." e o endereço. Depois, uma instrução por mensagem:
+7. Diga: "Criei a sua Central. Só você vê." e o endereço. Depois, uma instrução por mensagem:
    - "Abra a sua Central. Ela vai pedir permissão para usar as suas ligações. Aceite."
    - "Você vê o seu dia na tela? Me diga o que apareceu."
    - "Agora toque em Falar com o GM, escreva: me manda um oi da equipe. E envie."
    Chegou o pedido: responda pela seção 2, com um oi curto. Pergunta simples o GM responde na própria tela, sem passar por aqui. É o esperado. Só diga que está funcionando depois que ele confirmar que leu a resposta na tela.
 
-Não conseguiu publicar, ou faltou permissão depois de 2 tentativas: não invente outra página. Diga: "A Central nova não funcionou na sua conta. A sua Central de hoje continua igual." Conte o erro exato, para ele mandar à equipe da Rede.
+Não conseguiu publicar, ou faltou permissão depois de 2 tentativas: não invente outra página. Na instalação do zero, vá para a reserva (`central.md`, seção 3). Para quem já tem a antiga, diga: "A Central nova não funcionou na sua conta. A sua Central de hoje continua igual." Conte o erro exato, para ele mandar à equipe da Rede.
 
 ## 2. Responder ao que chega da tela
 Na tela, o corretor fala só com o GM. Pergunta e mensagem curta o GM resolve ali mesmo. Aqui chega o trabalho de verdade: arquivo, pesquisa, Nexus, CRM, Drive, automático. A resposta aparece no cartão do pedido, com o rosto de quem fez.
