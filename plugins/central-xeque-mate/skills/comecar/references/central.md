@@ -20,7 +20,14 @@ Só passe para a seção 2 quando ele confirmar que viu o dia dele e leu a respo
 - "Clique nos três pontinhos, lá em cima à direita."
 - "Clique em Transmitir, salvar e compartilhar. Depois em Instalar página como app."
 
-Abriu e um quadro diz "Ainda não configurado": o nome da ligação está diferente. Arrume o nome.
+Apareceu "Falta ligar": `central-nova.md`, seção 4.
+
+**No iPhone** (depois do computador, só se ele quiser):
+- "No computador, copie o endereço da sua Central e mande para você mesmo no WhatsApp."
+- "No iPhone, copie esse endereço. Abra o Safari, cole lá em cima e abra a página."
+- "Toque em Compartilhar. Depois em Adicionar à Tela de Início."
+- "No nome, escreva: Central. Toque em Adicionar."
+A barra do Claude continua no topo e o ícone é uma casinha. Não dá para mudar.
 
 ## 3. Reserva: a Central antiga
 Só quando a seção 1 falhou 2 vezes na conta dele. Diga: "A sua Central não abriu do jeito certo. Vou deixar uma versão mais simples funcionando agora." Anote o erro exato no Registro do Cérebro e peça para ele mandar à equipe da Rede.

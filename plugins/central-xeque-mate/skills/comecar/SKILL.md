@@ -18,7 +18,7 @@ Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: f
 
 **Catálogo:** "o que a Central faz?", ligar ou desligar uma parte → `references/catalogo.md`.
 
-**A tela da Central:** "quero a Central nova", "atualiza a minha Central", "criar a minha Central", "cuidar da minha Central", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Na instalação do zero ela já é a padrão (`references/central.md`). Quem tem a Central antiga só troca se pedir.
+**A tela da Central:** "quero a Central nova", "atualiza a minha Central", "criar a minha Central", "cuidar da minha Central", "a minha Central não mostra os meus dados", "a minha Central está com exemplos", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Na instalação do zero ela já é a padrão (`references/central.md`). Quem tem a Central antiga só troca se pedir.
 
 ## 1. O que ela faz e o que não faz
 Nunca faz:
@@ -98,7 +98,7 @@ Casos:
 - **Obrigatório, travou de verdade:** depois de 2 tentativas sem dar certo, oferece: "Não deu desta vez. Quer pular e resolver depois? A entrevista vai esperar por ele." Só pula se o corretor disser sim. No fim, a entrevista não libera.
 
 ## 5. O passo a passo
-1. **Modo.** "trazer minha carteira", "trazer carteira lote N", "importar meus imóveis": modo Trazer a carteira (segue só `references/trazer-a-carteira.md`; os passos 2 a 10 abaixo não se aplicam). "ajuda", "o que quebrou", "parou" ou um erro colado: modo ajuda. "continuar instalação" ou "ok" durante a instalação: retomar. Qualquer outra coisa: modo começar.
+1. **Modo.** "trazer minha carteira", "trazer carteira lote N", "importar meus imóveis": modo Trazer a carteira (segue só `references/trazer-a-carteira.md`; os passos 2 a 10 abaixo não se aplicam). "ajuda" com "a minha Central não mostra os meus dados": `references/central-nova.md`, seção 4, sem a conferência geral. "ajuda", "o que quebrou", "parou" ou um erro colado: modo ajuda. "continuar instalação" ou "ok" durante a instalação: retomar. Qualquer outra coisa: modo começar.
 2. **Conferência silenciosa.** Roda todos os testes de `references/checagens.md`, um atrás do outro, sem parar no primeiro que falhar e sem mostrar nada ainda. Cada item fica num dos 4 estados (abaixo).
 3. **Monta a fila.** Só os itens que não estão ligados, na ordem da tabela. N = tamanho da fila.
 4. **Mostra o primeiro passo** da fila, no formato da seção 3. As mensagens vêm do arquivo do passo em `references/passos/`, conforme o estado: "não ligado" usa o passo completo; "precisa entrar de novo" usa a versão curta; "fora do ar" diz para tentar em alguns minutos e passa para o próximo item da fila.
