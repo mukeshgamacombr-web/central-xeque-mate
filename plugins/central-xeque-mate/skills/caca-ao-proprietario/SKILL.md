@@ -1,6 +1,6 @@
 ---
 name: caca-ao-proprietario
-description: "Acha nos portais quem está vendendo sozinho na sua região, confere se é mesmo proprietário, põe em ordem de chance e escreve a abertura da ligação de cada um, com a data de retorno. Use em \"achar proprietário\", \"quem está vendendo sozinho\", \"lista para ligar\", \"proprietário direto\" ou /caca-ao-proprietario."
+description: "Lista os anúncios direto com o proprietário na sua região, com o telefone de quem anunciou, para você ligar. Confere se não é corretor, diz por quem começar e o que falar em cada ligação. Use em \"achar proprietário\", \"quem está vendendo sozinho\", \"lista para ligar\", \"proprietário direto\" ou /caca-ao-proprietario."
 ---
 
 # caca-ao-proprietario (Rede Xeque-Mate)
