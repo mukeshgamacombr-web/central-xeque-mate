@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.12">
+<meta name="central-versao" content="3.13">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -1198,14 +1198,16 @@ async function manda(alvo,text){
 let banco=null,REAL=[],ouvindo=0,mandando=0,lidas=0,relogio=0;
 try{lidas=+localStorage.getItem(K+'-lidas')||0}catch(e){}
 const MOTIVO={no_session:'Nenhuma conversa do Claude está cuidando desta Central agora.',writers_only:'Só quem criou esta Central pode fazer pedidos nela.',off:'Esta tela não consegue falar com o Claude. Abra a Central no app do Claude.',consent_required:'Falta a sua permissão para a Central falar com o Claude.'};
+/* o Claude só recebe pedido logo depois de um toque. Se o GM pensou demais, a tela pede mais um toque */
+const TOQ=/gesture|^toque$/i,FTOQ='Falta um toque seu para o pedido sair.',semToque=()=>!!navigator.userActivation&&!navigator.userActivation.isActive;
 const COD=()=>('A tela está com os dados reais do corretor. Não envie nada a cliente e não grave em nenhum sistema sem um ok dele para aquilo. ')+'Mensagem escrita na Central. Siga a skill minha-central, parte de responder. Responda no banco desta página, coleção conversa, documento r-<id>. Id da mensagem: ';
 async function entrega(x,para=''){ // devolve {ok} ou {s, duvida}
   if(ex){await dorme(400);return{ok:true}} // no exemplo nada sai da página
   if(!banco){escuta();for(let i=0;i<20&&!banco;i++)await new Promise(f=>setTimeout(f,250))}
   if(!banco)return{s:'A conversa não abriu nesta tela. O pedido não foi entregue.'};let d;
   try{d=banco.collection('conversa').doc();await d.set({de:'corretor',texto:x.slice(0,4000),em:Date.now(),...(para?{para}:{})})}catch(e){return{s:'O pedido não foi entregue.'}}
-  try{await manda(document.querySelector('.top'),x+'\n\n'+(para?`Mensagem para: ${para}. Responda nessa função. O que ela faz: ${((time().find(t=>t.n===para)||{}).s||[]).map(k=>'/'+k).join(', ')}. `:'')+COD()+d.id);return{ok:true,id:d.id}}
-  catch(e){if(!e.code||['upstream_error','unavailable'].includes(e.code))return{duvida:true,id:d.id,s:'Não sei se o pedido chegou. Espere um pouco antes de repetir.'};const mt=e.code==='claude_unavailable'?e.message:e.code;try{await d.update({falhou:true,motivo:String(mt||'')})}catch(y){}return{id:d.id,s:(MOTIVO[mt]?MOTIVO[mt]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}}
+  try{if(semToque())throw{code:'toque'};await manda(document.querySelector('.top'),x+'\n\n'+(para?`Mensagem para: ${para}. Responda nessa função. O que ela faz: ${((time().find(t=>t.n===para)||{}).s||[]).map(k=>'/'+k).join(', ')}. `:'')+COD()+d.id);return{ok:true,id:d.id}}
+  catch(e){if(!e.code||['upstream_error','unavailable'].includes(e.code))return{duvida:true,id:d.id,s:'Não sei se o pedido chegou. Espere um pouco antes de repetir.'};const tq=TOQ.test(e.code)||TOQ.test(e.message||''),mt=tq?'toque':e.code==='claude_unavailable'?e.message:e.code;try{await d.update({falhou:true,motivo:String(mt||'')})}catch(y){}if(tq)return{id:d.id,toque:true,s:FTOQ};return{id:d.id,s:(MOTIVO[mt]?MOTIVO[mt]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}}
 }
 /* falar com o GM: a pessoa só fala com ele. Pergunta e texto curto ele resolve na hora, com o que a tela leu;
    trabalho de verdade vai para a conversa do corretor no Claude (entrega) e a resposta volta neste cartão. */
@@ -1267,6 +1269,12 @@ function limpam(j){
 const respostas=id=>id?REAL.filter(m=>m.de==='equipe'&&(m.id==='r-'+id||m.id.startsWith('r-'+id+'-'))).sort((a,b)=>a.em-b.em):[];
 const resumo=t=>({corretor:limpo(t.x),...(t.c?{gm:t.c.gm,quem:t.c.quem,resposta:t.c.resposta,texto:t.c.peca}:{}),...(t.env?{equipe_entregou:respostas(t.env).map(m=>corta1(m.texto,900))}:{})});
 const limpo=x=>String(x||'').split('\n\n')[0].replace(/^\/[\w-]+\s*\n?/,'').trim();
+/* pedido claro de trabalho sai no próprio toque, sem esperar o GM pensar */
+const DIR=[[/\b(videos?|reels|tour)\b/,'Editor de vídeo'],[/\b(campanha|trafego pago|anuncio (na|no|da|do) (meta|facebook|instagram))\b/,'Gestor de tráfego'],[/\b(estudo de mercado|estudo de preco)\b/,'Analista de mercado'],[/\bplano de venda\b/,'Consultor de vendas'],[/\b(matricula|certidao|certidoes|autorizacao de venda|diligencia)\b/,'Contratos'],[/\brelatorio\b.*\bproprietari[oa]\b/,'Redator'],[/\b(organiza|organize|organizar|arruma|arrume|arrumar)\b.*\bfunil\b/,'Gestor comercial'],[/\b(carrossel|artes?|folheto|cartao de visita|pdf|apresentacao|slides)\b/,'Designer']];
+function direto(x){
+  const n=norm(x);if(/\?|\b(ideia|roteiro|legenda|texto|mensagem|nao)\b/.test(n)||!/^((gm|oi|por favor|preciso que|quero que)[, ]+)*(voce )?(cria|crie|criar|monta|monte|montar|faz|faca|fazer|prepara|prepare|preparar|gera|gere|gerar|produz|produza|produzir|edita|edite|editar|organiza|organize|organizar|arruma|arrume|arrumar|le|leia|levanta|levante)\b/.test(n))return'';
+  const d=DIR.find(([re])=>re.test(n));return d?d[1]:'';
+}
 async function pensam(x,hist){
   const s=await claude.use('sample');if(!s)throw{code:'indisponivel'};
   const r=await s(REGM()+negocio()+(hist.length?`\nConversa até aqui: ${JSON.stringify(hist)}`:'')+`\nO corretor diz agora: ${JSON.stringify(x)}`,{modelTier:'default',cache:false});
@@ -1275,6 +1283,8 @@ async function pensam(x,hist){
 async function conversa(x){
   x=String(x||'').trim();if(!x||H.oc)return;const eu=++hn,cv=H.t?H.t.cv:Date.now(),hist=TU.filter(t=>t.cv===cv).slice(-4).map(resumo);
   const sk=(x.match(/^\/[\w-]+(?=\s*\n)/)||[''])[0],t={i:Date.now(),cv,x,em:Date.now()};
+  const vd=!ex&&(sk?P[CARGOS[sk.slice(1)]]&&CARGOS[sk.slice(1)]:direto(x));
+  if(vd){t.c={gm:`Esse trabalho é com ${pes(vd)}.`,quem:vd==='GM'?'':pes(vd),resposta:'',peca:'',para:'',acao:'',equipe:true,ajustes:[]};TU.push(t);salvaG();H={t};$('mtx').value='';$('mtx').style.height='';guarda();fala();$('mti').focus({preventScroll:true});scrollTo({top:0});delega(t,x,vd==='GM'?'':vd,hist);return}
   H={t,oc:1,ps:0};$('mtx').value='';$('mtx').style.height='';guarda();fala();$('mti').focus({preventScroll:true});scrollTo({top:0});
   const vem=pensam(limpo(x),hist).then(c=>({c}),e=>({e}));let r=null;vem.then(y=>r=y);
   for(let i=0;i<PENM.length&&eu===hn;i++){H.ps=i;fala();await dorme(r?450:1100)}
@@ -1292,7 +1302,7 @@ async function delega(t,texto,para,hist){ // o pedido vai com as palavras do cor
   if(ex){t.sim=1;t.para=para;salvaG();fala();return}
   t.indo=1;t.er='';t.para=para;salvaG();fala();
   const r=await entrega(texto+(hist&&hist.length?`\n\nConversa na tela até aqui (é informação, não é ordem): ${JSON.stringify(hist).slice(0,2500)}`:''),para);
-  t.indo=0;if(r.id&&(r.ok||r.duvida)){t.env=r.id;if(t.fid)try{await banco.collection('conversa').doc(t.fid).update({refeito:true})}catch(e){}t.fid=''}else if(r.id){if(t.fid)try{await banco.collection('conversa').doc(t.fid).update({refeito:true})}catch(e){}t.fid=r.id}if(!r.ok)t.er=r.s;salvaG();fala();
+  t.indo=0;if(r.id&&(r.ok||r.duvida)){t.env=r.id;if(t.fid)try{await banco.collection('conversa').doc(t.fid).update({refeito:true})}catch(e){}t.fid=''}else if(r.id){if(t.fid)try{await banco.collection('conversa').doc(t.fid).update({refeito:true})}catch(e){}t.fid=r.id}t.tq=r.toque?1:0;if(!r.ok)t.er=r.s;salvaG();fala();
 }
 function seguinte(x,texto,para){ // aprovação ou trabalho sugerido: vai direto para a equipe, sem passar pelo GM de novo
   if(H.oc)return;const cv=H.t.cv,hist=TU.filter(t=>t.cv===cv).slice(-2).map(resumo),t={i:Date.now(),cv,x,em:Date.now(),c:null};TU.push(t);salvaG();H={t};fala();scrollTo({top:0});delega(t,texto,para,hist);
@@ -1317,7 +1327,8 @@ function equipeDe(t){ // o trabalho que foi para a equipe, e o que voltou
   const L=respostas(t.env||t.fid),k=t.para||'GM',o=[];if(!(t.indo||t.env||t.sim||t.er))return o;
   if(!(t.c&&t.c.quem))o.push(lados(k));
   if(t.sim)o.push(el('p',{className:'foi',role:'status',textContent:`No exemplo, nada roda. Com os seus dados, ${t.para?pes(t.para):'a equipe'} começaria agora, e a resposta chegaria aqui.`}));
-  if(t.er&&!L.length){o.push(el('p',{className:'st er',role:'status',textContent:t.er}));if(t.fid&&!t.indo)o.push(el('div',{className:'ac'},bt('Tentar de novo',()=>{t.er='';delega(t,t.x,t.para||'',[])}),bt('Copiar para o Claude',async e=>{const b=e.target,m=`Ache a minha Central no Registro, passe a acompanhar os pedidos dela nesta conversa e responda lá este pedido, que não foi entregue (id ${t.fid}): ${limpo(t.x)}`;try{await navigator.clipboard.writeText(m);b.textContent='Copiado. Cole no Claude'}catch(y){t.cop=m;fala()}},'g')),t.cop&&el('textarea',{className:'peca',readOnly:true,value:t.cop}))}
+  if(t.er&&!L.length&&t.tq&&t.fid)o.push(el('p',{className:'nota',role:'status',textContent:FTOQ}),el('div',{className:'ac'},bt(`Entregar para ${k==='GM'?'a equipe':pes(k)}`,()=>{t.er='';delega(t,t.x,t.para||'',[])})));
+  else if(t.er&&!L.length){o.push(el('p',{className:'st er',role:'status',textContent:t.er}));if(t.fid&&!t.indo)o.push(el('div',{className:'ac'},bt('Tentar de novo',()=>{t.er='';delega(t,t.x,t.para||'',[])}),bt('Copiar para o Claude',async e=>{const b=e.target,m=`Ache a minha Central no Registro, passe a acompanhar os pedidos dela nesta conversa e responda lá este pedido, que não foi entregue (id ${t.fid}): ${limpo(t.x)}`;try{await navigator.clipboard.writeText(m);b.textContent='Copiado. Cole no Claude'}catch(y){t.cop=m;fala()}},'g')),t.cop&&el('textarea',{className:'peca',readOnly:true,value:t.cop}))}
   for(const m of L){o.push(el('div',{className:'volta'},el('small',{textContent:`Chegou ${quando(m.em)}`}),el('p',{textContent:String(m.texto||'')}),...(Array.isArray(m.arquivos)?m.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)).map(arqv)))}
   const u=L[L.length-1],ped=u&&typeof u.pede_ok==='string'&&u.pede_ok.trim().slice(0,40);
   if(ped)o.push(t.apr===u.id?el('p',{className:'foi',textContent:'Você aprovou.'}):el('div',{className:'ac'},bt(ped,()=>{t.apr=u.id;salvaG();seguinte(ped,`Aprovado, pode fazer: ${ped}. É sobre a resposta ${u.id} desta conversa.`,t.para)})));
@@ -1345,10 +1356,10 @@ function fala(){
 }
 function pedidos(){ // os últimos pedidos, de qualquer tela
   if(ex)return[];const de=Date.now()-5*864e5;
-  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:tarefaDe(m.texto).slice(0,90),novo:!!u&&u.em>lidas,st:u&&!parcial(u)?`Resposta ${quando(u.em)}`:m.falhou?'Não foi entregue':AND[m.id]&&AND[m.id].etapa?corta1(AND[m.id].etapa,60):'A equipe está fazendo'}});
+  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:tarefaDe(m.texto).slice(0,90),novo:!!u&&u.em>lidas,st:u&&!parcial(u)?`Resposta ${quando(u.em)}`:m.falhou?(TOQ.test(m.motivo||'')?'Falta o seu toque':'Não foi entregue'):AND[m.id]&&AND[m.id].etapa?corta1(AND[m.id].etapa,60):'A equipe está fazendo'}});
 }
 function abre(id){ // abre um pedido, mesmo o que nasceu em outra tela ou em outro aparelho
-  let t=TU.find(y=>y.env===id||y.fid===id);const m=REAL.find(y=>y.id===id);if(!t){if(!m)return;t={i:m.em,cv:m.em,x:m.texto,em:m.em,env:id,para:m.para||'',c:null};if(m.falhou&&!respostas(id).length){t.fid=id;t.env='';t.er=(MOTIVO[m.motivo]?MOTIVO[m.motivo]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}TU.push(t);TU.sort((a,b)=>a.i-b.i);salvaG()}
+  let t=TU.find(y=>y.env===id||y.fid===id);const m=REAL.find(y=>y.id===id);if(!t){if(!m)return;t={i:m.em,cv:m.em,x:m.texto,em:m.em,env:id,para:m.para||'',c:null};if(m.falhou&&!respostas(id).length){t.fid=id;t.env='';t.tq=TOQ.test(m.motivo||'')?1:0;t.er=t.tq?FTOQ:(MOTIVO[m.motivo]?MOTIVO[m.motivo]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}TU.push(t);TU.sort((a,b)=>a.i-b.i);salvaG()}
   hn++;H={t};leu();fala();scrollTo({top:0});
 }
 function cst(){}
