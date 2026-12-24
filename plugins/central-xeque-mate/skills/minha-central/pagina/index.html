@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.8">
+<meta name="central-versao" content="3.9">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -705,7 +705,7 @@ function andamentos(){
   for(const m of REAL){
     if(m.de!=='corretor'||m.ex||m.falhou||m.em<de)continue;const a=AND[m.id];if(a?a.estado==='pronto':finais(m.id).length)continue;
     if(a&&finais(m.id).some(x=>x.em>a.em))continue;
-    L.push({id:m.id,quem:P[(a||{}).quem]?a.quem:P[m.para]?m.para:'GM',t:corta1(a&&a.titulo||limpo(m.texto),90),ini:m.em,a:a||null});
+    L.push({id:m.id,quem:cargo((a||{}).quem)||cargo(m.para)||'GM',t:corta1(a&&a.titulo||limpo(m.texto),90),ini:m.em,a:a||null});
   }
   if(REV&&REV.estado==='lendo'&&revViva()&&!L.some(x=>/carteira/.test(x.t)))L.push({id:'rev',quem:'Gestor comercial',t:'Revisão da sua carteira',ini:REV.comecou||REV.em,a:{estado:'fazendo',em:REV.em,etapa:`Lendo as conversas, ${REV.lidas||0} de ${REV.total||0}`,feitos:REV.lidas,total:REV.total}});
   return L.sort((x,y)=>x.ini-y.ini);
@@ -1090,13 +1090,15 @@ const INICIO=Date.now();let VIS=new Set(),SIM=[];
 try{VIS=new Set(JSON.parse(localStorage.getItem(K+'-vistas'))||[])}catch(e){}
 const VIS0=new Set(VIS);
 function viu(u){if(ex)return;VIS.add(u);try{localStorage.setItem(K+'-vistas',JSON.stringify([...VIS].slice(-200)))}catch(e){}}
+const cargo=x=>P[x]?x:x&&Object.keys(P).find(k=>P[k].c===x||P[k].n===x)||''; // aceita o cargo, o título e o nome
 const tarefaDe=x=>corta1(limpo(x).replace(/\s*É sobre a resposta r-[\w-]+ desta conversa\.?/,'').replace(/^(Aprovado, pode fazer|Me ajude com esta tarefa do Nexus): /,'').replace(/^Me ajude com /,'').replace(/ O que espero: .*$/s,''),110);
 const EXE=q=>({'Consultor de vendas':['O plano está pronto. Coloquei 5 imóveis parecidos com a casa do Cabral e deixei a folha de bolso na última página.','Plano de venda, casa do Cabral.pdf'],Redator:['O relatório da semana está pronto, com as 3 visitas. A Sônia recebe este PDF só depois do seu ok.','Relatório da semana, Sônia.pdf','Pode mandar para a Sônia']}[q]||['Está pronto. Confira e me diga se quer mudar alguma coisa.']);
 function entregas(){
   const M=ex?SIM.map(s=>({id:s.id,para:s.para,texto:s.t,u:{id:'r-'+s.id,em:s.em,texto:s.r[0],arquivos:s.r[1]?[{id:'exemplo-1',nome:s.r[1]}]:[],pede_ok:s.r[2]}})):REAL.filter(m=>m.de!=='equipe'&&!m.ex&&m.em>Date.now()-7*864e5).map(m=>{const r=finais(m.id);return{...m,u:r[r.length-1]}});
-  return M.filter(m=>m.u&&!VIS0.has(m.u.id)&&(ex||m.u.em>Date.now()-3*864e5)).map(m=>{
-    const q=P[m.para]?m.para:'GM',f=(Array.isArray(m.u.arquivos)?m.u.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)),ped=typeof m.u.pede_ok==='string'&&m.u.pede_ok.slice(0,60);
-    return{id:'d'+m.u.id,uid:m.u.id,env:m.id,tipo:'entrega',quem:q,arqs:f,ok:ped,pede:['voz','video'].includes(m.u.pede_arquivo)?m.u.pede_arquivo:'',falas:(Array.isArray(m.u.falas)?m.u.falas:[]).filter(t=>typeof t==='string'&&t.trim()).slice(0,20).map(t=>t.trim().slice(0,400)),o:m.u.em>INICIO?9:-1,due:new Date(m.u.em).toISOString(),t:`${pes(q)} ${m.u.pede_arquivo==='voz'?'precisa da sua voz':m.u.pede_arquivo==='video'?'precisa do seu vídeo':ped?'precisa do seu ok':f.length?'terminou':'respondeu'}`,p:tarefaDe(m.texto)+(/[.?!]$/.test(tarefaDe(m.texto))?'':'.'),cita:String(m.u.texto||''),feito:tarefaDe(m.texto),f:''}});
+  const RSP=new Set(ex?[]:REAL.filter(m=>m.de!=='equipe'&&!m.falhou).flatMap(m=>[...String(m.texto||'').matchAll(/É sobre a resposta (r-[\w-]+) desta conversa/g)].map(z=>z[1]))); // já aprovada ou respondida, em qualquer aparelho
+  return M.filter(m=>m.u&&!m.u.so_historico&&!RSP.has(m.u.id)&&!VIS0.has(m.u.id)&&(ex||m.u.em>Date.now()-3*864e5)).map(m=>{
+    const q=cargo(m.u.para)||cargo(m.para)||'GM',f=(Array.isArray(m.u.arquivos)?m.u.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)),ped=typeof m.u.pede_ok==='string'&&m.u.pede_ok.slice(0,60);
+    return{id:'d'+m.u.id,uid:m.u.id,env:m.id,tipo:'entrega',quem:q,arqs:f,ok:ped,pede:['voz','video'].includes(m.u.pede_arquivo)?m.u.pede_arquivo:'',falas:(Array.isArray(m.u.falas)?m.u.falas:[]).filter(t=>typeof t==='string'&&t.trim()).slice(0,20).map(t=>t.trim().slice(0,400)),o:m.u.em>INICIO?9:m.u.pede_arquivo?-3:ped?-2:-1,due:new Date(m.u.em).toISOString(),t:`${pes(q)} ${m.u.pede_arquivo==='voz'?'precisa da sua voz':m.u.pede_arquivo==='video'?'precisa do seu vídeo':ped?'precisa do seu ok':f.length?'terminou':'respondeu'}`,p:tarefaDe(m.texto)+(/[.?!]$/.test(tarefaDe(m.texto))?'':'.'),cita:String(m.u.texto||''),feito:tarefaDe(m.texto),f:''}});
 }
 function cartaoEntrega(x){
   const s=est(x),oc=s.e==='enviando',pr=pes(x.quem),A=x.arqs.map(a=>ex?el('div',{className:'anx'},el('b',{textContent:a.nome})):arqv(a));let t;
@@ -1261,7 +1263,7 @@ const cartaoG=t=>[t.c&&el('p',{className:'diz',textContent:t.c.gm}),t.c&&t.c.que
 let marcaG='';
 function fala(){
   botao();const t=H.t,c=t&&t.c,ini=!t;
-  const m=JSON.stringify([H.oc,H.ps,H.ch,t,t&&respostas(t.env),t&&t.env&&Date.now()-t.em>300000,unid,t&&AND[t.env],ex?1:0,ini&&SUGM(),pedidos()]);if(m===marcaG)return;marcaG=m; // não redesenha por cima de quem está lendo ou escrevendo
+  const m=JSON.stringify([H.oc,H.ps,H.ch,t,t&&respostas(t.env),t&&t.env&&Date.now()-t.em>300000,unid,t&&AND[t.env],ex?1:0,ini&&SUGM(),pedidos(),entregas().filter(x=>x.pede&&est(x).e!=='visto').map(x=>x.id)]);if(m===marcaG)return;marcaG=m; // não redesenha por cima de quem está lendo ou escrevendo
   $('me').className='ge'+(ini?'':' cheio')+(H.oc?' pensa':'');
   $('mti').textContent=ini?'O que você precisa?':limpo(t.x).replace(/^./,z=>z.toUpperCase());$('msu').hidden=!ini;$('men').disabled=!!H.oc;
   const src=ini?'gm-corpo.webp':'gm-rosto.webp';if(!$('mca').src.endsWith('/'+src))$('mca').src=src;$('mtx').placeholder=ini?'Escreva do seu jeito':'Responda ou peça outra coisa';
@@ -1273,18 +1275,19 @@ function fala(){
   const an=t?TU.filter(y=>y.cv===t.cv&&y!==t&&y.i<t.i):[];$('man').hidden=!an.length||!!H.oc;
   $('man').replaceChildren(el('summary',{textContent:'Ver a conversa até aqui'}),...an.map(a=>el('div',{},el('p',{},el('b',{textContent:'Você: '}),limpo(a.x)),a.c&&el('p',{},el('b',{textContent:'GM: '}),a.c.gm),a.c&&a.c.resposta&&el('p',{},a.c.quem&&el('b',{textContent:a.c.quem+': '}),a.c.resposta),a.c&&a.c.peca&&el('p',{textContent:a.c.peca}),...respostas(a.env).map(r=>el('p',{},el('b',{textContent:pes(a.para||'GM')+': '}),String(r.texto||''))))));
   const L=H.oc?[]:pedidos().filter(p=>!t||p.id!==t.env);
-  $('mro').replaceChildren(...(L.length?[el('p',{className:'nota',textContent:'Seus pedidos à equipe'}),el('ul',{},...L.map(p=>el('li',{},el('button',{type:'button',className:'pd'+(p.novo?' nv':''),onclick:()=>abre(p.id)},cara(P[p.para]?p.para:'GM','pq2'),el('span',{},el('b',{textContent:p.t}),el('small',{textContent:p.st}))))))]:[]));
+  const GV=H.oc?[]:entregas().filter(x=>x.pede&&est(x).e!=='visto');
+  $('mro').replaceChildren(...GV.map(x=>el('div',{className:'ac',style:'margin:0 0 22px'},bt(x.pede==='video'?`Mandar o vídeo para ${pes(x.quem)}`:`Gravar a voz para ${pes(x.quem)}`,()=>{est(x).gr=1;salva();$('avE').hidden=true;vai('hoje');hoje();if(fLig()){if(!doDia().some(y=>y.id===x.id)){LOTE.unshift(x.id);hoje()}const n=[...$('fdr').children].find(y=>y.dataset.id===x.id);if(n){n.scrollTop=0;$('fdr').scrollTop=n.offsetTop;fBarra()}}else decide(x.id)}))),...(L.length?[el('p',{className:'nota',textContent:'Seus pedidos à equipe'}),el('ul',{},...L.map(p=>el('li',{},el('button',{type:'button',className:'pd'+(p.novo?' nv':''),onclick:()=>abre(p.id)},cara(P[p.para]?p.para:'GM','pq2'),el('span',{},el('b',{textContent:p.t}),el('small',{textContent:p.st}))))))]:[]));
 }
 function pedidos(){ // os últimos pedidos, de qualquer tela
   if(ex)return[];const de=Date.now()-5*864e5;
-  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:corta1(limpo(m.texto),90),novo:!!u&&u.em>lidas,st:u&&!parcial(u)?`Resposta ${quando(u.em)}`:m.falhou?'Não foi entregue':AND[m.id]&&AND[m.id].etapa?corta1(AND[m.id].etapa,60):'A equipe está fazendo'}});
+  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:tarefaDe(m.texto).slice(0,90),novo:!!u&&u.em>lidas,st:u&&!parcial(u)?`Resposta ${quando(u.em)}`:m.falhou?'Não foi entregue':AND[m.id]&&AND[m.id].etapa?corta1(AND[m.id].etapa,60):'A equipe está fazendo'}});
 }
 function abre(id){ // abre um pedido, mesmo o que nasceu em outra tela ou em outro aparelho
   let t=TU.find(y=>y.env===id||y.fid===id);const m=REAL.find(y=>y.id===id);if(!t){if(!m)return;t={i:m.em,cv:m.em,x:m.texto,em:m.em,env:id,para:m.para||'',c:null};if(m.falhou&&!respostas(id).length){t.fid=id;t.env='';t.er=(MOTIVO[m.motivo]?MOTIVO[m.motivo]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}TU.push(t);TU.sort((a,b)=>a.i-b.i);salvaG()}
   hn++;H={t};leu();fala();scrollTo({top:0});
 }
 function cst(){}
-const naoLidas=()=>ex?[]:REAL.filter(m=>m.de==='equipe'&&!parcial(m)&&m.em>Math.max(lidas,Date.now()-3*864e5));
+const naoLidas=()=>ex?[]:REAL.filter(m=>m.de==='equipe'&&!m.so_historico&&!parcial(m)&&m.em>Math.max(lidas,Date.now()-3*864e5));
 function leu(){const u=REAL.filter(m=>m.de==='equipe').reduce((a,m)=>Math.max(a,m.em),0);if(u>lidas){lidas=u;try{localStorage.setItem(K+'-lidas',lidas)}catch(e){}}if(H.t&&H.t.env)for(const r of respostas(H.t.env))viu(r.id);unid=0;botao()}
 function abreGm(){if(!ex)escuta();const n=naoLidas();if(n.length&&!H.oc&&!$('mtx').value.trim()){const u=n[n.length-1].id,p=REAL.find(m=>m.de!=='equipe'&&(u==='r-'+m.id||u.startsWith('r-'+m.id+'-')));if(p){abre(p.id);return}}fala()}
 function chegou(){ // o banco avisou: resposta nova da equipe
@@ -1351,16 +1354,19 @@ function semLig(){
 })();
 // no atalho do iPhone, o Claude põe uma barra em cima e empurra a página para fora da tela.
 // Mede o quanto ficou escondido embaixo e sobe o menu e o botão do GM a mesma altura.
-{const s=el('div',{style:'position:fixed;inset:0;pointer-events:none;visibility:hidden'}),dig=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');s.id='medida';document.body.append(s);
+{// Às vezes o Claude dá à página a altura da tela menos a barra dele (48) e esquece a barra do relógio: o fim da página cai fora da tela.
+ const relog=()=>{if(!/iPhone/.test(navigator.userAgent)||innerWidth>innerHeight)return 0;const h=screen.height,g=h-innerHeight;return g>=40&&g<=56?({667:20,736:20,812:47,844:47,852:59,874:62,896:48,926:47,932:59,956:62}[h]||59):0};
+ const s=el('div',{style:'position:fixed;inset:0;pointer-events:none;visibility:hidden'}),dig=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');s.id='medida';document.body.append(s);
  let foi='';
  const ob=new IntersectionObserver(l=>{const r=l[l.length-1];if(!r.intersectionRect.height||dig())return;
-  const c=Math.round(r.boundingClientRect.bottom-r.intersectionRect.bottom),usa=innerWidth<=760&&c>2&&c<200?c:0;
+  uc=Math.round(r.boundingClientRect.bottom-r.intersectionRect.bottom);aplica()},{threshold:Array.from({length:401},(_,i)=>i/400)});
+ let uc=0;const aplica=()=>{if(dig())return;const c=uc,rl=relog(),usa=innerWidth<=760?Math.max(c>2&&c<200?c:0,rl):0;
   document.documentElement.style.setProperty('--corta',usa+'px');
   // guarda só tamanhos de tela, para conferir o encaixe no celular
-  const m={corta:c,janela:[innerWidth,innerHeight],tela:[screen.width,screen.height]},j=JSON.stringify(m);
+  const m={corta:c,relogio:rl,janela:[innerWidth,innerHeight],tela:[screen.width,screen.height]},j=JSON.stringify(m);
   if(innerWidth<=760&&!ex&&j!==foi){foi=j;setTimeout(async()=>{try{await banco?.collection('diag').doc('tela').set({...m,em:Date.now()})}catch(e){}},4000)}
- },{threshold:Array.from({length:401},(_,i)=>i/400)});
- const mede=()=>{ob.unobserve(s);ob.observe(s)};mede();addEventListener('resize',mede);document.addEventListener('visibilitychange',mede);document.addEventListener('focusout',()=>setTimeout(mede,500))}
+};
+ const mede=()=>{aplica();ob.unobserve(s);ob.observe(s)};mede();addEventListener('resize',mede);document.addEventListener('visibilitychange',mede);document.addEventListener('focusout',()=>setTimeout(mede,500))}
 // ícone do app no computador: a torre da Rede no fundo escuro (só existe na janela do app instalado)
 (async()=>{try{
  const d=await window.claude?.use?.('desktop');if(!d?.app?.dock)return;
