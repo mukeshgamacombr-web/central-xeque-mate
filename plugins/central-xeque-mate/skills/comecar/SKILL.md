@@ -41,7 +41,7 @@ Faz:
 - cria no Drive a pasta "Central Xeque-Mate" com a planilha "Registro do Cérebro", o Doc "Atualizar o Projeto" e as pastas `imoveis/`, `entregas/` e `_bruto/` (`references/pasta-no-drive.md`);
 - entrega o texto para colar nas instruções do Projeto (`references/instrucoes-do-projeto.md`);
 - fecha com a conferência final e libera a entrevista quando os 6 obrigatórios estão ligados;
-- depois da entrevista, traz a carteira (obrigatório), cria a Central do corretor, ensina a instalar como app, avisa "Configuração concluída" e faz as boas-vindas (seção 6b);
+- depois da entrevista, traz a carteira (obrigatório), põe cada negócio no funil certo, cria a Central do corretor, ensina a instalar como app, avisa "Configuração concluída" e faz as boas-vindas (seção 6b);
 - no modo **Trazer a carteira**, depois da entrevista, traz os imóveis que o corretor já tem no Nexus e os contatos para o sistema, de 5 em 5 (`references/trazer-a-carteira.md`).
 
 ## 2. Antes de começar
@@ -154,9 +154,10 @@ Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é 
 
 1. **Rondas:** ligadas ou recusadas (a pergunta é da `entrevista`).
 2. **Carteira (obrigatório):** "Agora vou trazer os seus imóveis e contatos. Sem isso a sua Central fica vazia." Siga `references/trazer-a-carteira.md`, em conversa nova (`references/conversas.md`). Basta o inventário confirmado e a exclusividade conferida; os lotes de pastas seguem depois. Nenhum imóvel dele: diga isso e siga.
-3. **Central:** `references/central.md`.
-4. **Aviso:** "✅ Configuração concluída." sozinho.
-5. **Boas-vindas e presente:** `references/boas-vindas.md`.
+3. **Funis (obrigatório):** "Agora vou colocar cada imóvel e cada cliente no funil certo do seu Nexus. Você vê a lista antes." Use a skill `organizar-o-funil` (`buscar_skill`), arquivo `references/montar-os-funis.md`: confira a parte A e faça a parte B. Pode ser na mesma conversa da carteira. Faltou o ok de alguma dúvida: siga, ela fica anotada.
+4. **Central:** `references/central.md`.
+5. **Aviso:** "✅ Configuração concluída." sozinho.
+6. **Boas-vindas e presente:** `references/boas-vindas.md`.
 
 "começar" ou "terminei" com algo faltando: retome do primeiro item que falta.
 

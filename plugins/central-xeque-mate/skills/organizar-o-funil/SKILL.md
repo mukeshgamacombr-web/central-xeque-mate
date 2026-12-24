@@ -1,6 +1,6 @@
 ---
 name: organizar-o-funil
-description: "O Gestor comercial da Central: compara o Nexus com o WhatsApp, a agenda e o que a equipe já entregou, e mostra os ajustes numa lista só: mover o negócio de etapa, concluir tarefa já feita, criar a próxima tarefa e pôr etiqueta. Use em \"organiza meu funil\", \"atualiza meu funil\", \"arruma o Nexus\", \"organiza meu CRM\", \"limpa minhas tarefas\", \"desfaz o ajuste\" ou /organizar-o-funil."
+description: "O Gestor comercial da Central: monta os 3 funis no Nexus com cada negócio no lugar e, todo dia, compara o Nexus com o WhatsApp, a agenda e o que a equipe já entregou, e mostra os ajustes numa lista só: mover o negócio de etapa, concluir tarefa já feita, criar a próxima tarefa e pôr etiqueta. Use em \"organiza meu funil\", \"organiza meus funis\", \"monta meus funis\", \"o lead do Nexus não chega no WhatsApp\", \"atualiza meu funil\", \"arruma o Nexus\", \"organiza meu CRM\", \"limpa minhas tarefas\", \"desfaz o ajuste\" ou /organizar-o-funil."
 ---
 
 # organizar-o-funil (Rede Xeque-Mate)
