@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.13">
+<meta name="central-versao" content="3.14">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -181,6 +181,8 @@ body:not(.ex) .av{order:9;background:none;color:var(--ap);border-top:1px solid v
 .pula{animation:pula .45s ease-out}@keyframes pula{30%{transform:translateY(-10px) scale(1.03)}60%{transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){.pula{animation:none}}
 @media(max-width:760px){.epc{grid-template-columns:1fr;gap:16px}.eprt{aspect-ratio:4/3}.ept h1{font-size:36px}.blf:before{left:30px;top:-7px}.blf{margin-top:18px}}
 @media(max-width:760px){body.feed #avE{top:calc(168px + env(safe-area-inset-top))}body:has(#epe:not([hidden])):has(#v-equipe:not([hidden])) #fala{width:54px;min-height:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}}
+.avc{margin:0 0 26px;max-width:720px}.avc h3{font:800 20px/1.2 var(--d);color:#fff;margin:0 0 6px}.avc .ac{margin-top:14px}body.feed #avH{display:none}
+#avA .avc{margin-top:22px}
 /* Hoje em feed */
 #verfeed{margin:0 0 16px}
 body.feed{height:100dvh;overflow:hidden;display:flex;flex-direction:column}body.feed:not(.ex) .av,body.feed #guia{display:none}body.feed .av{flex:none}
@@ -223,12 +225,12 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 .gvo{display:flex;gap:10px;align-items:center;font-size:18px}.gvo i{width:12px;height:12px;border-radius:50%;background:#FF6B5E;animation:gvo 1.2s infinite}.gvo span{font-variant-numeric:tabular-nums}@keyframes gvo{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.gvo i{animation:none}}
 .sl:has(.grv) .fig{height:84px}.sl:has(.grv) .falas{font-size:17px;line-height:1.38}.sl:has(.grv) .falas li{margin-bottom:7px}.sl:has(.grv) .nota{margin:0 0 10px}
 .mic{flex:none;width:46px;height:46px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%}.mic svg{width:22px;fill:none;stroke:var(--me);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.mic.on{background:#FF6B5E}.mic.on svg{stroke:#0b100e}.dit{text-align:center;margin:12px 0 0}
-</style></head><body>
+</style><script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script></head><body>
 <div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button></div></div>
 <div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button></div>
 <button type="button" id="fala" data-v="gm">Falar com o GM</button>
 <button type="button" id="avE" hidden></button>
-<main class="cp"><button type="button" class="anda" id="anda" hidden></button><div id="v-hoje">
+<main class="cp"><button type="button" class="anda" id="anda" hidden></button><div id="v-hoje"><div id="avH" hidden></div>
 <div id="fd" hidden><div id="fdb" aria-hidden="true"></div><div class="fdt"><p><span id="fdo"></span><span id="fdn"></span><button type="button" id="fdl">Ver em lista</button></p><button type="button" class="anda" id="andf" hidden></button></div><div id="fdr" tabindex="0" aria-label="Tarefas de hoje, uma por tela"></div></div>
 <div id="soLista"><button type="button" class="g" id="verfeed" hidden>Ver uma por vez</button>
 <h1 class="oi" id="oi">Lendo o seu dia...</h1>
@@ -257,7 +259,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <div id="v-jorn" hidden><h1 class="oi" id="joi"></h1><p class="lead">Toque em um negócio para ver a etapa, o próximo passo e o que a equipe já entregou.</p><div id="jrev"></div><div class="seg" id="jseg"></div><div id="jlis"></div><p class="nota" style="margin-top:14px">Os negócios vêm do Nexus. Quando você muda a etapa lá, muda aqui.</p></div>
 <div id="v-equipe" hidden><div id="elis"><div class="seg" id="eseg"></div><h1 class="oi" id="eoi"></h1><p class="lead">Toque em alguém para ver o que está fazendo, o que já fez e o que você pode pedir.</p><div id="egr"></div></div><div id="epe" hidden></div></div>
 <div id="v-auto" hidden>
-<h1 class="oi" id="aoi"></h1><p class="lead" id="ale"></p>
+<h1 class="oi" id="aoi"></h1><p class="lead" id="ale"></p><div id="avA"></div>
 <div class="ac"><button type="button" class="g" id="pausa"></button></div>
 <div class="pct" id="pct"></div>
 <div id="lig"></div><div id="crma"></div><div id="mais"></div><div id="pron"></div>
@@ -1184,6 +1186,7 @@ function cartaoEntrega(x){
 function simula(q,t,r){if(!ex)return;const e0=ex;setTimeout(()=>{if(ex!==e0)return;SIM.push({id:'s'+Date.now(),para:q,t,r:r||EXE(q),em:Date.now()});novaEntrega()},6000)}
 const AVI=new Set();let espE=0;
 function novaEntrega(){ // redesenha o Hoje sem roubar o teclado de quem escreve
+  avisaPronto();
   const L=entregas().filter(x=>est(x).e!=='visto'&&x.o===9);if(/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||Object.values(GR).some(g=>g.f!=='inicio')){espE=1;return}
   hoje();guia();const nv=L.filter(x=>!AVI.has(x.uid));for(const x of nv)AVI.add(x.uid);if(nv.length){const x=nv[nv.length-1];$('avE').replaceChildren(cara(x.quem,'mini'),el('span',{textContent:`${x.t}. Ver agora`}));$('avE').onclick=()=>{$('avE').hidden=true;decide(x.id)};$('avE').hidden=false;clearTimeout(novaEntrega.t);novaEntrega.t=setTimeout(()=>$('avE').hidden=true,9000)}
 }
@@ -1406,7 +1409,7 @@ let lendo=0,ultima=0;
 async function atualiza(){
   if(lendo||!mcp&&!ex)return;lendo=1;$('atu').disabled=true;$('atu').textContent='Lendo...';
   await Promise.all(Object.entries(FONTES).map(async([k,f])=>{try{D[k]={ok:true,v:await f()}}catch(e){D[k]={ok:false,erro:e};console.log('leitura falhou:',k,(e&&(e.code||e.message))||e)}tudo()}));
-  ultima=Date.now();lendo=0;$('atu').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();
+  ultima=Date.now();lendo=0;$('atu').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();avisaNovo();
   if(ok('membro')&&v('membro').membro===false){$('fala').hidden=true;fora('A Central é só para quem é membro da Rede Xeque-Mate.')}
 }
 const FORA='.duas,.leu,.top nav,#bger,#fala,#atu,#tst';
@@ -1452,6 +1455,46 @@ function semLig(){
  x.fillStyle='#101614';x.beginPath();x.roundRect(12,12,232,232,52);x.fill();
  x.drawImage(i,128-50,33,100,190);await d.app.dock.setIcon(c.toDataURL('image/png'));
 }catch(e){console.warn('ícone do app',e)}})();
+
+/* avisos no computador: só existem na Central instalada como aplicativo pelo app do Claude */
+let DK=null,avP='',avV=null,avT=0;const AVN=new Set(),avF=()=>!document.hasFocus();
+const avGuarda=()=>{try{localStorage.setItem(K+'-avisos',JSON.stringify([...avV].slice(-300)))}catch(e){}};
+async function aviso(t){if(!DK||!DK.notification||avP!=='granted'||!t)return;try{await DK.notification.show({body:corta1(t,280)})}catch(e){avP=await avEst();avTela()}}
+const avEst=async()=>{try{return await DK.permissions.state('notifications')}catch(e){return'unavailable'}};
+function avisaPronto(){ // trabalho que terminou ou parou depois que a Central abriu
+  if(ex)return;const N=[];
+  for(const x of entregas())if(x.o===9&&!AVN.has(x.uid)){AVN.add(x.uid);if(est(x).e!=='visto')N.push(`${pes(x.quem)} terminou: ${corta1(x.p,120)}${x.ok||x.pede?' Falta você responder.':''}`)}
+  for(const m of REAL){const a=AND[m.id],k='p'+m.id;if(a&&a.estado==='parou'&&a.em>INICIO&&!AVN.has(k+a.em)){AVN.add(k+a.em);N.push(`${pes(cargo(a.quem)||'GM')} parou: ${corta1(a.titulo||limpo(m.texto),100)}. ${corta1(a.motivo||'',100)}`)}}
+  if(N.length&&avF())aviso(N.length===1?N[0]:`${N.length} trabalhos ficaram prontos. O último: ${N[N.length-1]}`);
+}
+function avisaNovo(){ // o que entrou no Hoje desde a última leitura, de 7h às 21h
+  if(ex||!['tarefas','esperando'].some(ok))return;const L=abertos().filter(x=>x.o!==9),ids=L.map(x=>x.id),pri=!avV;
+  if(pri){try{avV=new Set(JSON.parse(localStorage.getItem(K+'-avisos')))}catch(e){avV=new Set()}if(!avV.size){avV=new Set(ids);avGuarda();return}}
+  const N=L.filter(x=>!avV.has(x.id));for(const i of ids)avV.add(i);avGuarda();const h=new Date().getHours();
+  if(N.length&&avF()&&h>=7&&h<21)aviso(N.length===1?`Novo no Hoje: ${N[0].t}`:`${N.length} novidades no Hoje. A primeira: ${N[0].t}`);
+}
+async function avLiga(){
+  try{const r=await DK.permissions.request(['notifications','menu-bar']);avP=r.notifications;if(r['menu-bar']==='granted')avBarra();if(avP==='granted')await DK.notification.show({body:'Avisos ligados. Quando um trabalho terminar ou entrar algo novo no Hoje, eu aviso aqui.'})}catch(e){avP=await avEst()}avTela();
+}
+async function avBarra(){ // a torre na barra do topo: fechar a janela não encerra a Central
+  try{const i=new Image();i.src='torre.svg';await i.decode();const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(i,17,3,30,57);x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,64,64);
+  await DK.tray.set({icon:c.toDataURL('image/png'),toolTip:'Central do corretor',menu:[{label:'Abrir a Central',click:()=>DK.window.show()},{label:'Ver o Hoje',click:()=>{vai('hoje');DK.window.show()}}]})}catch(e){}
+}
+let avI='';
+function avTela(){ // Automático mostra sempre; Hoje só convida uma vez, no app instalado
+  const app=!!(DK&&DK.notification),C=(t,...b)=>el('div',{className:'c avc'},el('h3',{textContent:'Avisos'}),el('p',{textContent:t}),b.length&&el('div',{className:'ac'},...b)),cel='No celular, os avisos chegam pelo app do Claude, não por esta tela.';
+  const n=app?(avP==='granted'?C('Ligados neste computador. A Central avisa quando um trabalho termina ou entra algo novo no Hoje, enquanto ela estiver aberta.',bt('Mandar um aviso de teste',()=>aviso('Este é um aviso de teste da sua Central.'),'g')):avP==='denied'?C('Os avisos estão desligados neste computador.',bt('Abrir as permissões',async()=>{try{await DK.permissions.manage()}catch(e){}avP=await avEst();avTela()})):avP==='prompt'?C('Quer ser avisado quando um trabalho terminar ou entrar algo novo no Hoje? O computador vai pedir a sua permissão.',bt('Ligar os avisos',avLiga)):C('Este computador ainda não deixa a Central avisar. Atualize o app do Claude e abra a Central de novo.')):
+    avI==='available'?C('Para receber avisos, instale a Central neste computador. Ela ganha uma janela própria e avisa quando um trabalho termina ou entra algo novo no Hoje.',bt('Instalar a Central',async()=>{try{const r=await DK.install.request();if(r==='installed')avI=r}catch(e){}avTela()})):avI==='installed'?C('A Central já está instalada neste computador. Abra por ela para receber os avisos.',...(DK.install.open?[bt('Abrir a Central instalada',()=>DK.install.open().catch(()=>{}))]:[])):
+    C(innerWidth<=760?cel:'Para receber avisos no computador, abra esta Central dentro do app do Claude e toque em Instalar a Central. '+cel);
+  $('avA').replaceChildren(n);let nao=0;try{nao=localStorage.getItem(K+'-avisos-nao')}catch(e){}
+  $('avH').hidden=!(app&&avP==='prompt'&&!nao);if(!$('avH').hidden)$('avH').replaceChildren(C('Quer ser avisado quando um trabalho terminar ou entrar algo novo no Hoje?',bt('Ligar os avisos',avLiga),bt('Agora não',()=>{try{localStorage.setItem(K+'-avisos-nao','1')}catch(e){}avTela()},'x')));
+}
+(async()=>{avTela();try{DK=await window.claude?.use?.('desktop')}catch(e){}if(!DK)return;
+  if(DK.notification){avP=await avEst();for(let i=0;i<6&&avP==='unavailable';i++){await dorme(5000);avP=await avEst()}
+    try{if(await DK.permissions.state('menu-bar')==='granted')avBarra()}catch(e){}
+    avT=setInterval(()=>{if(avF())atualiza()},20*6e4)}
+  else try{avI=await DK.install?.state()||''}catch(e){}
+  avTela()})();
 /* falar em vez de digitar, nos chats. No Chrome e no app do computador, o ditado do Claude; no Safari, o do navegador.
    Onde nenhum dos dois abre, o botão leva ao teclado, que tem microfone próprio. O texto fica no campo: quem manda é o corretor. */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KF=K+'-ditado';let DIT=null,OUV=null;
