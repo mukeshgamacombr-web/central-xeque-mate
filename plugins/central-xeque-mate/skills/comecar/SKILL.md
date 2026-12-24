@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", /comecar ou /ajuda."
+description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", \"quero a Central nova\", /comecar ou /ajuda."
 ---
 
 # Começar (Rede Xeque-Mate) · v0.4
@@ -17,6 +17,8 @@ Esta skill roda inteira daqui: o passo a passo vem dentro do pacote. Ela não de
 Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: frase curta, palavra do dia a dia, sem cara de IA.
 
 **Catálogo:** "o que a Central faz?", ligar ou desligar uma parte → `references/catalogo.md`.
+
+**Central nova (em teste):** "quero a Central nova", "cuidar da minha Central", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Só a pedido: nunca ofereça e nunca troque a Central de quem não pediu.
 
 ## 1. O que ela faz e o que não faz
 Nunca faz:

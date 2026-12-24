@@ -1,0 +1,66 @@
+{
+ "capabilities": {
+  "assets": {},
+  "comments": {},
+  "db": {
+   "rules": [
+    {
+     "path": "",
+     "read": "owner",
+     "write": "owner"
+    }
+   ]
+  },
+  "downloads": {},
+  "sample": {},
+  "mcp": {
+   "servers": [
+    {
+     "server": "Rede Xeque-Mate",
+     "tools": [
+      "status_membro",
+      "placar_da_rede",
+      "listar_skills"
+     ]
+    },
+    {
+     "server": "Nexus",
+     "tools": [
+      "list_tasks",
+      "list_pipelines",
+      "search_deals",
+      "search_listings"
+     ]
+    },
+    {
+     "server": "Xeque-Mate CRM",
+     "tools": [
+      "list_conversations",
+      "whatsapp_status",
+      "list_automations",
+      "meus_numeros"
+     ]
+    },
+    {
+     "server": "Google Drive",
+     "tools": [
+      "search_files",
+      "read_file_content"
+     ]
+    },
+    {
+     "server": "Google Sheets",
+     "tools": [
+      "get_values"
+     ]
+    },
+    {
+     "server": "Google Calendar",
+     "tools": [
+      "list_events"
+     ]
+    }
+   ]
+  }
+ }
+}
