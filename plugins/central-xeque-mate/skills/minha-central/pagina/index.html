@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.3">
+<meta name="central-versao" content="3.4">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -312,7 +312,7 @@ async function copiaAjuda(e){const b=e.currentTarget;try{await navigator.clipboa
 async function anotaLig(){
   if(ex)return;
   try{const b=banco||await claude.use('db');if(!b)return;
-    await b.collection('diag').doc('ligacoes').set({em:Date.now(),versao:document.querySelector('meta[name=central-versao]').content,ligada:!!mcp,...Object.fromEntries(Object.keys(GRUPO).map(k=>[k,mcp?comoVai(k):'sem_permissao'])),nomes:Object.fromEntries(Object.keys(NOMES).map(k=>[k,certo[k]||NOMES[k].join(' ou ')]))})}catch(e){}
+    await b.collection('diag').doc('ligacoes').set({em:Date.now(),versao:VERSAO,ligada:!!mcp,...Object.fromEntries(Object.keys(GRUPO).map(k=>[k,mcp?comoVai(k):'sem_permissao'])),nomes:Object.fromEntries(Object.keys(NOMES).map(k=>[k,certo[k]||NOMES[k].join(' ou ')]))})}catch(e){}
 }
 async function le(k,tool,input={}){
   if(ex){const r=ex[tool](input);return typeof r==='string'?{content:[{type:'text',text:r}]}:{payload:r}}
@@ -359,7 +359,7 @@ const FONTES={
     return j},
   registro:async()=>((await planilha('Registro do Cérebro'))||[]).map(l=>marca({data:iso(l[0]),skill:String(l[1]||''),oque:String(l[2]||''),link:l[3],negocio:String(l[4]||'').trim(),pecas:l[5]?String(l[5]).split(/,\s*/):[]},T.test(l[1])||T.test(l[2]))).filter(x=>x.data),
   regras:async()=>planilha('Regras automáticas'),
-  skills:async()=>texto(await le('rede','listar_skills')).split('\n').map(l=>l.match(/^- ([\w-]+) \(peso: \w+(?:; jornada: .*?)?(?:; quem faz: ([^)]*))?\): (.*)$/)).filter(Boolean).map(m=>({nome:m[1],cargo:m[2],faz:m[3].split(/ Use (?:em|quando|com|ao)\b/)[0]})),
+  skills:async()=>texto(await le('rede','listar_skills')).split('\n').map(l=>l.match(/^- ([\w-]+) \(peso: \w+(?:; jornada: .*?)?(?:; quem faz: ([^)]*))?\): (.*)$/)).filter(Boolean).map(m=>({nome:m[1],cargo:m[2],faz:m[3].split(/ Use (?:em|quando|com|ao)\b/)[0],tela:(m[3].match(/Versão da tela: ([\d.]+)/)||[])[1]})),
   agenda:async()=>{const h=ymd(new Date()),r=json(await le('agenda','list_events',{startTime:h+'T00:00:00',endTime:h+'T23:59:59',pageSize:100}));return(r.events||[]).filter(e=>e.status!=='cancelled')}
 };
 async function conversas(f){const q=await le('crm','list_conversations',{...f,limit:50,formato:'json'});if(/^Nenhuma conversa/.test(texto(q)))return[];const j=json(q);if(!Array.isArray(j.conversas))throw new Error('formato');return j.conversas.map(c=>marca(c,(c.tags||[]).includes('teste')||T.test(c.primeiro_nome||'')))}
@@ -391,9 +391,17 @@ const FIM=/^(muito obrigad[oa]|obrigad[oa]|brigad[oa]|obg|ok(ay)?|valeu|vlw|bele
 const encerrada=x=>{if(!x||x.includes('?'))return false;const t=norm(x).replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f]/gu,'').trim();return !t||FIM.test(t)};
 const fone=z=>z.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'$1 $2-$3');
 const RG={'confirmar-visita':'visita','confirmar-reuniao':'reuniao',relatorio:'relatorio','lembrete-documento':'docs','plano-pendente':'plano','estudo-30-dias':'estudo'};
+// a versão de hoje vem do Conector da Rede, na linha da skill minha-central
+const VERSAO=document.querySelector('meta[name=central-versao]').content;
+function versaoNova(){
+  const n=((v('skills')||[]).find(x=>x.nome==='minha-central')||{}).tela;if(!ok('skills')||!n)return'';
+  const a=n.split('.').map(Number),b=VERSAO.split('.').map(Number);
+  for(let i=0;i<Math.max(a.length,b.length);i++)if((a[i]||0)!==(b[i]||0))return(a[i]||0)>(b[i]||0)?n:'';
+  return'';
+}
 function precisa(){
   const fim=dia0();fim.setDate(fim.getDate()+1);const L=[],visto=new Set();
-  for(const c of cartoes().filter(c=>!c.aprovado)){
+  for(const c of cartoes().filter(c=>!c.aprovado&&c.tipo!=='central-versao')){
     if(c.zap)visto.add(c.zap);
     L.push({id:c.id,quem:c.quem,rg:RG[c.tipo],tipo:c.zap?'pronta':'equipe',feito:c.t,o:c.alta?0:c.due&&new Date(c.due)<fim?2:4,due:c.due,teste:c.teste,t:c.t,p:c.p,previa:c.previa,para:c.zap,f:c.f,b:c.zap?'Aprovar e enviar':'Aprovar e pedir à equipe',ped:`Aprovado, pode fazer: ${c.t}.${c.previa?' O que espero: '+c.previa.slice(0,300):''}`,u:ex?'':'https://crmnexus.ai/tasks'});
   }
@@ -407,6 +415,7 @@ function precisa(){
   }
   for(const t of lista('tarefas').filter(t=>!gm(t)&&t.due_at&&new Date(t.due_at)<fim))
     L.push({id:t.id,tipo:'equipe',feito:t.title,b:'Pedir à equipe',o:3,due:t.due_at,teste:t.teste,t:t.title,p:new Date(t.due_at)<dia0()?`Venceu em ${dm(t.due_at)}.`:`Vence hoje, às ${hm(t.due_at)}.`,cita:t.description,f:'Tarefa do Nexus',ped:`Me ajude com esta tarefa do Nexus: ${t.title}.`,u:t.url});
+  const nv=versaoNova();if(nv)L.push({id:'tela'+nv,quem:'Gerente',tipo:'equipe',feito:'Atualizar a Central',o:8,t:'Tem uma versão nova da sua Central',p:'Leva alguns minutos. O endereço e as suas conversas continuam os mesmos.',f:'Conector da Rede',b:'Atualizar a Central',ped:`/minha-central\nAtualize esta Central para a versão ${nv}.`});
   L.push(...entregas());
   return L.sort((a,b)=>a.o-b.o||String(a.due||'9').localeCompare(String(b.due||'9')));
 }
@@ -559,7 +568,7 @@ function jorn(){
 }
 /* equipe: a lista de trabalhos vem do conector da Rede; o texto curto de cada um fica aqui */
 const TIME=[
-['Gerente','torre','Organiza o seu começo e o seu dia.',{'abertura-do-dia':['Montar a lista do dia','Até 10 itens em ordem, com o motivo de cada um.'],entrevista:['Conhecer você','Uma conversa que ensina a equipe a sua marca, a sua região e o seu jeito de escrever.'],comecar:['Instalar e consertar','Liga o WhatsApp, o Nexus, a agenda e o Drive, um passo por vez.']}],
+['Gerente','torre','Organiza o seu começo e o seu dia.',{'abertura-do-dia':['Montar a lista do dia','Até 10 itens em ordem, com o motivo de cada um.'],entrevista:['Conhecer você','Uma conversa que ensina a equipe a sua marca, a sua região e o seu jeito de escrever.'],comecar:['Instalar e consertar','Liga o WhatsApp, o Nexus, a agenda e o Drive, um passo por vez.'],'minha-central':['Cuidar da Central','Cria, atualiza e conserta esta tela.']}],
 ['GM','rei','Cobra, orienta e aponta a próxima jogada.',{gm:['Dar mentoria e planejar o mês','Uma conversa sobre o que está travando e o plano de atividades.'],'meu-placar':['Mostrar o seu placar','Os seus pontos, a sua evolução e o que falta para o ritmo.']}],
 ['Gestor comercial','dama','Deixa o seu funil no Nexus em dia.',{'organizar-o-funil':['Organizar o funil','A lista do que está atrasado: etapa, tarefa e etiqueta. Só muda depois do seu sim.']}],
 ['SDR','cavalo','Fala primeiro com quem chega e procura quem quer vender.',{'atendimento-do-comprador':['Responder o comprador que chegou','A primeira resposta e as perguntas que mostram o que ele procura.'],'contato-com-proprietario':['Marcar a reunião com o proprietário','As mensagens, dois horários e a data de retorno.'],'caca-ao-proprietario':['Achar proprietário vendendo sozinho','Uma lista para ligar, com a abertura de cada ligação.'],'base-e-esfera':['Reativar quem você já conhece','Quem pode vender agora, com um motivo e a mensagem pronta.'],'prospeccao-em-circulo':['Falar com os vizinhos do imóvel','A lista de quem mora em volta, o roteiro, a carta e o folheto.'],parceiros:['Cuidar dos parceiros','O contato do mês e o registro de quem indica clientes.']}],
@@ -906,7 +915,7 @@ async function manda(alvo,text){
 /* conversa com a equipe: a página grava a mensagem no banco e avisa; a equipe grava a resposta no mesmo banco */
 let banco=null,REAL=[],ouvindo=0,mandando=0,lidas=0,relogio=0;
 try{lidas=+localStorage.getItem(K+'-lidas')||0}catch(e){}
-const COD=()=>('A tela está com os dados reais do corretor. Não envie nada a cliente e não grave em nenhum sistema sem um ok dele para aquilo. ')+'Mensagem escrita na Central. Responda no banco desta página, coleção conversa, documento r-<id>. Id da mensagem: ';
+const COD=()=>('A tela está com os dados reais do corretor. Não envie nada a cliente e não grave em nenhum sistema sem um ok dele para aquilo. ')+'Mensagem escrita na Central. Siga a skill minha-central, parte de responder. Responda no banco desta página, coleção conversa, documento r-<id>. Id da mensagem: ';
 async function entrega(x,para=''){ // devolve {ok} ou {s, duvida}
   if(ex){await dorme(400);return{ok:true}} // no exemplo nada sai da página
   if(!banco){escuta();for(let i=0;i<20&&!banco;i++)await new Promise(f=>setTimeout(f,250))}

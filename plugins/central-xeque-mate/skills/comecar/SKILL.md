@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", \"quero a Central nova\", /comecar ou /ajuda."
+description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", /comecar ou /ajuda."
 ---
 
 # Começar (Rede Xeque-Mate) · v0.4
@@ -18,7 +18,7 @@ Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: f
 
 **Catálogo:** "o que a Central faz?", ligar ou desligar uma parte → `references/catalogo.md`.
 
-**A tela da Central:** "quero a Central nova", "atualiza a minha Central", "criar a minha Central", "cuidar da minha Central", "a minha Central não mostra os meus dados", "a minha Central está com exemplos", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Na instalação do zero ela já é a padrão (`references/central.md`). Quem tem a Central antiga só troca se pedir.
+**A tela da Central:** criar, atualizar, consertar ("não mostra os meus dados", "está com exemplos", "falta ligar"), ou mensagem que chegou pela tela → skill `minha-central`. Esta skill só chama a outra na hora certa da instalação (`references/central.md`).
 
 ## 1. O que ela faz e o que não faz
 Nunca faz:
@@ -98,7 +98,7 @@ Casos:
 - **Obrigatório, travou de verdade:** depois de 2 tentativas sem dar certo, oferece: "Não deu desta vez. Quer pular e resolver depois? A entrevista vai esperar por ele." Só pula se o corretor disser sim. No fim, a entrevista não libera.
 
 ## 5. O passo a passo
-1. **Modo.** "trazer minha carteira", "trazer carteira lote N", "importar meus imóveis": modo Trazer a carteira (segue só `references/trazer-a-carteira.md`; os passos 2 a 10 abaixo não se aplicam). "ajuda" com "a minha Central não mostra os meus dados": `references/central-nova.md`, seção 4, sem a conferência geral. "ajuda", "o que quebrou", "parou" ou um erro colado: modo ajuda. "continuar instalação" ou "ok" durante a instalação: retomar. Qualquer outra coisa: modo começar.
+1. **Modo.** "trazer minha carteira", "trazer carteira lote N", "importar meus imóveis": modo Trazer a carteira (segue só `references/trazer-a-carteira.md`; os passos 2 a 10 abaixo não se aplicam). "ajuda" com "a minha Central não mostra os meus dados": skill `minha-central`, sem a conferência geral. "ajuda", "o que quebrou", "parou" ou um erro colado: modo ajuda. "continuar instalação" ou "ok" durante a instalação: retomar. Qualquer outra coisa: modo começar.
 2. **Conferência silenciosa.** Roda todos os testes de `references/checagens.md`, um atrás do outro, sem parar no primeiro que falhar e sem mostrar nada ainda. Cada item fica num dos 4 estados (abaixo).
 3. **Monta a fila.** Só os itens que não estão ligados, na ordem da tabela. N = tamanho da fila.
 4. **Mostra o primeiro passo** da fila, no formato da seção 3. As mensagens vêm do arquivo do passo em `references/passos/`, conforme o estado: "não ligado" usa o passo completo; "precisa entrar de novo" usa a versão curta; "fora do ar" diz para tentar em alguns minutos e passa para o próximo item da fila.

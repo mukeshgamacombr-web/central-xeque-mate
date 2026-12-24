@@ -9,6 +9,6 @@ Nem todo corretor quer tudo. "O que a Central faz?", "desliga o investidor", "n�
 | Comprador | atendimento, busca de imóvel, investidor | |
 | Demanda | base e esfera, parceiros, conteúdo da semana, posicionamento e kit | |
 | Rede | minha rede eXp | |
-| Sempre ligados | começar, entrevista, Abertura do Dia, GM, placar | não desliga |
+| Sempre ligados | começar, entrevista, a Central, Abertura do Dia, GM, placar | não desliga |
 
 Mostrar a lista com o que está ligado e uma frase sobre cada parte. Gravar em `ficha.md`, campo `jornadas_desligadas` (pela nota "Atualizar o Projeto"). Desligada: a Abertura, a ronda e a Central não geram item nem cartão daquela parte. O corretor ainda pode pedir a skill pelo nome. Religar é do mesmo jeito.
