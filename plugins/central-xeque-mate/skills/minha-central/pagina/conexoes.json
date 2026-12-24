@@ -37,7 +37,8 @@
       "list_tasks",
       "list_pipelines",
       "search_deals",
-      "search_listings"
+      "search_listings",
+      "update_task"
      ]
     },
     {
@@ -72,6 +73,8 @@
    ]
   },
   "desktop": {},
-  "microphone": {}
+  "microphone": {},
+  "dictation": {},
+  "speech": {}
  }
 }

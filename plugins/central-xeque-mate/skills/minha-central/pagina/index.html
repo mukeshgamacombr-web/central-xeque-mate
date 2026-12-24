@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.9">
+<meta name="central-versao" content="3.10">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -215,6 +215,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 .grv{margin-top:12px}.grv .falas{margin:0 0 14px;padding-left:1.4em;font-size:18px;line-height:1.45}.grv .falas li{margin:0 0 10px}.grv audio{width:100%;margin:4px 0 6px}
 .gvo{display:flex;gap:10px;align-items:center;font-size:18px}.gvo i{width:12px;height:12px;border-radius:50%;background:#FF6B5E;animation:gvo 1.2s infinite}.gvo span{font-variant-numeric:tabular-nums}@keyframes gvo{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.gvo i{animation:none}}
 .sl:has(.grv) .fig{height:84px}.sl:has(.grv) .falas{font-size:17px;line-height:1.38}.sl:has(.grv) .falas li{margin-bottom:7px}.sl:has(.grv) .nota{margin:0 0 10px}
+.mic{flex:none;width:46px;height:46px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%}.mic svg{width:22px;fill:none;stroke:var(--me);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.mic.on{background:#FF6B5E}.mic.on svg{stroke:#0b100e}.dit{text-align:center;margin:12px 0 0}
 </style></head><body>
 <div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button></div></div>
 <div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button></div>
@@ -464,7 +465,7 @@ function iso(s){s=String(s||'').trim();let m=s.match(/^\d{4}-\d{2}-\d{2}/);if(m)
 const ok=k=>!!(D[k]&&D[k].ok),v=k=>ok(k)?D[k].v:null,lista=k=>(v(k)||[]).filter(vale);
 
 /* o que o corretor decidiu nesta tela, separado por modo */
-const K='central-real',ACAB=['enviado','feito','depois','duvida','visto'];let E={},A={},NE={},sample=null;
+const K='central-real',ACAB=['enviado','feito','depois','duvida','visto','recusado'];let E={},A={},NE={},sample=null;
 const novoA=()=>({on:{},ped:{},reg:{},novas:[],pausa:0,pct:1});
 const chave=()=>`${K}-${ex?'exemplo':'meu'}`;
 function carrega(){let g={};try{g=JSON.parse(localStorage.getItem(chave()))||{}}catch(e){}
@@ -587,7 +588,7 @@ function precisa(){
     L.push({id:t.id,antiga:1,tipo:'equipe',feito:t.title,b:'Pedir à equipe',o:3,due:t.due_at,teste:t.teste,t:t.title,p:new Date(t.due_at)<dia0()?`Venceu em ${dm(t.due_at)}.`:`Vence hoje, às ${hm(t.due_at)}.`,cita:t.description,f:'Tarefa do Nexus',ped:`Me ajude com esta tarefa do Nexus: ${t.title}.`,u:t.url});
   const nv=versaoNova();if(nv)L.push({id:'tela'+nv,tipo2:'versao',quem:'Gerente',tipo:'equipe',feito:'Atualizar a Central',o:1.6,t:'Tem uma versão nova da sua Central',p:'Leva alguns minutos. O endereço e as suas conversas continuam os mesmos.',f:'Conector da Rede',b:'Atualizar a Central',ped:`/minha-central\nAtualize esta Central para a versão ${nv}.`});
   L.push(...entregas());
-  return recentes(junta(comRevisao(L))).sort((a,b)=>a.o-b.o||String(a.due||'9').localeCompare(String(b.due||'9')));
+  return recentes(junta(comRevisao(L.filter(naoRec)))).filter(naoRec).sort((a,b)=>a.o-b.o||String(a.due||'9').localeCompare(String(b.due||'9')));
 }
 const quando=s=>{const n=passou(s);return n===0?`hoje às ${hm(s)}`:n===1?`ontem às ${hm(s)}`:`há ${n} dias`};
 const selo=x=>x.teste&&el('span',{className:'qd',textContent:'Teste'});
@@ -638,21 +639,48 @@ function dica(x,s){
 function cartaoHoje(x){
   if(x.tipo==='entrega')return cartaoEntrega(x);
   const s=est(x);
+  if(s.e==='recusado')return cartaoRec(x);
   if(ACAB.includes(s.e)){
     const tx={enviado:ex?`Aprovado às ${s.h}. No exemplo, a mensagem não sai.`:s.zap?`Você abriu no WhatsApp às ${s.h}.`:s.pg?`O CRM vai enviar ${s.pg}.`:`Enviada às ${s.h}.`,feito:foiEq(s.h),depois:'Ficou para depois.',duvida:x.tipo==='equipe'?'Não sei se o pedido chegou. Veja em Falar com o GM antes de repetir.':'Não sei se a mensagem saiu. Confira no seu WhatsApp antes de repetir.'}[s.e];
     return el('div',{className:'c fe',id:'c-'+x.id},el('div',{className:'lin'},el('div',{},el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:tx})),(['depois','duvida'].includes(s.e)||s.e==='enviado'&&(ex||s.zap))&&bt(s.e==='depois'?'Desfazer':'Voltar para o cartão',()=>muda(x,{e:x.tipo==='escreve'&&s.m?'pronto':'aberto',s:'',er:0}),'x')),s.e==='enviado'&&el('details',{},el('summary',{textContent:'Ver o texto'}),el('p',{textContent:s.m})),dica(x,s));
   }
   const oc=s.e==='escrevendo'||s.e==='enviando',tem=x.tipo==='pronta'||s.e==='pronto'||s.e==='escrevendo'||s.e==='enviando'&&x.tipo!=='equipe';let t;
   if(tem){t=el('textarea',{value:s.m,readOnly:oc,'aria-label':'Mensagem, pode mudar o texto',id:'t-'+x.id});t.oninput=()=>{s.m=t.value;s.dia=ymd(new Date());salva()}}
-  const a=el('div',{className:'ac'});
+  const a=el('div',{className:'ac'}),muda2=x.tipo==='equipe'&&!x.ir&&!x.tipo2;let t2;
+  if(muda2&&s.edt){t2=el('textarea',{value:s.pd||'',readOnly:oc,placeholder:'Escreva como você quer que a equipe faça.','aria-label':'Como a equipe deve fazer',id:'t-'+x.id});t2.oninput=()=>{s.pd=t2.value;s.dia=ymd(new Date());salva()}}
   if(x.tipo==='equipe')a.append(bt(oc?'Entregando...':x.b,()=>pede(x),'',oc));
   else if(tem&&!oc){a.append(bt('Aprovar e enviar',()=>aprova(x)));if(s.wz)a.append(bt('Abrir no WhatsApp',()=>abreZap(x),'g'));if(x.tipo==='escreve')a.append(bt('Escrever de novo',()=>escreve(x),'g'))}
   else a.append(bt(s.e==='enviando'?'Enviando...':oc?'Escrevendo...':x.b,()=>escreve(x),'',oc));
-  if(!oc)a.append(bt('Agora não',()=>muda(x,{e:'depois',s:''}),'x'));
+  if(!oc&&(tem||muda2&&!s.edt))a.append(bt('Editar',()=>{if(!tem&&!s.edt){if(s.pd==null)s.pd=x.previa||'';muda(x,{edt:1})}const n=[...document.querySelectorAll('textarea')].find(n=>n.id==='t-'+x.id&&n.offsetParent);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},'g'));
+  if(!oc)a.append(x.tipo2==='versao'?bt('Agora não',()=>muda(x,{e:'depois',s:''}),'x'):bt('Recusar',()=>recusa(x),'x'));
   const u=elo(x.u,'Abrir no Nexus');if(u)a.append(u);
-  return el('div',{className:'c',id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq',textContent:x.p}),x.cita&&el('blockquote',{textContent:x.cita}),x.tipo==='equipe'&&x.previa&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t,
+  return el('div',{className:'c',id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq',textContent:x.p}),x.cita&&el('blockquote',{textContent:x.cita}),x.tipo==='equipe'&&x.previa&&!t2&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t||t2,
     s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),el('p',{className:'ft',textContent:`${x.para&&x.tipo!=='equipe'&&!ex?`Para: ${fone(x.para)}. `:''}De onde veio: ${x.f.replace(/\.$/,'')}.`}),selo(x),a);
 }
+/* recusar: conclui a tarefa no Nexus (etiqueta gm_nao nos cartões da equipe) e tira o cartão. Fica guardado no banco, para valer em qualquer aparelho. */
+let REC={};const SOME=6000,JUNTO=/^(juntaC|juntaT|novos|revIni)/;
+const chaveR=x=>((x.id.match(JUNTO)||[])[0]||x.id).replace(/[^\w-]/g,'_').slice(0,150);
+function naoRec(x){const s=E[x.id];if(s&&s.e==='recusado')return Date.now()-s.t0<SOME;const r=REC[chaveR(x)];return !r||r.volta||JUNTO.test(x.id)&&Date.now()-r.em>7*864e5}
+const daTarefa=x=>/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(x.id)&&lista('tarefas').find(t=>t.id===x.id);
+async function gravaTarefa(t,volta){
+  const g=gm(t),tags=volta?t.tags||[]:g?[...(t.tags||[]).filter(k=>k!=='gm_aguardando'),'gm_nao']:t.tags||[];
+  for(const s of certo.nexus?[certo.nexus]:NOMES.nexus)try{await mcp.callTool(s,'update_task',{task_id:t.id,status:volta?'todo':'completed',...(g?{tags}:{})});return true}catch(e){if(!['server_not_connected','server_not_found','not_in_manifest'].includes(e&&e.code))break}
+  return false;
+}
+async function recusa(x){
+  if(est(x).e==='recusado')return;const t0=Date.now(),t=!ex&&daTarefa(x);muda(x,{e:'recusado',t0,s:t?'Concluindo no Nexus...':'',er:0,antes:est(x).e});
+  setTimeout(()=>{if(est(x).e==='recusado'&&est(x).t0===t0)novaEntrega()},SOME+100);
+  if(ex)return;
+  if(banco)try{await banco.collection('recusado').doc(chaveR(x)).set({em:t0,t:corta1(x.t,160),tipo:x.tipo})}catch(e){}
+  if(!t)return;const foi=await gravaTarefa(t);if(est(x).e!=='recusado'||est(x).t0!==t0){if(foi)gravaTarefa(t,1);return}
+  muda(x,foi?{s:'Concluída no Nexus.'}:{s:'Saiu daqui. No Nexus, a tarefa continua aberta.',er:1});
+}
+async function desfaz(x){
+  const s=est(x),t=!ex&&daTarefa(x),foi=/^Concluída/.test(s.s||'');muda(x,{e:s.antes==='pronto'?'pronto':'aberto',s:'',er:0,t0:0});
+  if(!ex&&banco)try{await banco.collection('recusado').doc(chaveR(x)).set({em:Date.now(),volta:true})}catch(e){}
+  if(t&&foi&&!await gravaTarefa(t,1))muda(x,{er:1,s:'O cartão voltou, mas no Nexus a tarefa ficou concluída.'});
+}
+const cartaoRec=x=>el('div',{className:'c fe',id:'c-'+x.id},el('div',{className:'lin'},el('div',{},el('h4',{textContent:x.t}),el('p',{className:'pq',role:'status',textContent:`Recusado. ${est(x).s||''}`.trim()})),bt('Desfazer',()=>desfaz(x),'x')));
 async function peloCRM(chat,text){ // só no clique do corretor; nunca repete sozinho
   let ult;for(const s of certo.crm?[certo.crm]:NOMES.crm){
     try{
@@ -677,7 +705,7 @@ function abreZap(x){zapDe(x.para,est(x).m.trim());muda(x,{e:'enviado',h:hora(),z
 async function pede(x){
   if(x.ir){x.ir();return}
   if(est(x).e==='enviando')return;muda(x,{e:'enviando',er:0,s:'Entregando o pedido...'});
-  const q=dono(x),r=await entrega(x.ped,q==='GM'?'':q);if(r.ok)simula(q,x.t);muda(x,r.ok?{e:'feito',h:hora(),s:'',env:r.id||''}:{e:r.duvida?'duvida':'aberto',er:1,s:r.s});
+  const q=dono(x),pd=(est(x).edt&&est(x).pd||'').trim(),r=await entrega(x.ped+(pd&&pd!==(x.previa||'').trim()?`\n\nO corretor mudou o pedido. Vale este texto: ${pd}`:''),q==='GM'?'':q);if(r.ok)simula(q,x.t);muda(x,r.ok?{e:'feito',h:hora(),s:'',env:r.id||''}:{e:r.duvida?'duvida':'aberto',er:1,s:r.s});
 }
 async function escreve(x){
   if(est(x).e==='escrevendo')return;const era=ex;muda(x,{e:'escrevendo',m:'',er:0,s:'Escrevendo...'});
@@ -1102,6 +1130,7 @@ function entregas(){
 }
 function cartaoEntrega(x){
   const s=est(x),oc=s.e==='enviando',pr=pes(x.quem),A=x.arqs.map(a=>ex?el('div',{className:'anx'},el('b',{textContent:a.nome})):arqv(a));let t;
+  if(s.e==='recusado')return cartaoRec(x);
   if(s.e==='visto')return el('div',{className:'c fe',id:'c-'+x.id},el('div',{className:'lin'},el('div',{},el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:x.p}),el('p',{className:'pq',textContent:s.r||'Você já viu esta entrega.'}))),...(s.r?[]:A));
   const fim=r=>{viu(x.uid);muda(x,{e:'visto',s:'',er:0,r})},vai1=async(txt,r)=>{muda(x,{e:'enviando',er:0,s:'Entregando...'});const z=await entrega(txt,x.quem==='GM'?'':x.quem);if(z.ok||z.duvida){simula(x.quem,x.feito,r==='mud'?['Mudei o que você pediu. Confira de novo.',...(x.arqs[0]?[x.arqs[0].nome]:[])]:null);fim(z.duvida?'Não sei se o pedido chegou. Veja em Falar com o GM antes de repetir.':r==='mud'?`${pr} recebeu o seu pedido. A nova versão volta para cá.`:'Você aprovou.')}else muda(x,{e:'aberto',er:1,s:z.s})};
   if(s.gr&&x.pede)return el('div',{className:'c ent',id:'c-'+x.id},el('div',{className:'quem'},cara(x.quem,'mini'),el('span',{textContent:pesC(x.quem)})),el('h4',{textContent:x.pede==='video'?'Mande o seu vídeo':'Grave a sua voz'}),...painelG(x));
@@ -1112,7 +1141,7 @@ function cartaoEntrega(x){
     const baixa=A.length===1&&bt(`Baixar ${/\.pdf$/i.test(x.arqs[0].nome||'')?'o PDF':'o arquivo'}`,()=>ex?muda(x,{s:'No exemplo não há arquivo. Com os seus dados, ele baixa aqui.',er:0}):A[0].querySelector('button').click(),x.ok||x.pede?'g':'');
     if(x.pede&&!oc)a.append(bt(x.pede==='video'?'Mandar o meu vídeo':'Gravar a minha voz',()=>muda(x,{gr:1,s:'',er:0})));
     if(x.ok)a.append(bt(oc?'Entregando...':x.ok,()=>vai1(`Aprovado, pode fazer: ${x.ok}. É sobre a resposta ${x.uid} desta conversa.`,''),'',oc));
-    if(baixa)a.append(baixa);if(!oc){if(!x.ok&&!baixa&&!x.pede)a.append(bt('Já vi',()=>fim('')));a.append(bt('Pedir mudança',()=>{muda(x,{mu:1,m:'',s:'',er:0});const n=$('t-'+x.id);n&&n.focus()},'g'));if(x.ok||baixa||x.pede)a.append(bt('Já vi',()=>fim(''),'x'))}
+    if(baixa)a.append(baixa);if(!oc){if(!x.ok&&!baixa&&!x.pede)a.append(bt('Já vi',()=>fim('')));a.append(bt('Pedir mudança',()=>{muda(x,{mu:1,m:'',s:'',er:0});const n=$('t-'+x.id);n&&n.focus()},'g'));if(x.ok||baixa||x.pede)a.append(x.ok?bt('Recusar',()=>recusa(x),'x'):bt('Já vi',()=>fim(''),'x'))}
   }
   return el('div',{className:'c ent',id:'c-'+x.id},el('div',{className:'quem'},cara(x.quem,'mini'),el('span',{textContent:pesC(x.quem)})),el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:x.p}),...(t?[]:[el('blockquote',{textContent:x.cita}),...A]),t,s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),a);
 }
@@ -1275,7 +1304,7 @@ function fala(){
   const an=t?TU.filter(y=>y.cv===t.cv&&y!==t&&y.i<t.i):[];$('man').hidden=!an.length||!!H.oc;
   $('man').replaceChildren(el('summary',{textContent:'Ver a conversa até aqui'}),...an.map(a=>el('div',{},el('p',{},el('b',{textContent:'Você: '}),limpo(a.x)),a.c&&el('p',{},el('b',{textContent:'GM: '}),a.c.gm),a.c&&a.c.resposta&&el('p',{},a.c.quem&&el('b',{textContent:a.c.quem+': '}),a.c.resposta),a.c&&a.c.peca&&el('p',{textContent:a.c.peca}),...respostas(a.env).map(r=>el('p',{},el('b',{textContent:pes(a.para||'GM')+': '}),String(r.texto||''))))));
   const L=H.oc?[]:pedidos().filter(p=>!t||p.id!==t.env);
-  const GV=H.oc?[]:entregas().filter(x=>x.pede&&est(x).e!=='visto');
+  const GV=H.oc||!t||!t.env?[]:entregas().filter(x=>x.env===t.env&&x.pede&&!ACAB.includes(est(x).e)); // só na conversa daquele pedido
   $('mro').replaceChildren(...GV.map(x=>el('div',{className:'ac',style:'margin:0 0 22px'},bt(x.pede==='video'?`Mandar o vídeo para ${pes(x.quem)}`:`Gravar a voz para ${pes(x.quem)}`,()=>{est(x).gr=1;salva();$('avE').hidden=true;vai('hoje');hoje();if(fLig()){if(!doDia().some(y=>y.id===x.id)){LOTE.unshift(x.id);hoje()}const n=[...$('fdr').children].find(y=>y.dataset.id===x.id);if(n){n.scrollTop=0;$('fdr').scrollTop=n.offsetTop;fBarra()}}else decide(x.id)}))),...(L.length?[el('p',{className:'nota',textContent:'Seus pedidos à equipe'}),el('ul',{},...L.map(p=>el('li',{},el('button',{type:'button',className:'pd'+(p.novo?' nv':''),onclick:()=>abre(p.id)},cara(P[p.para]?p.para:'GM','pq2'),el('span',{},el('b',{textContent:p.t}),el('small',{textContent:p.st}))))))]:[]));
 }
 function pedidos(){ // os últimos pedidos, de qualquer tela
@@ -1320,6 +1349,7 @@ async function escuta(){
   if(ouvindo||escuta.v)return;escuta.v=1;
   try{banco=await claude.use('db')}catch(e){}
   if(!banco){escuta.v=0;cst('A conversa não abriu nesta tela. Feche e abra a Central de novo.',1);return}
+  banco.collection('recusado').orderBy('em','desc').limit(500).onSnapshot(q=>{REC={};for(const d of q.docs)REC[d.id]=d.data();novaEntrega()},()=>{});
   banco.collection('andamento').orderBy('em','desc').limit(40).onSnapshot(q=>{AND={};for(const d of q.docs)AND[d.id]=d.data();anda1();fala();novaEntrega()},()=>{});
   banco.collection('revisao').orderBy('em','desc').limit(1).onSnapshot(q=>{const d=q.docs[0];REV=d?d.data():null;anda1();if(REV&&REV.estado==='pronta')for(const g of REV.grupos||[]){const k='rev'+g.id;if(NE[k]&&NE[k].m1&&REV.em>(NE[k].t0||0))delete NE[k]}novaEntrega();jorn()},()=>{REV=undefined});
   banco.collection('conversa').orderBy('em','desc').limit(60).onSnapshot(q=>{ouvindo=1;REAL=q.docs.map(d=>({id:d.id,...d.data()})).reverse();chegou()},()=>{ouvindo=0;escuta.v=0;cst('A conversa perdeu a conexão. Feche e abra a Central de novo.',1)});
@@ -1375,5 +1405,38 @@ function semLig(){
  x.fillStyle='#101614';x.beginPath();x.roundRect(12,12,232,232,52);x.fill();
  x.drawImage(i,128-50,33,100,190);await d.app.dock.setIcon(c.toDataURL('image/png'));
 }catch(e){console.warn('ícone do app',e)}})();
+/* falar em vez de digitar, nos chats. No Chrome e no app do computador, o ditado do Claude; no Safari, o do navegador.
+   Onde nenhum dos dois abre, o botão leva ao teclado, que tem microfone próprio. O texto fica no campo: quem manda é o corretor. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,KF=K+'-ditado';let DIT=null,OUV=null;
+const falhas=()=>{try{return+localStorage.getItem(KF)||0}catch(e){return 0}},anotaF=n=>{try{localStorage.setItem(KF,n)}catch(e){}};
+function ditado(campo,form,manda){
+  const st=el('p',{className:'nota dit',role:'status',hidden:true}),b=el('button',{type:'button',className:'mic'});
+  b.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.2" y="2" width="5.6" height="10" rx="2.8"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5V18"/></svg>';
+  form.insertBefore(b,manda);form.after(st);
+  const diz=t=>{st.textContent=t;st.hidden=!t},pinta=on=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Parar de ouvir':'Falar em vez de digitar')};pinta(false);
+  const poe=(o,t)=>{if(OUV!==o)return;const j=o.base&&t&&!/^\s/.test(t)?' ':'';campo.value=(o.base+j+t).slice(0,campo.maxLength>0?campo.maxLength:9999);campo.dispatchEvent(new Event('input'))};
+  const fim=(o,t='')=>{if(OUV!==o)return;clearTimeout(o.tm);OUV=null;for(const u of o.solta||[])u();pinta(false);diz(t)};
+  const teclado=()=>{campo.focus();diz('Toque no microfone do teclado do celular e fale.')};
+  const para=()=>{const o=OUV;if(!o)return;if(o.d)o.d.stop().catch(()=>{}).then(()=>fim(o));else{try{o.r.stop()}catch(e){}setTimeout(()=>fim(o),1200)}};
+  b.onclick=()=>{
+    if(OUV){para();return}
+    const o=OUV={base:campo.value.trim(),campo};
+    if(DIT){o.d=DIT;let fixo='';o.solta=[DIT.onPartial(({text})=>poe(o,fixo+text)),DIT.onFinal(({text})=>{fixo+=text;poe(o,fixo.trimStart())}),DIT.onState(({state})=>{if(state==='listening'){pinta(true);diz('Ouvindo. Toque no microfone para parar.')}else if(state==='idle')fim(o)})];
+      DIT.start().catch(e=>{fim(o);if(e&&e.code==='stopped')return;if(e&&e.code==='unavailable')DIT=null;diz(e&&['not_granted','dismissed'].includes(e.code)?'O microfone não foi liberado. Dá para escrever.':'Não consegui ouvir agora. Tente de novo ou escreva.')});return}
+    if(!SR||falhas()>1){OUV=null;teclado();return}
+    let r;try{r=o.r=new SR()}catch(e){OUV=null;teclado();return}
+    r.lang='pt-BR';r.interimResults=true;r.continuous=!/Android/.test(navigator.userAgent);
+    r.onstart=()=>{if(OUV!==o)return;clearTimeout(o.tm);pinta(true);diz('Ouvindo. Toque no microfone para parar.')};
+    r.onresult=e=>{o.ouviu=1;anotaF(0);poe(o,[...e.results].map(x=>x[0].transcript.trim()).filter(Boolean).join(' '))};
+    r.onerror=e=>{if(OUV!==o||['aborted','no-speech'].includes(e.error))return;
+      const n=e.error==='not-allowed'?falhas()+1:2;anotaF(n);
+      if(n>1){fim(o);teclado()}else fim(o,'O microfone ainda não abriu. Se você acabou de permitir, toque nele de novo.')};
+    r.onend=()=>fim(o);o.tm=setTimeout(()=>{if(OUV!==o)return;try{r.abort()}catch(e){}anotaF(2);fim(o);teclado()},9000);
+    try{r.start()}catch(e){anotaF(2);fim(o);teclado()}
+  };
+  form.addEventListener('submit',()=>{const o=OUV;if(o){fim(o);if(o.d)o.d.stop().catch(()=>{});else try{o.r.abort()}catch(e){}}diz('')},true);
+}
+ditado($('mtx'),$('mfo'),$('men'));ditado($('gtx'),$('gfo'),$('gen'));
+(async()=>{try{DIT=await claude.use('dictation')}catch(e){}})();
 }
 </script></body></html>
