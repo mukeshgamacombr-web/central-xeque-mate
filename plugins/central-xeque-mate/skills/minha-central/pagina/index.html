@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.5">
+<meta name="central-versao" content="3.6">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -200,6 +200,10 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 .ng.smt>summary:before{background:#5b6a65}.ng.smt>summary small{color:var(--cz)}.c.prd{margin-top:22px}.itens{margin-top:10px}.itens summary{cursor:pointer;color:var(--me);font-weight:600;min-height:32px}.itens ul{margin:6px 0 0;padding-left:18px;color:var(--cz);font-size:15px;line-height:1.5}
 
 #jrev{margin:18px 0 22px}#jrev:empty{margin:0}.rvb{height:8px;border-radius:8px;background:#ffffff14;overflow:hidden;margin-top:14px}.rvb i{display:block;height:100%;background:var(--me);border-radius:8px}.rve{list-style:none;margin:12px 0 0!important;padding:0!important}.rve li{padding:9px 0;border-top:1px solid #ffffff14}.rve b{display:block;color:#fff;font-size:16px}.rve span{color:var(--cz);font-size:15px;line-height:1.45}.rvn{margin-top:14px}
+
+.anda{display:flex;align-items:center;gap:10px;max-width:100%;min-height:40px;margin:0 0 18px;padding:0 16px 0 12px;border:1px solid #a9dccb55;border-radius:99px;background:#0d1a16;color:#fff;font:600 14.5px var(--t);text-align:left}.anda[hidden]{display:none}.anda span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.anda small{color:var(--me);font-size:14px;white-space:nowrap}.fdt .anda{pointer-events:auto;margin:10px 0 0;background:#07100ddd;max-width:calc(100% - 14px)}body.feed #anda{display:none}
+.prd1{flex:none;width:10px;height:10px;border-radius:50%;background:#f3aaa1}.gira{flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid #a9dccb44;border-top-color:var(--me)}@media(prefers-reduced-motion:no-preference){.gira{animation:gi 1.1s linear infinite}@keyframes gi{to{transform:rotate(1turn)}}}
+#tand:not(:empty){margin:18px 0 30px}#tand .c{margin-top:14px}.anc.prn{border-color:#f3aaa166}
 #avE{position:fixed;z-index:9;left:50%;top:calc(116px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#EEF3F0;color:#0b100e;border:0;border-radius:99px;padding:6px 18px 6px 7px;min-height:50px;font:700 15px var(--t);box-shadow:0 12px 34px #000b;white-space:nowrap;max-width:calc(100vw - 28px)}#avE[hidden]{display:none}#avE .cara{width:38px;flex:none}
 .ent .anx{margin-top:12px}.sl .ent .anx .ac{display:none}.sl:has(.ent) .fig{height:min(24vh,190px)}.sl.tx:has(.ent) .fig{height:96px}.sl.tx:has(.ent) .c>.ac{position:static;margin-top:0}.sl .ent textarea{flex:0 0 130px;margin-top:12px}.ent blockquote{white-space:pre-line}
 
@@ -210,8 +214,8 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button></div>
 <button type="button" id="fala" data-v="gm">Falar com o GM</button>
 <button type="button" id="avE" hidden></button>
-<main class="cp"><div id="v-hoje">
-<div id="fd" hidden><div id="fdb" aria-hidden="true"></div><div class="fdt"><p><span id="fdo"></span><span id="fdn"></span><button type="button" id="fdl">Ver em lista</button></p></div><div id="fdr" tabindex="0" aria-label="Tarefas de hoje, uma por tela"></div></div>
+<main class="cp"><button type="button" class="anda" id="anda" hidden></button><div id="v-hoje">
+<div id="fd" hidden><div id="fdb" aria-hidden="true"></div><div class="fdt"><p><span id="fdo"></span><span id="fdn"></span><button type="button" id="fdl">Ver em lista</button></p><button type="button" class="anda" id="andf" hidden></button></div><div id="fdr" tabindex="0" aria-label="Tarefas de hoje, uma por tela"></div></div>
 <div id="soLista"><button type="button" class="g" id="verfeed" hidden>Ver uma por vez</button>
 <h1 class="oi" id="oi">Lendo o seu dia...</h1>
 <div id="ajl" hidden></div>
@@ -221,7 +225,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <div class="duas"><section><h2 style="font-size:22px;margin-bottom:14px">Precisa de você</h2><div id="lista"></div></section>
 <aside><div class="gr"><h3>Em andamento</h3><div id="and"></div></div><div class="gr"><h3>Ficou pronto</h3><div id="fei"></div></div><div class="gr"><h3>Sua carteira</h3><div id="cart"></div></div></aside></div></div>
 </div>
-<div id="v-trab" hidden><button type="button" class="x" id="tvo" style="padding-left:0">Voltar para Hoje</button><h1 class="oi" id="toi" tabindex="-1"></h1><p class="lead">O que a equipe já entregou, do mais novo para o mais antigo.</p><div id="tlis" style="margin-top:22px"></div></div>
+<div id="v-trab" hidden><button type="button" class="x" id="tvo" style="padding-left:0">Voltar para Hoje</button><h1 class="oi" id="toi" tabindex="-1"></h1><div id="tand"></div><p class="lead">O que a equipe já entregou, do mais novo para o mais antigo.</p><div id="tlis" style="margin-top:22px"></div></div>
 <div id="v-gerar" hidden><div class="ge" id="ge">
 <img id="gca" src="caissa.webp" alt="Caíssa, a musa do xadrez, com um peão na mão"><div class="gd">
 <h1 id="gti" tabindex="-1">Que clientes você quer gerar?</h1>
@@ -528,8 +532,8 @@ function hoje(){
   $('lista').replaceChildren(...(FL.length?[cartaoFalta(FL)]:mal.length?[el('p',{className:'st er',style:'margin:0 0 14px',textContent:`Não consegui ler ${mal.map(k=>onde[k]).join(' nem ')}. ${mal.some(k=>k!=='tarefas')?'Confira se o app do CRM está aberto no computador e':'Confira se o Nexus está ligado no Claude e'} toque em Atualizar${innerWidth<=760?', no fim desta página':''}.`})]:[]),
     ...(L.length?[...L.map(cartaoHoje),(R.length||TUDO)&&!lendo&&el('div',{className:'c mais3'},el('p',{className:'pq',textContent:TUDO?'Esta é a lista inteira.':falaResto(R)}),el('div',{className:'ac'},R.length&&bt(R.length===1?'Ver a outra':`Ver outras ${Math.min(LEVA,R.length)}`,()=>{maisLeva();hoje();guia();scrollTo(0,0)},n?'g':''),bt(TUDO?'Mostrar só as principais':'Ver a lista inteira',()=>{TUDO=!TUDO;hoje();guia();scrollTo(0,0)},'x')))].filter(Boolean):[lendo?semDado('Lendo o WhatsApp e o Nexus...'):!mal.length&&el('div',{className:'c'},el('h4',{textContent:'Nenhum cliente esperando e nenhuma tarefa vencida'}),el('p',{className:'pq',textContent:'O que a equipe encontrar na próxima ronda aparece aqui.'}))].filter(Boolean)));
   const ap=cartoes().filter(c=>c.aprovado);
-  const eq=L.filter(x=>est(x).e==='feito'),en=L.filter(x=>est(x).e==='enviado');
-  $('and').replaceChildren(...eq.map(x=>li(x.feito,'Com a equipe')),...(!D.tarefas?[semDado('Lendo...')]:!ok('tarefas')?[semDado('Não consegui ler o Nexus.')]:eq.length&&!ap.length?[]:ap.length?ap.map(c=>li(c.t,'Aprovado. A equipe faz na próxima ronda.')):[semDado('Nenhum trabalho em andamento.')]));
+  const an=andamentos(),eq=an.length?[]:L.filter(x=>est(x).e==='feito'),en=L.filter(x=>est(x).e==='enviado');
+  $('and').replaceChildren(...an.map(x=>li(x.t,x.a&&x.a.etapa?corta1(x.a.etapa,80):'Com a equipe')),...eq.map(x=>li(x.feito,'Com a equipe')),...(!D.tarefas?[semDado('Lendo...')]:!ok('tarefas')?[semDado('Não consegui ler o Nexus.')]:(an.length||eq.length)&&!ap.length?[]:ap.length?ap.map(c=>li(c.t,'Aprovado. A equipe faz na próxima ronda.')):[semDado('Nenhum trabalho em andamento.')]));
   const pr=prontos(),tudoE=pr.splice(4).length+pr.length;
   $('fei').replaceChildren(...en.map(x=>li(x.feito,ex?`Aprovado às ${est(x).h}`:est(x).zap?`Aberto no WhatsApp às ${est(x).h}`:est(x).pg?`O CRM vai enviar ${est(x).pg}`:`Enviada às ${est(x).h}`)),...(!D.registro?[semDado('Lendo...')]:pr.length?pr.map(x=>li(x.t,`${qs(x.q)}, ${dm(x.d)}`,x.u)):[semDado(ok('registro')?'Nenhuma entrega registrada ainda.':'Não consegui abrir o Drive.')]),...(tudoE?[bt(`Ver tudo (${tudoE})`,()=>{vai('trab');$('toi').focus({preventScroll:true})},'x')]:[]));
   const im=lista('imoveis'),m=new Map();im.forEach(l=>{const k=l.property_id||l.id;m.set(k,m.get(k)||!!l.is_exclusive)});const exc=[...m.values()].filter(Boolean).length;
@@ -604,12 +608,43 @@ let tmax=12;
 const seg=(id,L,at,f)=>$(id).replaceChildren(...L.map(([k,t])=>{const b=bt(t,()=>{f(k);$(id).querySelector('[aria-pressed=true]').focus()});b.setAttribute('aria-pressed',k===at);return b}));
 const muda1E=x=>bt('Pedir mudança',()=>pedir(`${x.sk?x.sk+'\n':''}Quero mudar "${x.t.slice(0,160)}", de ${dm(x.d)}: `),'g');
 const linhaE=x=>el('div',{className:'linha'},el('div',{},el('h4',{textContent:x.t}),el('p',{textContent:`${qs(x.q)}. ${quandoDia(x.d)}.`}),x.a.length&&el('div',{className:'arq'},...x.a.map(a=>el('span',{textContent:a}))),selo(x)),el('div',{className:'ac'},elo(x.u,'Abrir'),muda1E(x)));
+/* trabalhos em andamento: a equipe grava a etapa em andamento/<id do pedido>. Sem notícia dela, a tela diz só o que sabe */
+let AND={},andT=0;
+const parcial=m=>m.parcial===true||/^Recebi\b/.test(m.texto||''),finais=id=>respostas(id).filter(m=>!parcial(m)),MIN=6e4;
+function andamentos(){
+  if(ex)return SIMA();const de=Date.now()-864e5,L=[];
+  for(const m of REAL){
+    if(m.de!=='corretor'||m.ex||m.falhou||m.em<de)continue;const a=AND[m.id];if(a?a.estado==='pronto':finais(m.id).length)continue;
+    if(a&&finais(m.id).some(x=>x.em>a.em))continue;
+    L.push({id:m.id,quem:P[(a||{}).quem]?a.quem:P[m.para]?m.para:'GM',t:corta1(a&&a.titulo||limpo(m.texto),90),ini:m.em,a:a||null});
+  }
+  if(REV&&REV.estado==='lendo'&&revViva()&&!L.some(x=>/carteira/.test(x.t)))L.push({id:'rev',quem:'Gestor comercial',t:'Revisão da sua carteira',ini:REV.comecou||REV.em,a:{estado:'fazendo',em:REV.em,etapa:`Lendo as conversas, ${REV.lidas||0} de ${REV.total||0}`,feitos:REV.lidas,total:REV.total}});
+  return L.sort((x,y)=>x.ini-y.ini);
+}
+const SIMA=()=>[];
+const barraA=(a,b)=>el('div',{className:'rvb',role:'img','aria-label':`${a} de ${b}`},el('i',{style:`width:${Math.max(4,Math.min(100,Math.round(100*a/Math.max(b,1))))}%`}));
+function cartaoA(x,L){
+  const a=x.a,quieto=Date.now()-(a?a.em:x.ini),parou=a&&a.estado==='parou',sumiu=!parou&&quieto>(a?30:15)*MIN,outro=!a&&L.find(y=>y!==x&&y.a&&y.a.estado==='fazendo'),s=NE['and'+x.id]||{};
+  const tx=parou?corta1(a.motivo||'Parou no meio.',200):a&&a.estado!=='fila'?corta1(a.etapa||'Trabalhando.',120)+(a.etapa&&/[.?!]$/.test(a.etapa)?'':'.'):a||outro?'Esperando a vez. Começa quando o trabalho da frente terminar.':'A equipe recebeu e vai começar.';
+  const mi=a&&+a.previsao_min;
+  return el('div',{className:'c anc'+(parou?' prn':'')},el('div',{className:'quem'},cara(x.quem,'mini'),el('span',{textContent:pesC(x.quem)})),el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:tx}),a&&!parou&&+a.total>0&&barraA(+a.feitos||0,+a.total),
+    el('p',{className:'ft',textContent:`Pedido ${quando(x.ini)}.${mi>0&&!parou?` Costuma levar uns ${mi} minutos.`:''}${sumiu?` Sem notícia há ${quieto>36e5?n1(Math.round(quieto/36e5),'hora','horas'):Math.round(quieto/MIN)+' minutos'}.`:''}`}),
+    (sumiu||parou)&&el('div',{className:'ac'},s.h?el('p',{className:'foi',textContent:`Você perguntou às ${s.h}.`}):bt(s.oc?'Entregando...':'Perguntar como está',async()=>{NE['and'+x.id]={oc:1};anda1();const r=await entrega(`Como está este pedido: ${x.t}? É o pedido ${x.id} desta conversa.`,x.quem==='GM'?'':x.quem);NE['and'+x.id]=r.ok?{h:hora(),dia:ymd(new Date())}:{};anda1()},'g',!!s.oc)));
+}
+let andM='';
+function anda1(){ // a faixa que aparece em todas as telas e a lista completa em Trabalhos
+  const L=andamentos(),n=L.length,m=JSON.stringify([onde==='trab',L,n&&Math.floor(Date.now()/MIN),L.map(x=>NE['and'+x.id])]);if(m===andM)return;andM=m;
+  const p=L.filter(x=>!(x.a&&x.a.estado==='parou')),x1=p[0]||L[0];
+  for(const id of['anda','andf']){const b=$(id);b.hidden=!n||onde==='trab';if(n)b.replaceChildren(...[el('i',{className:x1.a&&x1.a.estado==='parou'?'prd1':'gira','aria-hidden':'true'}),el('span',{textContent:n===1?`${x1.a&&x1.a.estado==='parou'?'Parou':'Em andamento'}: ${x1.t}`:`${n} trabalhos em andamento`}),x1.a&&+x1.a.total>0&&n===1&&el('small',{textContent:`${+x1.a.feitos||0} de ${x1.a.total}`})].filter(Boolean))}
+  trab();$('tand').replaceChildren(...(n?[el('h2',{className:'s',textContent:'Em andamento'}),el('p',{className:'pq',textContent:'Pode usar o resto da Central ou fechar. Quando ficar pronto, aparece no Hoje.'}),...L.map(x=>cartaoA(x,L)),el('h2',{className:'s',textContent:'Já entregue'})]:[]));
+  clearInterval(andT);if(n)andT=setInterval(anda1,MIN);
+}
 function trab(){
   const pr=prontos();
-  $('toi').textContent=!D.registro?'Lendo as entregas...':!ok('registro')?'Não consegui abrir o registro no Drive.':pr.length?`A equipe já fez ${n1(pr.length,'entrega','entregas')}.`:'Nenhuma entrega por enquanto.';
+  $('toi').textContent=andamentos().length?'Trabalhos da equipe':!D.registro?'Lendo as entregas...':!ok('registro')?'Não consegui abrir o registro no Drive.':pr.length?`A equipe já fez ${n1(pr.length,'entrega','entregas')}.`:'Nenhuma entrega por enquanto.';
   $('tlis').replaceChildren(...pr.slice(0,tmax).map(linhaE),...(pr.length>tmax?[el('div',{className:'ac'},bt(`Ver mais ${pr.length-tmax}`,()=>{tmax=1e4;trab()},'g'))]:[]));
 }
-$('tvo').onclick=()=>vai('hoje');
+$('tvo').onclick=()=>vai('hoje');for(const id of['anda','andf'])$(id).onclick=()=>{vai('trab');scrollTo(0,0)};
 const quandoDia=d=>{const n=passou(local(d));return n===0?'Hoje':n===1?'Ontem':dm(d)};
 const decide=id=>{if(!TUDO&&!doDia().some(x=>x.id===id))LOTE.unshift(id);vai('hoje');if(fLig()){fVai(id);return}const n=$('c-'+id);if(n)n.scrollIntoView({block:'center'})};
 /* jornadas: as etapas são as dos funis do próprio Nexus */
@@ -955,7 +990,7 @@ $('fdr').addEventListener('scroll',()=>{clearTimeout(fBarra.t);fBarra.t=setTimeo
 for(const e of['touchstart','wheel'])$('fdr').addEventListener(e,()=>clearTimeout(fTo),{passive:true});
 $('fdl').onclick=()=>fLista(true);$('verfeed').onclick=()=>fLista(false);
 let fW=innerWidth;addEventListener('resize',()=>{if((fW<=760)!==(innerWidth<=760))hoje();fW=innerWidth});
-function vai(k){onde=k;if(k==='placar')vistoP=1;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===(k==='trab'?'hoje':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));for(const x of['hoje','trab','gerar','gm','jorn','auto','placar','equipe'])$('v-'+x).hidden=x!==k;hoje();scrollTo(0,0);guia();if(k==='gm')abreGm()}
+function vai(k){onde=k;setTimeout(anda1);if(k==='placar')vistoP=1;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===(k==='trab'?'hoje':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));for(const x of['hoje','trab','gerar','gm','jorn','auto','placar','equipe'])$('v-'+x).hidden=x!==k;hoje();scrollTo(0,0);guia();if(k==='gm')abreGm()}
 /* a entrega da equipe volta para o Hoje como uma tarefa: ver o arquivo, aprovar ou pedir mudança */
 const INICIO=Date.now();let VIS=new Set(),SIM=[];
 try{VIS=new Set(JSON.parse(localStorage.getItem(K+'-vistas'))||[])}catch(e){}
@@ -964,7 +999,7 @@ function viu(u){if(ex)return;VIS.add(u);try{localStorage.setItem(K+'-vistas',JSO
 const tarefaDe=x=>corta1(limpo(x).replace(/^(Aprovado, pode fazer|Me ajude com esta tarefa do Nexus): /,'').replace(/^Me ajude com /,'').replace(/ O que espero: .*$/s,''),110);
 const EXE=q=>({'Consultor de vendas':['O plano está pronto. Coloquei 5 imóveis parecidos com a casa do Cabral e deixei a folha de bolso na última página.','Plano de venda, casa do Cabral.pdf'],Redator:['O relatório da semana está pronto, com as 3 visitas. A Sônia recebe este PDF só depois do seu ok.','Relatório da semana, Sônia.pdf','Pode mandar para a Sônia']}[q]||['Está pronto. Confira e me diga se quer mudar alguma coisa.']);
 function entregas(){
-  const M=ex?SIM.map(s=>({id:s.id,para:s.para,texto:s.t,u:{id:'r-'+s.id,em:s.em,texto:s.r[0],arquivos:s.r[1]?[{id:'exemplo-1',nome:s.r[1]}]:[],pede_ok:s.r[2]}})):REAL.filter(m=>m.de!=='equipe'&&!m.ex&&m.em>Date.now()-7*864e5).map(m=>{const r=respostas(m.id);return{...m,u:r[r.length-1]}});
+  const M=ex?SIM.map(s=>({id:s.id,para:s.para,texto:s.t,u:{id:'r-'+s.id,em:s.em,texto:s.r[0],arquivos:s.r[1]?[{id:'exemplo-1',nome:s.r[1]}]:[],pede_ok:s.r[2]}})):REAL.filter(m=>m.de!=='equipe'&&!m.ex&&m.em>Date.now()-7*864e5).map(m=>{const r=finais(m.id);return{...m,u:r[r.length-1]}});
   return M.filter(m=>m.u&&!VIS0.has(m.u.id)&&(ex||m.u.em>Date.now()-3*864e5)).map(m=>{
     const q=P[m.para]?m.para:'GM',f=(Array.isArray(m.u.arquivos)?m.u.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)),ped=typeof m.u.pede_ok==='string'&&m.u.pede_ok.slice(0,60);
     return{id:'d'+m.u.id,uid:m.u.id,env:m.id,tipo:'entrega',quem:q,arqs:f,ok:ped,o:m.u.em>INICIO?9:-1,due:new Date(m.u.em).toISOString(),t:`${pes(q)} ${ped?'precisa do seu ok':f.length?'terminou':'respondeu'}`,p:tarefaDe(m.texto)+(/[.?!]$/.test(tarefaDe(m.texto))?'':'.'),cita:String(m.u.texto||''),feito:tarefaDe(m.texto),f:''}});
@@ -1123,14 +1158,14 @@ function equipeDe(t){ // o trabalho que foi para a equipe, e o que voltou
   for(const m of L){o.push(el('div',{className:'volta'},el('small',{textContent:`Chegou ${quando(m.em)}`}),el('p',{textContent:String(m.texto||'')}),...(Array.isArray(m.arquivos)?m.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)).map(arqv)))}
   const u=L[L.length-1],ped=u&&typeof u.pede_ok==='string'&&u.pede_ok.trim().slice(0,40);
   if(ped)o.push(t.apr===u.id?el('p',{className:'foi',textContent:'Você aprovou.'}):el('div',{className:'ac'},bt(ped,()=>{t.apr=u.id;salvaG();seguinte(ped,`Aprovado, pode fazer: ${ped}. É sobre a resposta ${u.id} desta conversa.`,t.para)})));
-  if(!L.length&&!t.sim&&!(t.er&&!t.env)){const dem=t.env&&Date.now()-t.em>300000;o.push(el('p',{className:'faz',role:'status',textContent:t.indo?'Entregando o pedido...':dem?'Está demorando mais do que o normal. O pedido está guardado, e a resposta aparece aqui.':`${pes(k)} está trabalhando nisso. A resposta chega aqui, e você pode usar o resto da Central.`}))}
+  if(!L.length&&!t.sim&&!(t.er&&!t.env)){const dem=t.env&&Date.now()-t.em>300000;o.push(el('p',{className:'faz',role:'status',textContent:t.indo?'Entregando o pedido...':AND[t.env]&&AND[t.env].etapa?`${corta1(AND[t.env].etapa,120)}. Você pode usar o resto da Central.`:dem?'Trabalho grande leva mais tempo. Você pode usar o resto da Central ou fechar, e a resposta chega aqui e no Hoje.':`${pes(k)} está trabalhando nisso. A resposta chega aqui e no Hoje, e você pode usar o resto da Central.`}))}
   return o;
 }
 const cartaoG=t=>[t.c&&el('p',{className:'diz',textContent:t.c.gm}),t.c&&t.c.quem&&lados(QUEM[t.c.quem]),t.c&&t.c.resposta&&el('p',{className:t.c.quem?'txm':'lead txm',textContent:t.c.resposta}),...(t.c&&t.c.peca?pecaDe(t):[]),...equipeDe(t)].filter(Boolean);
 let marcaG='';
 function fala(){
   botao();const t=H.t,c=t&&t.c,ini=!t;
-  const m=JSON.stringify([H.oc,H.ps,H.ch,t,t&&respostas(t.env),t&&t.env&&Date.now()-t.em>300000,unid,ex?1:0,ini&&SUGM(),pedidos()]);if(m===marcaG)return;marcaG=m; // não redesenha por cima de quem está lendo ou escrevendo
+  const m=JSON.stringify([H.oc,H.ps,H.ch,t,t&&respostas(t.env),t&&t.env&&Date.now()-t.em>300000,unid,t&&AND[t.env],ex?1:0,ini&&SUGM(),pedidos()]);if(m===marcaG)return;marcaG=m; // não redesenha por cima de quem está lendo ou escrevendo
   $('me').className='ge'+(ini?'':' cheio')+(H.oc?' pensa':'');
   $('mti').textContent=ini?'O que você precisa?':limpo(t.x).replace(/^./,z=>z.toUpperCase());$('msu').hidden=!ini;$('men').disabled=!!H.oc;
   const src=ini?'gm-corpo.webp':'gm-rosto.webp';if(!$('mca').src.endsWith('/'+src))$('mca').src=src;$('mtx').placeholder=ini?'Escreva do seu jeito':'Responda ou peça outra coisa';
@@ -1146,18 +1181,18 @@ function fala(){
 }
 function pedidos(){ // os últimos pedidos, de qualquer tela
   if(ex)return[];const de=Date.now()-5*864e5;
-  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:corta1(limpo(m.texto),90),novo:!!u&&u.em>lidas,st:u?`Resposta ${quando(u.em)}`:m.falhou?'Não foi entregue':Date.now()-m.em>300000?'Está demorando':'A equipe está fazendo'}});
+  return REAL.filter(m=>m.de!=='equipe'&&!m.ex&&!(m.refeito&&!respostas(m.id).length)&&m.em>de).slice(-6).reverse().map(m=>{const r=respostas(m.id),u=r[r.length-1];return{id:m.id,para:m.para,t:corta1(limpo(m.texto),90),novo:!!u&&u.em>lidas,st:u&&!parcial(u)?`Resposta ${quando(u.em)}`:m.falhou?'Não foi entregue':AND[m.id]&&AND[m.id].etapa?corta1(AND[m.id].etapa,60):'A equipe está fazendo'}});
 }
 function abre(id){ // abre um pedido, mesmo o que nasceu em outra tela ou em outro aparelho
   let t=TU.find(y=>y.env===id||y.fid===id);const m=REAL.find(y=>y.id===id);if(!t){if(!m)return;t={i:m.em,cv:m.em,x:m.texto,em:m.em,env:id,para:m.para||'',c:null};if(m.falhou&&!respostas(id).length){t.fid=id;t.env='';t.er=(MOTIVO[m.motivo]?MOTIVO[m.motivo]+' ':'')+'O pedido não foi entregue, mas ficou guardado.'}TU.push(t);TU.sort((a,b)=>a.i-b.i);salvaG()}
   hn++;H={t};leu();fala();scrollTo({top:0});
 }
 function cst(){}
-const naoLidas=()=>ex?[]:REAL.filter(m=>m.de==='equipe'&&m.em>Math.max(lidas,Date.now()-3*864e5));
+const naoLidas=()=>ex?[]:REAL.filter(m=>m.de==='equipe'&&!parcial(m)&&m.em>Math.max(lidas,Date.now()-3*864e5));
 function leu(){const u=REAL.filter(m=>m.de==='equipe').reduce((a,m)=>Math.max(a,m.em),0);if(u>lidas){lidas=u;try{localStorage.setItem(K+'-lidas',lidas)}catch(e){}}if(H.t&&H.t.env)for(const r of respostas(H.t.env))viu(r.id);unid=0;botao()}
 function abreGm(){if(!ex)escuta();const n=naoLidas();if(n.length&&!H.oc&&!$('mtx').value.trim()){const u=n[n.length-1].id,p=REAL.find(m=>m.de!=='equipe'&&(u==='r-'+m.id||u.startsWith('r-'+m.id+'-')));if(p){abre(p.id);return}}fala()}
 function chegou(){ // o banco avisou: resposta nova da equipe
-  novaEntrega();
+  novaEntrega();anda1();
   if(!$('v-gm').hidden&&H.t&&naoLidas().some(m=>respostas(H.t.env).includes(m)))leu();fala();
   clearTimeout(relogio);const e=REAL.filter(m=>m.de!=='equipe'&&!respostas(m.id).length).map(m=>m.em+300500-Date.now()).filter(x=>x>0);if(e.length)relogio=setTimeout(fala,Math.min(...e));
 }
@@ -1186,7 +1221,8 @@ async function escuta(){
   if(ouvindo||escuta.v)return;escuta.v=1;
   try{banco=await claude.use('db')}catch(e){}
   if(!banco){escuta.v=0;cst('A conversa não abriu nesta tela. Feche e abra a Central de novo.',1);return}
-  banco.collection('revisao').orderBy('em','desc').limit(1).onSnapshot(q=>{const d=q.docs[0];REV=d?d.data():null;if(REV&&REV.estado==='pronta')for(const g of REV.grupos||[]){const k='rev'+g.id;if(NE[k]&&NE[k].m1&&REV.em>(NE[k].t0||0))delete NE[k]}novaEntrega();jorn()},()=>{REV=undefined});
+  banco.collection('andamento').orderBy('em','desc').limit(40).onSnapshot(q=>{AND={};for(const d of q.docs)AND[d.id]=d.data();anda1();fala();novaEntrega()},()=>{});
+  banco.collection('revisao').orderBy('em','desc').limit(1).onSnapshot(q=>{const d=q.docs[0];REV=d?d.data():null;anda1();if(REV&&REV.estado==='pronta')for(const g of REV.grupos||[]){const k='rev'+g.id;if(NE[k]&&NE[k].m1&&REV.em>(NE[k].t0||0))delete NE[k]}novaEntrega();jorn()},()=>{REV=undefined});
   banco.collection('conversa').orderBy('em','desc').limit(60).onSnapshot(q=>{ouvindo=1;REAL=q.docs.map(d=>({id:d.id,...d.data()})).reverse();chegou()},()=>{ouvindo=0;escuta.v=0;cst('A conversa perdeu a conexão. Feche e abra a Central de novo.',1)});
 }
 function faixa(){$('faixa').textContent='Seus dados. Mensagem só sai quando você aprova.'}
