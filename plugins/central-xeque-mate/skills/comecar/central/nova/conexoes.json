@@ -24,6 +24,14 @@
      ]
     },
     {
+     "server": "Rede Xeque Mate",
+     "tools": [
+      "status_membro",
+      "placar_da_rede",
+      "listar_skills"
+     ]
+    },
+    {
      "server": "Nexus",
      "tools": [
       "list_tasks",

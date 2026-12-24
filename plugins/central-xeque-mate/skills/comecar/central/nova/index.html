@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.2">
-<meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Tem um modo com dados inventados. Fundo preto com menta e retratos coloridos.">
+<meta name="central-versao" content="3.3">
+<meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#060807;--f2:#0C1110;--cx:#121715;--ln:#28302d;--me:#A9DCCB;--gz:#EEF3F0;--ap:#C9D2CE;--cz:#94a39e;--d:'Red Hat Display',system-ui,sans-serif;--t:'Red Hat Text',system-ui,sans-serif}
@@ -202,7 +202,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 /* o que falta ligar */
 .falta{border-color:var(--me)}#ajl{margin-top:14px;max-width:620px}#ajl .ac{margin:18px 0}
 </style></head><body>
-<div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button><button type="button" id="modo"></button></div></div>
+<div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button></div></div>
 <div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button></div>
 <button type="button" id="fala" data-v="gm">Falar com o GM</button>
 <button type="button" id="avE" hidden></button>
@@ -250,7 +250,6 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <h2 class="s">Conquistas</h2><p id="pcq"></p><div class="cq" id="pcg"></div></div>
 <h2 class="s">Placar da Rede</h2><p id="prd"></p><div class="seg" id="pseg"></div><div class="rk" id="prk"></div></div>
 <div id="guia" role="status" hidden></div></main>
-<script src="exemplo.js"></script>
 <script>
 {
 /* personagens da equipe: nome, cargo, de onde vem o nome e o retrato */
@@ -1095,24 +1094,19 @@ async function escuta(){
   if(!banco){escuta.v=0;cst('A conversa não abriu nesta tela. Feche e abra a Central de novo.',1);return}
   banco.collection('conversa').orderBy('em','desc').limit(60).onSnapshot(q=>{ouvindo=1;REAL=q.docs.map(d=>({id:d.id,...d.data()})).reverse();chegou()},()=>{ouvindo=0;escuta.v=0;cst('A conversa perdeu a conexão. Feche e abra a Central de novo.',1)});
 }
-function troca(){
-  if(lendo)return;ex=ex?null:window.EXEMPLO();if(!ex&&!mcp){semLig();return}dentro();carrega();for(const k in D)delete D[k];verT=false;jesc=0;tmax=12;faixa();H={};antes=[];G={};hn++;gn++;carregaGm();tudo();atualiza();if(!ex)escuta();
-}
-function faixa(){document.body.classList.toggle('ex',!!ex);$('faixa').textContent=ex?'Exemplo com dados inventados. Nada sai daqui.':'Seus dados. Mensagem só sai quando você aprova.';$('modo').textContent=ex?'Ver os meus dados':'Ver um exemplo'}
-$('modo').onclick=troca;
+function faixa(){$('faixa').textContent='Seus dados. Mensagem só sai quando você aprova.'}
 let lendo=0,ultima=0;
 async function atualiza(){
-  if(lendo||!mcp&&!ex)return;lendo=1;$('atu').disabled=$('modo').disabled=true;$('atu').textContent='Lendo...';
+  if(lendo||!mcp&&!ex)return;lendo=1;$('atu').disabled=true;$('atu').textContent='Lendo...';
   await Promise.all(Object.entries(FONTES).map(async([k,f])=>{try{D[k]={ok:true,v:await f()}}catch(e){D[k]={ok:false,erro:e};console.log('leitura falhou:',k,(e&&(e.code||e.message))||e)}tudo()}));
-  ultima=Date.now();lendo=0;$('atu').disabled=$('modo').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();
+  ultima=Date.now();lendo=0;$('atu').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();
   if(ok('membro')&&v('membro').membro===false){$('fala').hidden=true;fora('A Central é só para quem é membro da Rede Xeque-Mate.')}
 }
 const FORA='.duas,.leu,.top nav,#bger,#fala,#atu,#tst';
 function fora(x){$('v-hoje').dataset.fora=1;vai('hoje');hoje();$('oi').textContent=x;for(const n of document.querySelectorAll(FORA))n.hidden=true;$('ronda').textContent='';$('guia').hidden=true}
-function dentro(){if(!$('v-hoje').dataset.fora)return;delete $('v-hoje').dataset.fora;$('ajl').hidden=true;for(const n of document.querySelectorAll(FORA))n.hidden=false}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vai(b.dataset.v));$('atu').onclick=atualiza;
 addEventListener('focus',()=>{if(ultima&&Date.now()-ultima>3e5)atualiza()});
-// sem as ligações, a tela diz o que falta. O exemplo só aparece quando ele pede, e nunca fica guardado
+// sem as ligações, a tela diz o que falta
 function semLig(){
   for(const k in D)delete D[k];faixa();$('faixa').textContent='A sua Central ainda não lê os seus dados.';
   fora('Falta ligar a sua Central.');$('ajl').hidden=false;
@@ -1122,10 +1116,10 @@ function semLig(){
     el('p',{className:'nota',textContent:'Abriu uma Central que outra pessoa mandou? Cada corretor precisa da sua, criada na própria conta.'}));
 }
 (async()=>{
-  document.body.classList.remove('ex');$('faixa').textContent='Abrindo as suas ligações...';$('modo').textContent='Ver um exemplo';
+  $('faixa').textContent='Abrindo as suas ligações...';
   try{mcp=await claude.use('mcp')}catch(e){}
-  if(!mcp){if(!ex)semLig();anotaLig();return}
-  await achaNomes();if(ex)return;
+  if(!mcp){semLig();anotaLig();return}
+  await achaNomes();
   carrega();carregaGm();faixa();tudo();atualiza();escuta();
 })();
 // no atalho do iPhone, o Claude põe uma barra em cima e empurra a página para fora da tela.
