@@ -38,7 +38,8 @@
       "list_conversations",
       "whatsapp_status",
       "list_automations",
-      "meus_numeros"
+      "meus_numeros",
+      "send_message"
      ]
     },
     {

@@ -18,7 +18,7 @@ Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: f
 
 **Catálogo:** "o que a Central faz?", ligar ou desligar uma parte → `references/catalogo.md`.
 
-**Central nova (em teste):** "quero a Central nova", "cuidar da minha Central", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Só a pedido: nunca ofereça e nunca troque a Central de quem não pediu.
+**Central nova (em teste):** "quero a Central nova", "atualiza a minha Central nova", "cuidar da minha Central", ou mensagem que chegou pela tela da Central → `references/central-nova.md`. Só a pedido: nunca ofereça e nunca troque a Central de quem não pediu.
 
 ## 1. O que ela faz e o que não faz
 Nunca faz:
