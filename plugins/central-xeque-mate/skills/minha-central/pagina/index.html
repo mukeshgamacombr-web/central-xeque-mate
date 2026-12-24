@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.11">
+<meta name="central-versao" content="3.12">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -122,9 +122,8 @@ blockquote{margin:12px 0 0;padding:10px 14px;background:var(--bg);border-radius:
 #egr{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-top:26px}
 .gen{position:relative;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:none;border:2px solid transparent;border-radius:18px;padding:6px 6px 10px}.gen b{font:800 18px var(--d);color:var(--gz);margin:10px 4px 0}.gen small{font:14px/1.35 var(--t);margin:0 4px}.gen i{position:absolute;top:14px;right:14px;min-width:26px;height:26px;border-radius:99px;background:#060807;color:#EEF3F0;font:700 14px/26px var(--d);text-align:center}
 .gen[aria-pressed=true]{border-color:var(--me);background:var(--cx)}
-#edt{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start;margin-top:26px;border-top:1px solid var(--ln);padding-top:26px}.cg{color:var(--me);font-weight:600;margin-top:4px}.fal{font:700 19px/1.35 var(--d);color:var(--gz);margin:14px 0 10px}
-@media(max-width:900px){#edt{grid-template-columns:120px minmax(0,1fr)}#edt .tr{grid-column:1/-1}}
-@media(max-width:640px){#egr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gen b{font-size:15px;margin-inline:2px}.gen small{font-size:13px;margin-inline:2px}#edt{gap:16px}}
+.cg{color:var(--me);font-weight:600;margin-top:4px}.fal{font:700 19px/1.35 var(--d);color:var(--gz);margin:14px 0 10px}
+@media(max-width:640px){#egr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gen b{font-size:15px;margin-inline:2px}.gen small{font-size:13px;margin-inline:2px}}
 #bger{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:0;padding:8px 20px;color:#060807;background:linear-gradient(100deg,#EEF3F0,#A9DCCB 45%,#6fc7aa);box-shadow:0 0 0 1px #a9dccb55,0 4px 22px #6fc7aa59}#bger svg{width:16px;height:16px;fill:#060807}#bger[aria-current]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--me)}
 @media(max-width:640px){#bger{order:9;flex:1 0 100%;justify-content:center;min-height:48px;margin-top:4px}}
 #bger{order:9}
@@ -174,6 +173,14 @@ body:not(.ex) .av{order:9;background:none;color:var(--ap);border-top:1px solid v
 /* com o teclado aberto o menu some; volta com atraso para não roubar o toque */.top nav,#fala{transition:visibility 0s .4s}body:has(textarea:focus) .top nav,body:has(textarea:focus) #fala,body:has(input:focus) .top nav,body:has(input:focus) #fala{visibility:hidden;transition:none}
 }
 @media(max-width:350px){.top nav button{font-size:10px}}
+
+#tseg,#eseg{margin:0 0 20px}.gen.tra small{color:var(--me)}.gen.tra .cara{box-shadow:0 0 0 2px var(--me)}
+.epc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:center;margin-top:10px}.eprt{padding:0;border:0;border-radius:24px;overflow:hidden;line-height:0;width:100%;aspect-ratio:1;min-height:0}.eprt img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}.ept h1{font-size:44px;line-height:1.05}.ept h1:focus{outline:0}
+.blf{position:relative;background:#EEF3F0;color:#0b100e!important;font:700 18px/1.4 var(--d);border-radius:18px;padding:14px 18px;margin:16px 0 14px;max-width:46ch;overflow-wrap:anywhere}.blf:before{content:"";position:absolute;left:-7px;top:24px;width:16px;height:16px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.eph{font:800 22px/1.2 var(--d);color:#fff;margin:34px 0 12px}.epl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;background:var(--cx);border:1px solid var(--ln);border-radius:16px;padding:15px 44px 15px 18px;margin:0 0 10px;position:relative;white-space:normal;height:auto}.epl b{font:700 17px/1.3 var(--d);color:#fff}.epl small{font:400 15px/1.45 var(--t);color:var(--cz)}.epl:after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border:solid var(--me);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}.epl:hover{border-color:var(--me)}
+.pula{animation:pula .45s ease-out}@keyframes pula{30%{transform:translateY(-10px) scale(1.03)}60%{transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){.pula{animation:none}}
+@media(max-width:760px){.epc{grid-template-columns:1fr;gap:16px}.eprt{aspect-ratio:4/3}.ept h1{font-size:36px}.blf:before{left:30px;top:-7px}.blf{margin-top:18px}}
+@media(max-width:760px){body.feed #avE{top:calc(168px + env(safe-area-inset-top))}body:has(#epe:not([hidden])):has(#v-equipe:not([hidden])) #fala{width:54px;min-height:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}}
 /* Hoje em feed */
 #verfeed{margin:0 0 16px}
 body.feed{height:100dvh;overflow:hidden;display:flex;flex-direction:column}body.feed:not(.ex) .av,body.feed #guia{display:none}body.feed .av{flex:none}
@@ -232,7 +239,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <div class="duas"><section><h2 style="font-size:22px;margin-bottom:14px">Precisa de você</h2><div id="lista"></div></section>
 <aside><div class="gr"><h3>Em andamento</h3><div id="and"></div></div><div class="gr"><h3>Ficou pronto</h3><div id="fei"></div></div><div class="gr"><h3>Sua carteira</h3><div id="cart"></div></div></aside></div></div>
 </div>
-<div id="v-trab" hidden><button type="button" class="x" id="tvo" style="padding-left:0">Voltar para Hoje</button><h1 class="oi" id="toi" tabindex="-1"></h1><div id="tand"></div><p class="lead">O que a equipe já entregou, do mais novo para o mais antigo.</p><div id="tlis" style="margin-top:22px"></div></div>
+<div id="v-trab" hidden><div class="seg" id="tseg"></div><h1 class="oi" id="toi" tabindex="-1"></h1><div id="tand"></div><div id="tlis" style="margin-top:22px"></div></div>
 <div id="v-gerar" hidden><div class="ge" id="ge">
 <img id="gca" src="caissa.webp" alt="Caíssa, a musa do xadrez, com um peão na mão"><div class="gd">
 <h1 id="gti" tabindex="-1">Que clientes você quer gerar?</h1>
@@ -248,7 +255,7 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 <form id="mfo"><label for="mtx" class="so">O seu pedido para o GM</label><textarea id="mtx" rows="1" maxlength="1500" placeholder="Escreva do seu jeito"></textarea><button type="submit" id="men" aria-label="Mandar para o GM"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V4M4 10l6-6 6 6"/></svg></button></form>
 <div id="mch"></div><div id="mro"></div><details id="man" hidden></details></div></div></div>
 <div id="v-jorn" hidden><h1 class="oi" id="joi"></h1><p class="lead">Toque em um negócio para ver a etapa, o próximo passo e o que a equipe já entregou.</p><div id="jrev"></div><div class="seg" id="jseg"></div><div id="jlis"></div><p class="nota" style="margin-top:14px">Os negócios vêm do Nexus. Quando você muda a etapa lá, muda aqui.</p></div>
-<div id="v-equipe" hidden><h1 class="oi" id="eoi"></h1><p class="lead">Toque em um retrato para ver o que cada um faz e pedir um trabalho.</p><div id="egr"></div><div id="edt"></div></div>
+<div id="v-equipe" hidden><div id="elis"><div class="seg" id="eseg"></div><h1 class="oi" id="eoi"></h1><p class="lead">Toque em alguém para ver o que está fazendo, o que já fez e o que você pode pedir.</p><div id="egr"></div></div><div id="epe" hidden></div></div>
 <div id="v-auto" hidden>
 <h1 class="oi" id="aoi"></h1><p class="lead" id="ale"></p>
 <div class="ac"><button type="button" class="g" id="pausa"></button></div>
@@ -667,8 +674,8 @@ let REC={};const SOME=6000,JUNTO=/^(juntaC|juntaT|novos|revIni)/;
 const chaveR=x=>((x.id.match(JUNTO)||[])[0]||x.id).replace(/[^\w-]/g,'_').slice(0,150);
 function naoRec(x){const s=E[x.id];if(s&&s.e==='recusado')return Date.now()-s.t0<SOME;const r=REC[chaveR(x)];return !r||r.volta||JUNTO.test(x.id)&&Date.now()-r.em>7*864e5}
 const daTarefa=x=>/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(x.id)&&lista('tarefas').find(t=>t.id===x.id);
-async function gravaTarefa(t,volta){
-  const g=gm(t),tags=volta?t.tags||[]:g?[...(t.tags||[]).filter(k=>k!=='gm_aguardando'),'gm_nao']:t.tags||[];
+async function gravaTarefa(t,volta,foi='gm_nao'){
+  const g=gm(t),tags=volta?t.tags||[]:g?[...(t.tags||[]).filter(k=>k!=='gm_aguardando'),foi]:t.tags||[];
   for(const s of certo.nexus?[certo.nexus]:NOMES.nexus)try{await mcp.callTool(s,'update_task',{task_id:t.id,status:volta?'todo':'completed',...(g?{tags}:{})});return true}catch(e){if(!['server_not_connected','server_not_found','not_in_manifest'].includes(e&&e.code))break}
   return false;
 }
@@ -705,6 +712,7 @@ async function aprova(x){
   if(ex){muda(x,{e:'enviado',h:hora(),s:'',er:0});return}
   const volta=s.e;muda(x,{e:'enviando',er:0,s:'Enviando...',wz:0});const r=await peloCRM(x.para,m);
   muda(x,r.e==='nao'?{e:volta,er:1,s:r.s+' O texto continua aqui.',wz:1}:{e:r.e,h:hora(),pg:r.pg||'',zap:0,s:'',er:0});
+  const t=r.e==='enviado'&&daTarefa(x);if(t&&gm(t))gravaTarefa(t,0,'gm_aprovado'); // o CRM confirmou: a tarefa não volta amanhã
 }
 function abreZap(x){zapDe(x.para,est(x).m.trim());muda(x,{e:'enviado',h:hora(),zap:1,pg:'',s:'',er:0,wz:0})}
 async function pede(x){
@@ -726,10 +734,16 @@ function prontos(){
   const a=lista('registro').map((r,i)=>{const ks=Object.keys(CARGOS).filter(k=>new RegExp('(^|[^\\w-])'+k+'($|[^\\w-])').test(r.skill));const q=[...new Set(ks.map(k=>CARGOS[k]))].join(' e ')||'Equipe';return{t:r.oque.replace(/^(TESTE|SIMULADA): /,'').replace(/^./,c=>c.toUpperCase()),q,d:r.data,u:r.link,sk:ks[0]?'/'+ks[0]:'',a:r.pecas,n:r.negocio,teste:r.teste,i,interno:/ronda |abertura conversa/.test(r.oque)}}).filter(x=>!x.interno&&x.t);
   return a.sort((x,y)=>String(y.d).slice(0,10).localeCompare(String(x.d).slice(0,10))||y.i-x.i);
 }
+/* o que já foi feito: o Registro no Drive e as respostas que voltaram pela própria Central */
+function feitos(){
+  const P1=prontos(),ja=new Set(P1.map(x=>norm(x.t))),L=ex?[]:REAL.filter(m=>m.de==='corretor'&&!m.ex&&!AND_vivo(m)).map(m=>{const f=finais(m.id),u=f[f.length-1];return u&&!u.so_historico&&{t:tarefaDe(m.texto).replace(/^./,c=>c.toUpperCase()),q:cargo(u.para)||cargo(m.para)||'GM',d:ymd(new Date(u.em)),em:u.em,a:(Array.isArray(u.arquivos)?u.arquivos:[]).map(a=>a&&a.nome).filter(Boolean),env:m.id}}).filter(x=>x&&x.t&&!ja.has(norm(x.t)));
+  return[...L.sort((a,b)=>b.em-a.em),...P1].sort((x,y)=>String(y.d).slice(0,10).localeCompare(String(x.d).slice(0,10)));
+}
+const AND_vivo=m=>{const a=AND[m.id];return !!a&&!['pronto','parou'].includes(a.estado)};
 let tmax=12;
 const seg=(id,L,at,f)=>$(id).replaceChildren(...L.map(([k,t])=>{const b=bt(t,()=>{f(k);$(id).querySelector('[aria-pressed=true]').focus()});b.setAttribute('aria-pressed',k===at);return b}));
 const muda1E=x=>bt('Pedir mudança',()=>pedir(`${x.sk?x.sk+'\n':''}Quero mudar "${x.t.slice(0,160)}", de ${dm(x.d)}: `),'g');
-const linhaE=x=>el('div',{className:'linha'},el('div',{},el('h4',{textContent:x.t}),el('p',{textContent:`${qs(x.q)}. ${quandoDia(x.d)}.`}),x.a.length&&el('div',{className:'arq'},...x.a.map(a=>el('span',{textContent:a}))),selo(x)),el('div',{className:'ac'},elo(x.u,'Abrir'),muda1E(x)));
+const linhaE=x=>el('div',{className:'linha'},el('div',{},el('h4',{textContent:x.t}),el('p',{textContent:`${qs(x.q)}. ${quandoDia(x.d)}.`}),x.a.length&&el('div',{className:'arq'},...x.a.map(a=>el('span',{textContent:a}))),selo(x)),el('div',{className:'ac'},x.env?bt('Ver a resposta',()=>{vai('gm');abre(x.env)},'g'):elo(x.u,'Abrir'),!x.env&&muda1E(x)));
 /* trabalhos em andamento: a equipe grava a etapa em andamento/<id do pedido>. Sem notícia dela, a tela diz só o que sabe */
 let AND={},andT=0;
 const parcial=m=>m.parcial===true||/^Recebi\b/.test(m.texto||''),finais=id=>respostas(id).filter(m=>!parcial(m)),MIN=6e4;
@@ -755,18 +769,20 @@ function cartaoA(x,L){
 }
 let andM='';
 function anda1(){ // a faixa que aparece em todas as telas e a lista completa em Trabalhos
-  const L=andamentos(),n=L.length,m=JSON.stringify([onde==='trab',L,n&&Math.floor(Date.now()/MIN),L.map(x=>NE['and'+x.id])]);if(m===andM)return;andM=m;
+  const L=andamentos(),n=L.length,m=JSON.stringify([onde,feitos().length,L,n&&Math.floor(Date.now()/MIN),L.map(x=>NE['and'+x.id])]);if(m===andM)return;andM=m;
   const p=L.filter(x=>!(x.a&&x.a.estado==='parou')),x1=p[0]||L[0];
-  for(const id of['anda','andf']){const b=$(id);b.hidden=!n||onde==='trab';if(n)b.replaceChildren(...[el('i',{className:x1.a&&x1.a.estado==='parou'?'prd1':'gira','aria-hidden':'true'}),el('span',{textContent:n===1?`${x1.a&&x1.a.estado==='parou'?'Parou':'Em andamento'}: ${x1.t}`:`${n} trabalhos em andamento`}),x1.a&&+x1.a.total>0&&n===1&&el('small',{textContent:`${+x1.a.feitos||0} de ${x1.a.total}`})].filter(Boolean))}
-  trab();$('tand').replaceChildren(...(n?[el('h2',{className:'s',textContent:'Em andamento'}),el('p',{className:'pq',textContent:'Pode usar o resto da Central ou fechar. Quando ficar pronto, aparece no Hoje.'}),...L.map(x=>cartaoA(x,L)),el('h2',{className:'s',textContent:'Já entregue'})]:[]));
+  for(const id of['anda','andf']){const b=$(id);b.hidden=onde==='trab'||onde==='equipe'||!n&&onde!=='hoje';if(!n)b.replaceChildren(el('span',{textContent:'Trabalhos da equipe'}),feitos().length?el('small',{textContent:n1(feitos().length,'pronto','prontos')}):'');else b.replaceChildren(...[el('i',{className:x1.a&&x1.a.estado==='parou'?'prd1':'gira','aria-hidden':'true'}),el('span',{textContent:n===1?`${x1.a&&x1.a.estado==='parou'?'Parou':'Em andamento'}: ${x1.t}`:`${n} trabalhos em andamento`}),x1.a&&+x1.a.total>0&&n===1&&el('small',{textContent:`${+x1.a.feitos||0} de ${x1.a.total}`})].filter(Boolean))}
+  trab();$('tand').replaceChildren(...(n?[el('h2',{className:'s',textContent:'Em andamento'}),el('p',{className:'pq',textContent:'Pode usar o resto da Central ou fechar. Quando ficar pronto, aparece no Hoje.'}),...L.map(x=>cartaoA(x,L)),el('h2',{className:'s',textContent:'Concluídos'})]:[]));
   clearInterval(andT);if(n)andT=setInterval(anda1,MIN);
 }
 function trab(){
-  const pr=prontos();
-  $('toi').textContent=andamentos().length?'Trabalhos da equipe':!D.registro?'Lendo as entregas...':!ok('registro')?'Não consegui abrir o registro no Drive.':pr.length?`A equipe já fez ${n1(pr.length,'entrega','entregas')}.`:'Nenhuma entrega por enquanto.';
-  $('tlis').replaceChildren(...pr.slice(0,tmax).map(linhaE),...(pr.length>tmax?[el('div',{className:'ac'},bt(`Ver mais ${pr.length-tmax}`,()=>{tmax=1e4;trab()},'g'))]:[]));
+  segE();const pr=feitos(),lendo=!D.registro&&!pr.length,mal=D.registro&&!ok('registro');
+  $('toi').textContent=andamentos().length?'Trabalhos da equipe':lendo?'Lendo as entregas...':pr.length?`A equipe já fez ${n1(pr.length,'entrega','entregas')}.`:mal?'Não consegui abrir o registro no Drive.':'Nenhuma entrega por enquanto.';
+  $('tlis').replaceChildren(...[mal&&pr.length&&el('p',{className:'nota',textContent:'Não consegui abrir o registro no Drive. Aqui está só o que voltou por esta tela.'}),!pr.length&&!lendo&&el('div',{className:'ac'},bt('Pedir um trabalho',()=>vai('equipe'))),...pr.slice(0,tmax).map(linhaE),pr.length>tmax&&el('div',{className:'ac'},bt(`Ver mais ${pr.length-tmax}`,()=>{tmax=1e4;trab()},'g'))].filter(Boolean));
 }
-$('tvo').onclick=()=>vai('hoje');for(const id of['anda','andf'])$(id).onclick=()=>{vai('trab');scrollTo(0,0)};
+/* Equipe tem duas partes: as pessoas e os trabalhos */
+function segE(){const n=andamentos().length;for(const i of['eseg','tseg'])seg(i,[['equipe','Pessoas'],['trab',n?`Trabalhos (${n} em andamento)`:'Trabalhos']],onde==='trab'?'trab':'equipe',k=>vai(k))}
+for(const id of['anda','andf'])$(id).onclick=()=>{vai('trab');scrollTo(0,0)};
 const quandoDia=d=>{const n=passou(local(d));return n===0?'Hoje':n===1?'Ontem':dm(d)};
 const decide=id=>{if(!TUDO&&!doDia().some(x=>x.id===id))LOTE.unshift(id);vai('hoje');if(fLig()){fVai(id);return}const n=$('c-'+id);if(n)n.scrollIntoView({block:'center'})};
 /* jornadas: as etapas são as dos funis do próprio Nexus */
@@ -837,14 +853,25 @@ const trabalho=k=>{const s=(v('skills')||[]).find(x=>x.nome===k);return CURTO[k]
 const qs=q=>q.split(' e ').map(pes).join(' e ');
 const POR={imovel:'SDR',captar:'SDR',visita:'Assistente',relatorio:'Redator',plano:'Consultor de vendas',docs:'Assistente'};
 const dono=x=>P[x.quem]?x.quem:POR[x.rg]||(/WhatsApp|CRM/.test(x.f)?'SDR':'Gestor comercial');
-let sel='Gerar clientes';
+let sel='',fraseP=0;
 function equipe(){
-  const T=time(),pr=prontos(),ab=abertos(),ks=[...Object.keys(P),...T.map(t=>t.n).filter(n=>!P[n])];
+  segE();const T=time(),ab=abertos(),an=andamentos(),ks=[...Object.keys(P),...T.map(t=>t.n).filter(n=>!P[n])];$('elis').hidden=!!sel;$('epe').hidden=!sel;
   $('eoi').textContent=`Conheça os ${ks.length} da sua equipe.`;
-  $('egr').replaceChildren(...ks.map(k=>{const n=ab.filter(x=>dono(x)===k).length,b=el('button',{type:'button',className:'gen',onclick:()=>{sel=k;equipe();$('edt').scrollIntoView({block:'nearest'})}},cara(k),el('b',{textContent:pes(k)}),el('small',{textContent:P[k]?P[k].c:'Chegou agora'}),n&&el('i',{textContent:n,title:'Esperando você'}));b.setAttribute('aria-pressed',k===sel);return b}));
-  const a=P[sel]||{n:sel,c:'',v:'Acabei de chegar na equipe.',o:''},t=T.find(x=>x.n===sel)||{s:[],o:''},ul=pr.find(x=>x.q.split(' e ').includes(sel));
-  $('edt').replaceChildren(cara(sel,'',1),el('div',{},el('h2',{textContent:a.n}),el('p',{className:'cg',textContent:a.c}),el('p',{className:'fal',textContent:a.v}),el('p',{textContent:t.o}),ul&&el('p',{className:'nota',style:'margin-top:8px',textContent:`Última entrega, ${quandoDia(ul.d).toLowerCase()}: ${ul.t}.`}),el('div',{className:'ac'},sel==='GM'&&bt('Falar com o GM',()=>vai('gm')),sel==='Gerar clientes'&&bt('Abrir Gerar clientes',()=>vai('gerar'))),a.o&&el('p',{className:'nota',style:'margin-top:16px',textContent:`Por que ${a.n}: ${a.o}`})),
-    t.s.length&&el('div',{className:'tr'},...t.s.map(k=>{const[x,y]=trabalho(k);return el('details',{},el('summary',{textContent:x}),el('p',{textContent:y}),bt('Pedir este trabalho',()=>pedir(`/${k}\n${x}: `),'g'))})));
+  $('egr').replaceChildren(...ks.map(k=>{const n=ab.filter(x=>dono(x)===k).length,tr=an.some(x=>x.quem===k),b=el('button',{type:'button',className:'gen'+(tr?' tra':''),onclick:()=>{sel=k;fraseP=0;equipe();scrollTo(0,0);$('epn').focus({preventScroll:true})}},cara(k),el('b',{textContent:pes(k)}),el('small',{textContent:tr?'Trabalhando agora':P[k]?P[k].c:'Chegou agora'}),n&&el('i',{textContent:n,title:'Esperando você'}));return b}));
+  if(sel)pessoa(sel,T,ab,an);
+}
+/* a página de cada um: o que está fazendo, o que espera você, o que já fez e o que dá para pedir. O pedido continua passando pelo GM. */
+function pessoa(k,T,ab,an){
+  const a=P[k]||{n:k,c:'Chegou agora',v:'Acabei de chegar na equipe.',o:''},t=T.find(x=>x.n===k)||{s:[],o:''},es=ab.filter(x=>dono(x)===k),fz=an.filter(x=>x.quem===k),ft=feitos().filter(x=>x.q.split(' e ').includes(k));
+  const F=[fz.length?`Estou trabalhando nisto agora: ${fz[0].t}`:es.length?(es.length===1?'Deixei 1 coisa pronta esperando o seu ok.':`Deixei ${es.length} coisas prontas esperando o seu ok.`):a.v,...(fz.length||es.length?[a.v]:[]),ft.length?`A última coisa que fiz foi: ${ft[0].t}`:k==='GM'||k==='Gerar clientes'?'':'Ainda não fiz nenhum trabalho para você. Escolha o primeiro aqui embaixo.',a.o&&`Quer saber do meu nome? ${a.o}`].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+'.');
+  const fr=el('p',{className:'blf',id:'epf',role:'status',textContent:F[fraseP%F.length]}),rt=el('button',{type:'button',className:'eprt','aria-label':`Ouvir outra frase de ${a.n}`,style:`background:${a.cor||'#26352f'}`,onclick:()=>{fraseP++;$('epf').textContent=F[fraseP%F.length];const i=rt.firstChild;i.classList.remove('pula');void i.offsetWidth;i.classList.add('pula')}},el('img',{src:P[k]?a.f+'.webp':'torre.svg',alt:''}));
+  const bl=(h,...x)=>[el('h3',{className:'eph',textContent:h}),...x];
+  $('epe').replaceChildren(...[el('button',{type:'button',className:'x',style:'padding-left:0',textContent:'Voltar para a equipe',onclick:()=>{const q=sel;sel='';equipe();const b=[...$('egr').children].find(b=>b.querySelector('b').textContent===pes(q));if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}}}),
+    el('div',{className:'epc'},rt,el('div',{className:'ept'},el('h1',{id:'epn',tabIndex:-1,textContent:a.n}),el('p',{className:'cg',textContent:a.c}),fr,t.o&&el('p',{textContent:t.o}),el('div',{className:'ac'},k==='GM'?bt('Falar com o GM',()=>vai('gm')):k==='Gerar clientes'?bt('Abrir Gerar clientes',()=>vai('gerar')):bt(`Pedir algo para ${a.n}`,()=>pedir(`${a.n}, `))))),
+    ...(es.length?bl('Esperando você',...es.slice(0,5).map(x=>el('button',{type:'button',className:'epl',onclick:()=>decide(x.id)},el('b',{textContent:x.t}),el('small',{textContent:'Abrir no Hoje'})))):[]),
+    ...(fz.length?bl('Fazendo agora',...fz.map(x=>cartaoA(x,an))):[]),
+    ...(t.s.length?bl('O que você pode pedir',...t.s.map(q=>{const[x,y]=trabalho(q);return el('button',{type:'button',className:'epl',onclick:()=>pedir(`/${q}\n${x}: `)},el('b',{textContent:x}),el('small',{textContent:y}))})):[]),
+    ...(ft.length?bl('Já fez para você',...ft.slice(0,3).map(linhaE),ft.length>3&&el('div',{className:'ac'},bt('Ver todos os trabalhos',()=>vai('trab'),'g'))):[])].filter(Boolean));
 }
 /* gerar clientes: um pedido, uma ideia. O Claude pensa em cima do negócio de exemplo; sem ele, entra uma ideia pronta */
 const NEG=`Corretora: Carla, Curitiba. Carteira: 10 imóveis no ar, 6 com exclusividade; a meta é 10 exclusivos.
@@ -936,7 +963,7 @@ const QD={hora:'Na hora, pelo CRM',ronda:'Na ronda, 7h30 ou 17h30',tarde:'Na ron
 const todas=()=>[...R,...A.novas].map(x=>({...x,...A.reg[x.id]}));
 const ED={};
 const TRAVA='mudar preço; publicar ou ativar anúncio; gastar verba; proposta, contrato ou autorização; mensagem em lote; primeira mensagem para quem nunca escreveu, fora o lead que acabou de chegar; cancelar ou apagar';
-const det=x=>el('details',{},el('summary',{textContent:x.x?'Ver a regra e a mensagem':'Ver a regra'}),el('p',{textContent:'Quando: '+x.q+'.'}),el('p',{textContent:'Limites: '+x.l}),x.x&&el('p',{textContent:'Mensagem: “'+x.x+'”'}),el('p',{textContent:x.m!=='hora'?'Vale por 90 dias, depois a equipe pergunta de novo.':'Quem envia é o CRM, que precisa estar aberto no computador.'}));
+const det=x=>el('details',{},el('summary',{textContent:x.x?'Ver a regra e a mensagem':'Ver a regra'}),el('p',{textContent:'Quando: '+x.q+'.'}),el('p',{textContent:'Limites: '+x.l}),x.x&&el('p',{textContent:(!ex&&R.some(y=>y.x===x.x)?'Exemplo de mensagem: “':'Mensagem: “')+x.x+'”'}),el('p',{textContent:x.m!=='hora'?'Vale por 90 dias, depois a equipe pergunta de novo.':'Quem envia é o CRM, que precisa estar aberto no computador.'}));
 function editor(x){
   const d=ED[x.id];if(!d)return;const nova=x.id==='nova',lig=A.on[x.id];
   const t=el('textarea',{id:'e-'+x.id,value:d.t||'',readOnly:!!d.oc,placeholder:nova?'Ex.: quando um imóvel sair da minha carteira, avisar os compradores que visitaram':x.id==='relatorio'?'Ex.: mandar só nas sextas-feiras':'Ex.: não mandar aos sábados, ou mudar o jeito da mensagem',maxLength:600});
@@ -950,7 +977,8 @@ function editor(x){
   if(!d.oc)a.append(bt(nova?'Limpar':'Cancelar',()=>{if(nova)ED.nova={};else delete ED[x.id];autos()},'x'));
   v.push(a);return el('div',{className:'ed'},...v);
 }
-const txRegra=(x,p)=>`Quando: ${p.q}. O que faz: ${p.f} Limites: ${p.l}${p.x?' Mensagem: "'+p.x+'"':''}`;
+// a mensagem da lista é um modelo: o nome e o imóvel do exemplo não podem ir para a regra de verdade
+const txRegra=(x,p)=>{const o=!ex&&p.x&&R.some(y=>y.x===p.x);return`Quando: ${p.q}. O que faz: ${p.f} Limites: ${p.l}${p.x?(o?' Modelo da mensagem, com nome e imóvel de exemplo (trocar pelos de cada cliente): "':' Mensagem: "')+p.x+'"':''}`};
 async function liga(x,p){ // no exemplo só muda a tela; com os dados reais, a equipe registra a regra e confirma na conversa
   delete ED[x.id];
   if(ex){A.on[x.id]='on';salvaA();return true}
@@ -1120,7 +1148,7 @@ $('fdr').addEventListener('scroll',()=>{clearTimeout(fBarra.t);fBarra.t=setTimeo
 for(const e of['touchstart','wheel'])$('fdr').addEventListener(e,()=>clearTimeout(fTo),{passive:true});
 $('fdl').onclick=()=>fLista(true);$('verfeed').onclick=()=>fLista(false);
 let fW=innerWidth;addEventListener('resize',()=>{if((fW<=760)!==(innerWidth<=760))hoje();fW=innerWidth});
-function vai(k){if(onde==='hoje'&&k!=='hoje')some1(doDia().filter(x=>!segura(est(x))));onde=k;setTimeout(anda1);if(k==='placar')vistoP=1;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===(k==='trab'?'hoje':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));for(const x of['hoje','trab','gerar','gm','jorn','auto','placar','equipe'])$('v-'+x).hidden=x!==k;hoje();scrollTo(0,0);guia();if(k==='gm')abreGm()}
+function vai(k){if(onde==='hoje'&&k!=='hoje')some1(doDia().filter(x=>!segura(est(x))));onde=k;if(k==='equipe'){sel='';equipe()}if(k==='trab')trab();setTimeout(anda1);if(k==='placar')vistoP=1;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===(k==='trab'?'equipe':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));for(const x of['hoje','trab','gerar','gm','jorn','auto','placar','equipe'])$('v-'+x).hidden=x!==k;hoje();scrollTo(0,0);guia();if(k==='gm')abreGm()}
 /* a entrega da equipe volta para o Hoje como uma tarefa: ver o arquivo, aprovar ou pedir mudança */
 const INICIO=Date.now();let VIS=new Set(),SIM=[];
 try{VIS=new Set(JSON.parse(localStorage.getItem(K+'-vistas'))||[])}catch(e){}
