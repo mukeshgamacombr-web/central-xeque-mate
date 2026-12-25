@@ -291,7 +291,7 @@ Designer:{n:'Damaris',f:'damaris',c:'Designer',cor:'#f2a9bd',v:'O seu imóvel te
 'Editor de vídeo':{n:'Cavalcanti',f:'cavalcanti',c:'Editor de vídeo',cor:'#a8a6e0',v:'Manda o vídeo do celular. Eu devolvo pronto para postar.',o:'Tem o cavalo escondido no sobrenome.'},
 Redator:{n:'Cecília',f:'cecilia',c:'Redatora',cor:'#b9d69a',v:'Eu escrevo do jeito que você fala.',o:'Da defesa siciliana.'},
 'Gestor de tráfego':{n:'Torres',f:'torres',c:'Gestor de tráfego',cor:'#f0b27a',v:'Verba só sai depois do seu sim. E sai com alvo certo.',o:'Tem a torre no sobrenome.'},
-'Sucesso do cliente':{n:'Thalita',f:'',c:'Sucesso do cliente',cor:'#E89AA0',v:'Eu lembro de cada cliente, antes e depois da chave.',o:'Vem de Tal, o campeão que chamavam de mago.'}};
+'Sucesso do cliente':{n:'Thalita',f:'thalita',c:'Sucesso do cliente',cor:'#E89AA0',v:'Eu lembro de cada cliente, antes e depois da chave.',o:'Vem de Tal, o campeão que chamavam de mago.'}};
 const rosto=(k,g)=>P[k]&&P[k].f?P[k].f+(g?'.webp':'-rosto.webp'):'torre.svg'; // sem retrato ainda: a torre
 const cara=(k,c='',g)=>{const s=document.createElement('span'),p=P[k];s.className='cara '+c;s.style.background=p?p.cor:'#26352f';const m=new Image();m.src=rosto(k,g);m.alt='';m.className=p&&p.f?'ret':'ret so1';s.append(m);return s};
 const pes=k=>P[k]?P[k].n:k,pesC=k=>P[k]?(k==='GM'||k==='Gerar clientes'?P[k].n:`${P[k].n}, ${P[k].c}`):k;
