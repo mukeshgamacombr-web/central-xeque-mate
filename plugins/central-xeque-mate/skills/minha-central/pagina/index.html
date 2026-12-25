@@ -750,13 +750,13 @@ const muda1E=x=>bt('Pedir mudança',()=>pedir(`${x.sk?x.sk+'\n':''}Quero mudar "
 const linhaE=x=>el('div',{className:'linha'},el('div',{},el('h4',{textContent:x.t}),el('p',{textContent:`${qs(x.q)}. ${quandoDia(x.d)}.`}),x.a.length&&el('div',{className:'arq'},...x.a.map(a=>el('span',{textContent:a}))),selo(x)),el('div',{className:'ac'},x.env?bt('Ver a resposta',()=>{vai('gm');abre(x.env)},'g'):elo(x.u,'Abrir'),!x.env&&muda1E(x)));
 /* trabalhos em andamento: a equipe grava a etapa em andamento/<id do pedido>. Sem notícia dela, a tela diz só o que sabe */
 let AND={},andT=0;
-const parcial=m=>m.parcial===true||/^Recebi\b/.test(m.texto||''),finais=id=>respostas(id).filter(m=>!parcial(m)),MIN=6e4;
+const parcial=m=>m.parcial===true||/^Recebi\b/.test(m.texto||'')&&m.texto.length<120,finais=id=>respostas(id).filter(m=>!parcial(m)),MIN=6e4;
 function andamentos(){
   if(ex)return SIMA();const de=Date.now()-864e5,L=[];
   for(const m of REAL){
     if(m.de!=='corretor'||m.ex||m.falhou||m.em<de)continue;const a=AND[m.id];if(a?a.estado==='pronto':finais(m.id).length)continue;
     if(a&&finais(m.id).some(x=>x.em>a.em))continue;
-    L.push({id:m.id,quem:cargo((a||{}).quem)||cargo(m.para)||'GM',t:corta1(a&&a.titulo||limpo(m.texto),90),ini:m.em,a:a||null});
+    L.push({id:m.id,quem:cargo((a||{}).quem)||cargo(m.para)||'GM',t:corta1(a&&a.titulo||tarefaDe(m.texto),90).replace(/([^.])\.$/,'$1'),ini:m.em,a:a||null});
   }
   if(REV&&REV.estado==='lendo'&&revViva()&&!L.some(x=>/carteira/.test(x.t)))L.push({id:'rev',quem:'Gestor comercial',t:'Revisão da sua carteira',ini:REV.comecou||REV.em,a:{estado:'fazendo',em:REV.em,etapa:`Lendo as conversas, ${REV.lidas||0} de ${REV.total||0}`,feitos:REV.lidas,total:REV.total}});
   return L.sort((x,y)=>x.ini-y.ini);
