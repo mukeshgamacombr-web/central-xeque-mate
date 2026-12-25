@@ -8,8 +8,8 @@ Porquê: sem ele eu não monto seus anúncios.
 - Mensagem: "Clique em Continuar."
 - Mensagem: "No campo Nome, escreva exatamente: Meta Ads" Imagem: `img/conector-nome.jpg`
 - Mensagem: "Clique em Adicionar."
-- Mensagem: "Clique em Conectar."
+- Mensagem: "Clique em Vincular. Em algumas telas o botão diz Conectar." Imagem: `img/conector-vincular.jpg`
 - Mensagem: "Entre com o Facebook que cuida da sua página."
 - Mensagem: "Marque a sua página e a sua conta de anúncio."
 
-Login venceu: "Clique em Meta Ads. Depois em Conectar. Use o mesmo Facebook."
+Login venceu: "Clique em Meta Ads. Depois em Vincular. Use o mesmo Facebook."
