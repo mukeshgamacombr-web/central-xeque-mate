@@ -85,6 +85,52 @@ Fonte: cerebro/agente-copy/glossario-vocabulario-corretor.md (20/12/2026, 200 tr
 ## Palavras nossas: explicar uma vez
 O corretor não fala assim: "conversa real" (termo do FastCAP: ida e volta, ao vivo ou por voz, sobre vender ou comprar; mensagem de texto é resposta), "jogada", "dia no ritmo", "xeque", "xeque-mate", "o que o app deixa". Explicar na primeira vez que aparecem e só então usar. Sempre por extenso: "conversa real" ou "conversas reais", nunca "reais" sozinho ("cinco reais" parece dinheiro).
 
+## O porquê de cada sugestão
+Toda sugestão, lembrete, cartão, tarefa e próxima jogada leva o porquê: o que aquilo traz para o corretor, em uma linha. Mensagem para cliente não leva.
+- No cartão e na lista: "Por que vale: ...". Uma linha, até 90 caracteres.
+- Só a primeira vez na semana de cada tipo de tarefa. Nas outras, fica só a tarefa.
+- Não coube, ou não há frase para aquele caso: sem porquê. Nunca inventar número.
+- Falar com a pessoa certa: comprador é cliente ou venda; captação só quando a pessoa é proprietário.
+
+Use a frase da tabela. Caso que não está nela: escreva no mesmo jeito, só com o que as fontes dizem.
+
+**Quando a pessoa é comprador**
+- Lead novo: Quem responde primeiro e pergunta certo costuma levar a visita.
+- Cliente esperando resposta: Cliente que só recebe resposta no dia seguinte costuma já ter falado com outro corretor.
+- Seleção de imóveis: Quem traz a próxima opção primeiro continua sendo o corretor do comprador.
+- Confirmar a visita: Confirmando hoje, você não perde a viagem amanhã.
+- Retorno do comprador depois da visita: Hoje o comprador ainda lembra dos detalhes da visita.
+- Retomar uma conversa parada: Sua próxima venda costuma estar com quem já falou com você.
+- Proposta: Proposta completa e por escrito evita briga depois.
+- Conta para investidor: O investidor decide pela conta. Com a conta pronta, ele volta a procurar você.
+- 30 dias depois da compra: Quem acabou de comprar é quem mais indica.
+
+**Quando a pessoa é proprietário**
+- Proprietário novo: O proprietário responde mais fácil quando só precisa mandar o nome do prédio.
+- Véspera da reunião: Confirmando hoje, dá tempo de remarcar se o proprietário não puder.
+- Plano de venda: Você chega na reunião sabendo o que mostrar ao proprietário.
+- Autorização sem assinatura: Sem a autorização assinada, você não pode anunciar o imóvel.
+- Matrícula: A matrícula mostra quem precisa assinar e o que pode travar a venda.
+- Certidões: Você descobre cedo o que pode travar a venda, antes de gastar tempo e verba.
+- Documento que não chegou: Uma certidão que falta pode derrubar a escritura.
+- Retorno da visita ao proprietário: O plano de venda promete ao proprietário o retorno da visita em até 24 horas.
+- Relatório da semana: Proprietário sem notícia acha que nada está acontecendo.
+- Estudo de mercado com 30 dias: O mercado muda. A conversa de preço precisa de números recentes.
+- Imóvel parado: Nem sempre o problema é o preço. Os números mostram o que travou a venda.
+- 30 dias depois da venda: Quem acabou de vender é quem mais indica.
+
+**Para achar gente nova**
+- Contato com a base: Quem recebe notícia sua lembra de você na hora de vender.
+- Contato com parceiro: O síndico e o advogado costumam saber primeiro quem vai vender.
+- Falar com os vizinhos: Um anúncio novo ou uma venda é um ótimo motivo para falar com os vizinhos.
+- Ligar para quem anuncia sozinho: Quem anuncia o próprio imóvel já decidiu vender.
+- Postar: O proprietário olha o seu perfil antes de chamar.
+- Levantada de mão: Mostrando um imóvel e pedindo resposta, o comprador aparece sem anúncio pago.
+
+**Para o seu dia**
+- Promessa a cumprir: Você combinou um retorno. Cumprir o combinado segura o cliente.
+- Dia marcado para um lote: Fazendo tudo num dia, o resto da semana fica livre para visitas e conversas.
+
 ## Checklist de palavras (rodar antes de mostrar qualquer texto)
 - [ ] Chamei quem tem o imóvel de outra coisa que não "proprietário"? Trocar por proprietário.
 - [ ] Traduzi captação, lead, follow-up, CRM ou exclusividade? Voltar à palavra do corretor.

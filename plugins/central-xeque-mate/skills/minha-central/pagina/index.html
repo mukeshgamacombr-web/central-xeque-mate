@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.17">
+<meta name="central-versao" content="3.18">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -215,6 +215,9 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 .anda{display:flex;align-items:center;gap:10px;max-width:100%;min-height:40px;margin:0 0 18px;padding:0 16px 0 12px;border:1px solid #a9dccb55;border-radius:99px;background:#0d1a16;color:#fff;font:600 14.5px var(--t);text-align:left}.anda[hidden]{display:none}.anda span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.anda small{color:var(--me);font-size:14px;white-space:nowrap}.fdt .anda{pointer-events:auto;margin:10px 0 0;background:#07100ddd;max-width:calc(100% - 14px)}body.feed #anda{display:none}
 .prd1{flex:none;width:10px;height:10px;border-radius:50%;background:#f3aaa1}.gira{flex:none;width:14px;height:14px;border-radius:50%;border:2.5px solid #a9dccb44;border-top-color:var(--me)}@media(prefers-reduced-motion:no-preference){.gira{animation:gi 1.1s linear infinite}@keyframes gi{to{transform:rotate(1turn)}}}
 #tand:not(:empty){margin:18px 0 30px}#tand .c{margin-top:14px}.anc.prn{border-color:#f3aaa166}
+/* porquê: no cartão com mensagem, entra no lugar da linha de contexto e a foto encolhe para caber */
+.vale{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--me);overflow-wrap:anywhere}
+.sl.tx.comv .ctx{display:none}.sl.tx.comv .fig{height:min(20vh,150px)}.sl.tx.comv h4{font-size:24px}.sl.tx.comv textarea{flex:1 0 92px;min-height:92px}.sl.tx.comv .ft{margin:8px 0 0}.sl.tx.comv .c>.ac{padding-top:8px}
 #avE{position:fixed;z-index:9;left:50%;top:calc(116px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#EEF3F0;color:#0b100e;border:0;border-radius:99px;padding:6px 18px 6px 7px;min-height:50px;font:700 15px var(--t);box-shadow:0 12px 34px #000b;white-space:nowrap;max-width:calc(100vw - 28px)}#avE[hidden]{display:none}#avE .cara{width:38px;flex:none}
 .ent .anx{margin-top:12px}.sl .ent:not(:has(.anx~.anx)) .anx .ac{display:none}.sl:has(.ent) .fig{height:min(24vh,190px)}.sl.tx:has(.ent) .fig{height:96px}.sl.tx:has(.ent) .c>.ac{position:static;margin-top:0}.sl .ent textarea{flex:0 0 130px;margin-top:12px}.ent blockquote{white-space:pre-line}
 
@@ -492,7 +495,7 @@ const CARGOS={comecar:'GM',entrevista:'GM','abertura-do-dia':'GM',gm:'GM','meu-p
 const gm=t=>(t.tags||[]).includes('gm'),regraT=t=>(t.tags||[]).some(x=>x.startsWith('gm_regra'));
 function cartao(t){
   const d=String(t.description||''),campo=n=>((d.match(new RegExp('^'+n+':[ \\t]*(.*)$','m'))||[])[1]||'').trim(),i=d.indexOf('Prévia:'),j=d.indexOf('\nFontes:');
-  return{id:t.id,teste:t.teste,t:String(t.title||'').replace(/^GM · /,''),p:[campo('O que aconteceu'),campo('Por que importa')].filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),quem:campo('Quem faz').replace(/\s*\(.*\)/,''),previa:i<0?'':d.slice(i+7,j>i?j:undefined).trim(),zap:campo('WhatsApp').replace(/\D/g,''),f:campo('Fontes')||'Nexus',due:t.due_at,negocio:t.deal_id,aprovado:(t.tags||[]).includes('gm_aprovado'),alta:t.priority==='high',feito:t.completed_at,tags:t.tags||[],tipo:((t.tags||[]).find(x=>x.startsWith('gm_t_'))||'').slice(5)};
+  return{id:t.id,teste:t.teste,t:String(t.title||'').replace(/^GM · /,''),...(()=>{const m=x=>x[0].toUpperCase()+x.slice(1),a=campo('O que aconteceu'),b=campo('Por que importa').replace(/^por que vale:\s*/i,''),curto=b&&b.length<=100;return{p:[a,!curto&&b].filter(Boolean).map(m).join(' '),v:curto?b:''}})(),quem:campo('Quem faz').replace(/\s*\(.*\)/,''),previa:i<0?'':d.slice(i+7,j>i?j:undefined).trim(),zap:campo('WhatsApp').replace(/\D/g,''),f:campo('Fontes')||'Nexus',due:t.due_at,negocio:t.deal_id,aprovado:(t.tags||[]).includes('gm_aprovado'),alta:t.priority==='high',feito:t.completed_at,tags:t.tags||[],tipo:((t.tags||[]).find(x=>x.startsWith('gm_t_'))||'').slice(5)};
 }
 const cartoes=()=>lista('tarefas').filter(t=>gm(t)&&!regraT(t)).map(cartao);
 /* "obrigado", "ok" ou só emoji não é cliente esperando */
@@ -590,7 +593,7 @@ function precisa(){
   const fim=dia0();fim.setDate(fim.getDate()+1);const L=[],visto=new Set();
   for(const c of cartoes().filter(c=>!c.aprovado&&c.tipo!=='central-versao')){
     if(c.zap)visto.add(c.zap);
-    L.push({id:c.id,quem:c.quem,rg:RG[c.tipo],tipo:c.zap?'pronta':'equipe',feito:c.t,o:c.alta?0:c.due&&new Date(c.due)<fim?2:4,due:c.due,teste:c.teste,t:c.t,p:c.p,previa:c.previa,para:c.zap,f:c.f,b:c.zap?'Aprovar e enviar':'Aprovar e pedir à equipe',ped:`Aprovado, pode fazer: ${c.t}.${c.previa?' O que espero: '+c.previa.slice(0,300):''}`,u:ex?'':'https://crmnexus.ai/tasks'});
+    L.push({id:c.id,quem:c.quem,rg:RG[c.tipo],tipo:c.zap?'pronta':'equipe',feito:c.t,o:c.alta?0:c.due&&new Date(c.due)<fim?2:4,due:c.due,teste:c.teste,t:c.t,p:c.p,v:c.v,previa:c.previa,para:c.zap,f:c.f,b:c.zap?'Aprovar e enviar':'Aprovar e pedir à equipe',ped:`Aprovado, pode fazer: ${c.t}.${c.previa?' O que espero: '+c.previa.slice(0,300):''}`,u:ex?'':'https://crmnexus.ai/tasks'});
   }
   for(const c of lista('esperando')){
     if(visto.has(c.chat)||encerrada(c.ultima_mensagem&&c.ultima_mensagem.texto))continue;visto.add(c.chat);const u=c.ultima_mensagem||{};
@@ -670,7 +673,7 @@ function cartaoHoje(x){
   if(!oc&&(tem||muda2&&!s.edt))a.append(bt('Editar',()=>{if(!tem&&!s.edt){if(s.pd==null)s.pd=x.previa||'';muda(x,{edt:1})}const n=[...document.querySelectorAll('textarea')].find(n=>n.id==='t-'+x.id&&n.offsetParent);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},'g'));
   if(!oc)a.append(x.tipo2==='versao'?bt('Agora não',()=>muda(x,{e:'depois',s:''}),'x'):bt('Recusar',()=>recusa(x),'x'));
   const u=elo(x.u,'Abrir no Nexus');if(u)a.append(u);
-  return el('div',{className:'c',id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq',textContent:x.p}),x.cita&&el('blockquote',{textContent:x.cita}),x.tipo==='equipe'&&x.previa&&!t2&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t||t2,
+  return el('div',{className:'c'+(x.v?' comv':''),id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq ctx',textContent:x.p}),x.v&&el('p',{className:'vale'},el('b',{textContent:'Por que vale: '}),x.v[0].toLowerCase()+x.v.slice(1)),x.cita&&el('blockquote',{textContent:x.cita}),x.tipo==='equipe'&&x.previa&&!t2&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t||t2,
     s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),el('p',{className:'ft',textContent:`${x.para&&x.tipo!=='equipe'&&!ex?`Para: ${fone(x.para)}. `:''}De onde veio: ${x.f.replace(/\.$/,'')}.`}),selo(x),a);
 }
 /* recusar: conclui a tarefa no Nexus (etiqueta gm_nao nos cartões da equipe) e tira o cartão. Fica guardado no banco, para valer em qualquer aparelho. */
@@ -1113,7 +1116,7 @@ const fVai=id=>{const n=id==='fim'?$('fd-fim'):[...$('fdr').children].find(x=>x.
 const fProx=id=>{const L=doDia(),i=L.findIndex(x=>x.id===id),r=[...L.slice(i+1),...L.slice(0,Math.max(i,0))].find(x=>!ACAB.includes(est(x).e));return r?r.id:'fim'};
 const fSaudacao=()=>{const h=new Date().getHours(),n=ok('membro')&&v('membro').primeiro_nome;return`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}${n?', '+n:''}`};
 function fSlide(x,i){ // reaproveita o cartão da lista: os mesmos botões e as mesmas travas
-  const c=cartaoHoje(x),q=dono(x),fe=ACAB.includes(est(x).e),n=el('section',{className:'sl'+(c.querySelector('textarea')?' tx':'')+(fe?' dec':'')});n.dataset.id=x.id;
+  const c=cartaoHoje(x),q=dono(x),fe=ACAB.includes(est(x).e),n=el('section',{className:'sl'+(c.querySelector('textarea')?' tx':'')+(c.classList.contains('comv')?' comv':'')+(fe?' dec':'')});n.dataset.id=x.id;
   const im=el('div',{className:'fig',style:`background:${(P[q]||{cor:'#26352f'}).cor}`},el('img',{src:rosto(q,1),alt:'',className:P[q]&&!P[q].f?'so1':''}));
   if(fe){const p=fProx(x.id);c.append(el('div',{className:'ac pr'},bt(p==='fim'?'Terminar':'Próxima',()=>{fVai(p);if(segura(est(x)))setTimeout(()=>some1([x]),700)})))}
   else if(!c.querySelector('.quem'))c.prepend(el('div',{className:'quem'},pesC(q)));
