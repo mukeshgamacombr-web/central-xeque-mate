@@ -17,7 +17,7 @@ Porquê: é por ele que eu leio seu WhatsApp e deixo mensagem pronta para você 
 - Mensagem: "Clique em Continuar."
 - Mensagem: "No campo Nome, escreva exatamente: Xeque-Mate CRM" Imagem: `img/conector-nome.jpg`
 - Mensagem: "Clique em Adicionar."
-- Mensagem: "Clique em Conectar."
+- Mensagem: "Clique em Vincular. Em algumas telas o botão diz Conectar." Imagem: `img/conector-vincular.jpg`
 
 App fechado ("offline"): "Abra o Xeque-Mate CRM no computador e me responda ok." Não é erro.
 App antigo: "Baixe a 1.9 na mesma pasta, instale por cima e abra." Conta como falta.

@@ -61,7 +61,7 @@ Não é passo da instalação e não entra na contagem.
 2. Em URL do servidor, cole: https://expmcp.exprealty.com/functions/v1/mcp
 3. Clique em Continuar.
 4. Nome: My eXp MCP. Deixe entrar agora (Sign in now) e registrar automaticamente (Register automatically). ID e segredo em branco.
-5. Clique em Adicionar, depois em Conectar, e entre com a sua conta da eXp.
+5. Clique em Adicionar, depois em Vincular (ou Conectar), e entre com a sua conta da eXp.
 
 ## Plano grátis (só se o corretor disser que é grátis)
 Porquê: sem o plano pago o Chrome e as ligações não funcionam.

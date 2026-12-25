@@ -211,6 +211,6 @@ Quando fizer, me responda ok.
 Corretor: `ok`
 
 ```
-Ache Google Drive na lista. Clique em Conectar.
+Ache Google Drive na lista. Clique em Vincular.
 Quando fizer, me responda ok.
 ```
