@@ -5,7 +5,7 @@ description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confe
 
 # Começar (Rede Xeque-Mate) · v0.4
 
-**Na jornada:** Base · passo 1 de 2 (a instalação, antes de tudo) · **Quem faz:** Gerente
+**Na jornada:** Base · passo 1 de 2 (a instalação, antes de tudo) · **Quem faz:** GM
 **A ronda sugere quando:** não sugere: é a instalação. O corretor chama ("começar", "ajuda"); "ligar as rondas" também é aqui.
 
 É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A skill dá UMA instrução por mensagem, o corretor faz e responde "ok". No fim de cada passo ela confere e só então passa para o próximo. Cada passo tem o seu arquivo em `references/passos/`, com a mensagem pronta e a imagem. Leia só o do passo da vez. Escreva para quem nunca usou o Claude: como para uma criança de 7 anos. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
