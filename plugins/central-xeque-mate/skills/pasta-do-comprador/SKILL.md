@@ -1,6 +1,6 @@
 ---
 name: pasta-do-comprador
-description: "Monta e atualiza a pasta do comprador: uma pasta no Drive, com link, e um PDF na marca do corretor com os imóveis separados, as visitas, o que falta do comprador e o próximo passo. Use em \"monta a pasta da Marina\", \"manda o link pro comprador\", \"atualiza o PDF dela\", quando a seleção ou a visita mudar, ou /pasta-do-comprador."
+description: "Monta e atualiza a pasta do comprador: uma pasta no Drive, com link, e um PDF na marca do corretor com os imóveis no mapa, um quadro comparando cada pedido do cliente, uma ficha com fotos por imóvel e o próximo passo. Use em \"organiza esses links\", \"monta a seleção\", links de imóveis colados para enviar ao cliente, \"monta a pasta da Marina\", \"manda o link pro comprador\", \"atualiza o PDF dela\", quando a seleção ou a visita mudar, ou /pasta-do-comprador."
 ---
 
 # pasta-do-comprador (Rede Xeque-Mate)
