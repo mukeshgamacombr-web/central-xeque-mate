@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Xeque-Mate CRM": {
+      "type": "http",
+      "url": "https://zapcrm-relay.zapcrm.workers.dev/mcp"
+    }
+  }
+}

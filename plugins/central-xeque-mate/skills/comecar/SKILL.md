@@ -57,7 +57,7 @@ O que é obrigatório e o que é opcional:
 | 3 | Google Drive | obrigatório | a pasta do cérebro, a pasta de cada imóvel e todas as entregas |
 | 4 | Google Agenda | obrigatório | visitas, reuniões e as datas do imóvel captado |
 | 5 | Nexus (crmnexus.ai) | obrigatório | clientes, imóveis e etapas moram lá |
-| 6 | Xeque-Mate CRM (WhatsApp), versão 1.9 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
+| 6 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
 | 7 | Meta Ads | opcional, mas recomendado | sem ele não tem gestor de tráfego nem campanha |
 
 Gmail não entra.
