@@ -1,8 +1,13 @@
 {
   "mcpServers": {
-    "Xeque-Mate CRM": {
-      "type": "http",
-      "url": "https://zapcrm-relay.zapcrm.workers.dev/mcp"
-    }
+    "Rede Xeque-Mate": { "type": "http", "url": "https://conector-rede.zapcrm.workers.dev/mcp" },
+    "Google Drive": { "type": "http", "url": "https://drivemcp.googleapis.com/mcp/v1" },
+    "Google Calendar": { "type": "http", "url": "https://calendarmcp.googleapis.com/mcp/v1" },
+    "Google Sheets": { "type": "http", "url": "https://sheetsmcp.googleapis.com/mcp/v1" },
+    "Google Docs": { "type": "http", "url": "https://docsmcp.googleapis.com/mcp/v1" },
+    "Nexus": { "type": "http", "url": "https://prodgtrxoxbsczmqstmz.supabase.co/functions/v1/nexus-mcp" },
+    "My eXp": { "type": "http", "url": "https://expmcp.exprealty.com/functions/v1/mcp" },
+    "Meta Ads": { "type": "http", "url": "https://mcp.facebook.com/ads" },
+    "Xeque-Mate CRM": { "type": "http", "url": "https://zapcrm-relay.zapcrm.workers.dev/mcp" }
   }
 }
