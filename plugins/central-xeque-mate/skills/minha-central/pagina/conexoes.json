@@ -52,6 +52,16 @@
      ]
     },
     {
+     "server": "Xeque Mate CRM",
+     "tools": [
+      "list_conversations",
+      "whatsapp_status",
+      "list_automations",
+      "meus_numeros",
+      "send_message"
+     ]
+    },
+    {
      "server": "Google Drive",
      "tools": [
       "search_files",

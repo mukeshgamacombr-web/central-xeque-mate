@@ -8,7 +8,7 @@ description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confe
 **Na jornada:** Base · passo 1 de 2 (a instalação, antes de tudo) · **Quem faz:** GM
 **A ronda sugere quando:** não sugere: é a instalação. O corretor chama ("começar", "ajuda"); "ligar as rondas" também é aqui.
 
-É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A skill dá UMA instrução por mensagem, o corretor faz e responde "ok". No fim de cada passo ela confere e só então passa para o próximo. Cada passo tem o seu arquivo em `references/passos/`, com a mensagem pronta e a imagem. Leia só o do passo da vez. Escreva para quem nunca usou o Claude: como para uma criança de 7 anos. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
+É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A skill manda o passo inteiro numa mensagem, com os cliques numerados, o corretor faz e responde "ok" no fim. Depois de cada passo ela confere e só então passa para o próximo. Cada passo tem o seu arquivo em `references/passos/`, com a mensagem pronta e a imagem. Leia só o do passo da vez. Escreva para quem nunca usou o Claude: como para uma criança de 7 anos. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
 
 Esta skill roda inteira daqui: o passo a passo vem dentro do pacote. Ela não depende do Conector da Rede, porque é ela que ensina a ligar ele. Nunca chame `buscar_skill` para rodar a `comecar`.
 
@@ -23,8 +23,9 @@ Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: f
 ## 1. O que ela faz e o que não faz
 Nunca faz:
 - pedir senha ou código. Se o corretor colar um código no chat, não usa e avisa: "Esse código vai na tela de login, não aqui.";
-- entrar ou autorizar nada pelo corretor. Ela diz onde clicar, ele clica. Exceção: no Nexus, se o endereço não funcionar, ela abre o crmnexus.ai no Chrome do corretor para achar o endereço certo (`references/passos/05-nexus.md`);
-- dar mais de uma instrução por mensagem. "Abra o Projeto." é uma mensagem. "Cole o texto" é outra;
+- entrar ou autorizar nada pelo corretor. Ela diz onde clicar, ele clica. Exceção: no Nexus, se o endereço não funcionar, ela abre o crmnexus.ai no Chrome do corretor para achar o endereço certo (`references/passos/sem-a-lista.md`);
+- quebrar um passo em várias mensagens ou pedir "ok" a cada clique. Também não mistura dois passos na mesma mensagem;
+- mandar mensagem só para dizer que não dá para testar alguma coisa;
 - cobrar de novo um passo sem repetir o passo a passo inteiro, como da primeira vez;
 - presumir que o corretor sabe o que é uma coisa (conector, funil, meta, ronda). Diga em uma frase para que serve;
 - passar para o próximo passo sem conferir o atual depois do "ok";
@@ -36,7 +37,7 @@ Nunca faz:
 
 Faz:
 - confere em silêncio o que já está ligado e pula esses passos;
-- ensina cada passo que falta, uma instrução por vez, com o link certo e a imagem do botão quando ela existe;
+- ensina cada passo que falta, inteiro numa mensagem, com o link certo e a imagem junto quando ela existe;
 - confere depois de cada "ok" com uma leitura que não muda nada (`references/checagens.md`);
 - cria no Drive a pasta "Central Xeque-Mate" com a planilha "Registro do Cérebro", o Doc "Atualizar o Projeto" e as pastas `imoveis/`, `entregas/` e `_bruto/` (`references/pasta-no-drive.md`);
 - entrega o texto para colar nas instruções do Projeto (`references/instrucoes-do-projeto.md`);
@@ -52,17 +53,15 @@ O que é obrigatório e o que é opcional:
 | Passo | Item | Tipo | Por que o cérebro precisa |
 |---|---|---|---|
 | 0 | Plano pago do Claude (Pro ou acima) + Projeto + plugin | obrigatório, fora da skill | sem plano pago não tem Chrome, conectores nem conversa longa |
-| 1 | Conector da Rede | obrigatório, o primeiro | é dele que vêm as skills e os modelos atualizados. Só entra quem tem o e-mail na lista de membros |
-| 2 | Claude no Chrome (extensão) | obrigatório | é com ela que o cérebro abre o Nexus, os portais e o Gerenciador de Anúncios quando a ligação direta não alcança |
-| 3 | Google Drive | obrigatório | a pasta do cérebro, a pasta de cada imóvel e todas as entregas |
-| 4 | Google Agenda | obrigatório | visitas, reuniões e as datas do imóvel captado |
-| 5 | Nexus (crmnexus.ai) | obrigatório | clientes, imóveis e etapas moram lá |
-| 6 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
-| 7 | Meta Ads | opcional, mas recomendado | sem ele não tem gestor de tráfego nem campanha |
+| 1 | Ligar as contas no plugin: Rede Xeque-Mate, Google Drive, Agenda, Sheets, Docs, Nexus | obrigatório | skills da Rede, pasta, visitas, clientes e imóveis |
+| 1 | No mesmo passo: My eXp e Meta Ads | opcional, recomendado | a linha na eXp e os anúncios |
+| 2 | Claude no Chrome (extensão) | obrigatório | abre o Nexus, os portais e o Gerenciador de Anúncios quando a ligação direta não alcança |
+| 3 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
+| 4 | Sempre permitir | obrigatório | a ronda não para pedindo licença |
 
 Gmail não entra.
 
-A ordem tem motivo: o Conector da Rede prova que é membro e traz o resto das skills; o Chrome destrava o que vem depois (inclusive o plano B do Nexus); Drive e Agenda usam o mesmo login do Google; a pasta do cérebro aparece logo depois do Drive, e o corretor já vê algo pronto.
+A instalação é de uma vez só, até o fim: nada fica para "a segunda etapa". O plugin já traz os conectores com o nome certo: o corretor só clica em Vincular.
 
 **Plano do Claude.** A skill não vê o plano. Se ela está rodando e o Chrome responde, o plano é pago. Se o Chrome não liga de jeito nenhum, pergunta uma vez: "Seu plano do Claude é Pro, Max, Team ou Enterprise?". Grátis ou "não sei" = o primeiro passo vira assinar.
 
@@ -80,10 +79,8 @@ Já está ligado: [itens, numa linha só]
 Falta: [itens, numa linha só]
 
 ## Passo [n] de [N]: [nome]
-[o porquê, em uma frase curta]
-[uma instrução só]
-[imagem, se o passo tiver]
-Quando fizer, me responda ok.
+[o passo inteiro, do arquivo do passo, com os cliques numerados]
+[imagem junto, se o passo tiver]
 ```
 
 Casos:
@@ -111,7 +108,7 @@ Casos:
 6c. **Chrome que não responde aqui.** Algumas conversas não enxergam a extensão. Se o corretor instalou, entrou com a mesma conta e a conversa continua sem ver o Chrome depois de 2 tentativas, marque "não conferido aqui": segue a instalação, libera a entrevista e diz uma vez "Vou testar o Chrome na primeira vez que precisar dele." Nunca marque como ligado nem escreva que deu certo. Na planilha, "Chrome não conferido".
 7. **Pasta no Drive.** Assim que o Drive dá certo, cria a pasta (`references/pasta-no-drive.md`) antes do próximo passo e diz, numa mensagem só dela: "Criei a pasta Central Xeque-Mate no seu Drive: [link]." A linha da planilha só entra na conferência final.
 8. **Conferência final.** Quando a fila acaba, confere tudo de novo em silêncio (algo pode ter caído no caminho) e mostra o resultado da seção 6.
-9. **Texto do Projeto.** Depois da conferência final do modo começar, segue `references/passos/08-instrucoes-do-projeto.md`, uma instrução por vez, com o link da pasta já colocado. No modo ajuda, só se o corretor pedir ou se a pasta foi criada de novo.
+9. **Texto do Projeto.** Depois da conferência final do modo começar, segue `references/passos/05-instrucoes-do-projeto.md`, numa mensagem só, com o link da pasta já colocado. No modo ajuda, só se o corretor pedir ou se a pasta foi criada de novo.
 10. **Registro.** Grava a linha na planilha Registro do Cérebro. Se o Conector da Rede está ligado, chama `registrar_resultado` com a skill `comecar` e se deu certo. Nunca manda texto do corretor.
 
 **Os 4 estados de cada item** (uso interno; para o corretor, sempre em frase simples):
@@ -121,7 +118,7 @@ Casos:
 - **fora do ar**: existe, mas não respondeu.
 
 ## 6. A saída, com nomes fixos
-Durante a instalação, cada mensagem é uma instrução só, no formato da seção 3.
+Durante a instalação, cada mensagem é um passo inteiro, no formato da seção 3.
 
 Na conferência final, sempre nesta ordem e com estes nomes. Marcas: ✅ ligado · ❌ falta · ⚠️ precisa entrar de novo ou fora do ar · ➖ opcional desligado.
 
@@ -141,7 +138,7 @@ Quem pergunta das rondas é a `entrevista`, no fim (`entrega-e-qualidade.md`). A
 Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado, e às 17h30, de segunda a sexta. Ela lê, prepara e cria cartões. Nada sai sem o seu ok. Posso ligar? Quer outro horário?"
 Com o sim (um pedido por mensagem):
 1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
-2. Peça para deixar "sempre permitir" nas leituras e em criar tarefa no Nexus.
+2. O "Sempre permitir" já foi feito na instalação (passo 4). Quem não fez: mande `references/passos/04-sempre-permitir.md`.
 3. Antes da primeira ronda, separe quem é cliente: mostre quem escreveu nos últimos 30 dias e não é lead, de 10 em 10 (nome ou número e data, sem o texto), com "proprietário, comprador, parceiro ou pessoal?". Ele para quando quiser. Não classificar sozinho. Regra em `ronda.md`, "Quem é cliente?".
 4. Rode a primeira ronda agora e mostre o resultado.
 5. Grave no Registro: `tarefa da manhã ligada` e `tarefa da tarde ligada`.
@@ -153,7 +150,7 @@ Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez
 Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é a sua própria mensagem. Nunca junte dois.
 
 1. **Rondas:** ligadas ou recusadas (a pergunta é da `entrevista`).
-2. **Carteira (obrigatório):** "Agora vou trazer os seus imóveis e contatos. Sem isso a sua Central fica vazia." Siga `references/trazer-a-carteira.md`, em conversa nova (`references/conversas.md`). Basta o inventário confirmado e a exclusividade conferida; os lotes de pastas seguem depois. Nenhum imóvel dele: diga isso e siga.
+2. **Carteira (obrigatório):** "Agora vou trazer os seus imóveis e contatos. Sem isso a sua Central fica vazia." Siga `references/trazer-a-carteira.md`, em conversa nova (`references/conversas.md`). Basta o inventário mostrado e a exclusividade conferida; os lotes de pastas seguem depois. Nenhum imóvel dele: diga isso e siga.
 3. **Funis (obrigatório):** "Agora vou colocar cada imóvel e cada cliente no funil certo do seu Nexus. Você vê a lista antes." Use a skill `organizar-o-funil` (`buscar_skill`), arquivo `references/montar-os-funis.md`: confira a parte A e faça a parte B. Pode ser na mesma conversa da carteira. Faltou o ok de alguma dúvida: siga, ela fica anotada.
 4. **Central:** `references/central.md`.
 5. **Aviso:** "✅ Configuração concluída." sozinho.
@@ -173,7 +170,7 @@ Não se aplica. Não é skill de conversa com cliente.
 
 ## 9. Régua de qualidade antes de entregar
 Os 6 testes do contrato e as regras de `references/como-falar-com-o-corretor.md`, com o olho nisto:
-- uma instrução por mensagem;
+- um passo inteiro por mensagem, com a imagem junto;
 - frases de 5 a 10 palavras, leitura de 3ª série. Cada linha é um clique ou uma coisa que o corretor vê na tela;
 - nada de explicar o que é um conector. Fora do nome do menu (Conectores), fale "a ligação do Claude com o Nexus";
 - nada de "parece que" ou "talvez". Deu certo ou não deu;
@@ -192,25 +189,4 @@ Os 6 testes do contrato e as regras de `references/como-falar-com-o-corretor.md`
 ## 11. Exemplo completo
 Casos inteiros em `../exemplos-de-saida.md` (fora do zip): instalação do zero, ligação que só aparece em conversa nova, corretor que quer pular o Xeque-Mate CRM, ajuda depois do Drive cair.
 
-Caso curto, primeiro uso, Chrome e Conector da Rede já ligados:
-
-```
-Vamos ligar a sua Central Xeque-Mate.
-Eu peço uma coisa de cada vez. Você faz e me responde ok.
-Travou? Me manda um print que eu te ajudo.
-
-Já está ligado: Conector da Rede, Claude no Chrome.
-Falta: Google Drive, Google Agenda, Nexus, Xeque-Mate CRM, Meta Ads.
-
-## Passo 1 de 5: Google Drive
-É onde fica a pasta com tudo que eu fizer para você.
-Clique neste link: https://claude.ai/customize/connectors
-Quando fizer, me responda ok.
-```
-
-Corretor: `ok`
-
-```
-Ache Google Drive na lista. Clique em Vincular.
-Quando fizer, me responda ok.
-```
+Caso curto, primeiro uso, Chrome já ligado: "Falta: ligar as contas, Xeque-Mate CRM, Sempre permitir." e logo abaixo o passo 1 inteiro (`references/passos/01-ligar-as-contas.md`).
