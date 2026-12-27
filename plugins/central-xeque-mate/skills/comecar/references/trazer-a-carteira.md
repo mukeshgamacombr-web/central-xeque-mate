@@ -24,14 +24,14 @@ Quando: logo depois da entrevista, é passo obrigatório da instalação; ou qua
    - "No Nexus": à venda, rascunho, em negociação, vendido, retirado.
    - Proprietário: "ok" se tem contato ligado (`owner_contact_id`), senão "falta".
    - Endereço no portal: "aparece" se o anúncio está publicado com `hide_address=false`; "oculto"; "não publicado".
-3. Pergunta UMA coisa: "Quais destes ainda estão com você? Responda com os números (ex.: 1, 2, 4 a 9). Os outros eu deixo de fora, sem apagar nada."
-3b. Depois da resposta, a exclusividade em lote, numa pergunta só: "No Nexus, estes estão como exclusivos: [números]. Estes não: [números]. Algum está errado? Responda com o número, ou diga está certo." Com o ok: corrige a caixa (`update_listing`, `is_exclusive`) e, no negócio de Imóveis à venda que já existir, a etiqueta (`com_exclusividade` ou `sem_exclusividade`). Imóvel sem negócio nesse funil: não crie aqui. Entra no passo dos funis.
-4. Vendido, retirado ou cancelado: só entra se o corretor marcar (vendido vai para Relacionamento, sem pasta nova).
+3. Não pergunte quais ainda são dele: ativo no Nexus é ativo, e as informações já estão lá. Entram todos os que estão à venda, em rascunho ou em negociação.
+3b. A única pergunta é a exclusividade, em lote, na mesma mensagem da tabela: "No Nexus, estes estão como exclusivos: [números]. Estes não: [números]. Algum está errado? Responda com o número, ou diga está certo." Com o ok: corrige a caixa (`update_listing`, `is_exclusive`) e, no negócio de Imóveis à venda que já existir, a etiqueta (`com_exclusividade` ou `sem_exclusividade`). Imóvel sem negócio nesse funil: não crie aqui. Entra no passo dos funis.
+4. Vendido, retirado ou cancelado: não entra (vendido vai para Relacionamento, sem pasta nova).
 5. Contatos, numa mensagem só dela: quantos são proprietários, compradores e parados (`search_contacts`, negócios). Compradores em andamento: lista à parte (primeiro nome e etapa), sem pasta. Eles seguem pela `atendimento-do-comprador`.
 6. Grava a lista confirmada no Registro do Cérebro (`AAAA-MM-DD,comecar,carteira: N imóveis confirmados,<link>`) e divide em lotes de 5, na ordem: à venda com mais movimento, à venda parados, captações em andamento.
 7. Fecho: "São N imóveis, [X] com exclusividade. Se a sua Central estiver aberta, clique em Atualizar." Na instalação, siga o fim da instalação (os funis e a Central). Fora dela, ofereça: "Quer que eu coloque todos no funil certo do Nexus?" (`organizar-o-funil`, `references/montar-os-funis.md`). As pastas vêm depois, de 5 em 5: "Quando quiser, escreva: trazer carteira lote 1."
 
-**Carteira vazia** (nenhum imóvel dele no Nexus, ou só teste e rascunho antigo que ele não confirma): não insista. Diga "Não tem imóvel seu para trazer. O próximo passo é achar quem pode vender. Abra uma conversa nova e digite: base e esfera." A próxima skill é a `base-e-esfera`, não a `contato-com-proprietario`.
+**Carteira vazia** (nenhum imóvel dele no Nexus, ou só teste e rascunho antigo ): não insista. Diga "Não tem imóvel seu para trazer. O próximo passo é achar quem pode vender. Abra uma conversa nova e digite: base e esfera." A próxima skill é a `base-e-esfera`, não a `contato-com-proprietario`.
 
 ## 2. Um lote (5 imóveis por conversa)
 Para cada imóvel, nesta ordem:
@@ -72,15 +72,14 @@ Nada de copiar fotos em massa nem pedir autorização ao Google. As fotos da car
 
 ## 4. Exemplo (inventário)
 ```
-Achei 7 imóveis seus no Nexus.
+Achei 2 imóveis seus no Nexus.
 
 | # | Imóvel | Código | No Nexus | Preço | Fotos | Proprietário | Endereço no portal | Exclusivo |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Apto Jardim Botânico, Ribeirão Preto | NX-A1B2C3D4 | à venda | R$ 890 mil | 18 | ok | aparece | sim |
 | 2 | Casa Alto da Boa Vista, Ribeirão Preto | NX-E5F6G7H8 | rascunho | R$ 720 mil | 22 | falta | não publicado | não |
-| 3 | Sobrado Bairro Exemplo, Ribeirão Preto | NX-J9K8L7M6 | vendido | R$ 640 mil | 12 | ok | oculto | não |
 
 Compradores em andamento: Paula (visita marcada), Renato (proposta).
 
-Quais destes ainda estão com você? Responda com os números (ex.: 1, 2, 4 a 7).
+No Nexus, o 1 está como exclusivo. O 2 não. Algum está errado? Responda com o número, ou diga está certo.
 ```

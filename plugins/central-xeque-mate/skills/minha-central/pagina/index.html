@@ -398,7 +398,7 @@ const num=(v,c=1)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:c});
 const semDado=x=>el('p',{className:'nota',style:'padding:12px 0',textContent:x});
 
 /* leitura. A única ferramenta que age é send_message, do CRM, chamada só no clique de Aprovar e enviar. */
-const NOMES={rede:['Rede Xeque-Mate','Rede Xeque Mate'],nexus:['Nexus'],crm:['Xeque-Mate CRM'],drive:['Google Drive'],plan:['Google Sheets'],agenda:['Google Calendar']};
+const NOMES={rede:['Rede Xeque-Mate','Rede Xeque Mate'],nexus:['Nexus'],crm:['Xeque-Mate CRM','Xeque Mate CRM'],drive:['Google Drive'],plan:['Google Sheets'],agenda:['Google Calendar']};
 let mcp=null,ex=null;const certo={};
 // o nome da ligação muda de conta para conta ("Nexus", "Nexus CRM"): usa o que estiver declarado na página dele
 const PARECE={rede:/rede.*xeque/i,nexus:/nexus/i,crm:/xeque.*crm|crm.*xeque/i,drive:/drive/i,plan:/sheets|planilha/i,agenda:/calendar|agenda/i};

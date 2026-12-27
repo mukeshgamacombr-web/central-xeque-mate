@@ -13,9 +13,10 @@ Os nomes das ferramentas mudam de conector para conector. Use a que fizer a leit
 | Conector da Rede | `listar_skills` | devolve a lista de skills do cérebro. Quem não é membro nem consegue entrar (a tela de login recusa o e-mail) |
 | Google Drive | buscar pasta com nome "Central Xeque-Mate" (ex.: `search_files`) | a busca responde, achando ou não |
 | Planilhas e Docs do Google | vêm juntos com o Drive. Testados no passo da pasta: gravar a primeira linha na planilha | a linha entrou |
-| Nexus | listar ou buscar 1 contato ou 1 imóvel. Olhar também o nome da ligação: tem que ser exatamente `Nexus` | responde, mesmo vazio, com o nome certo. Vale o mesmo para `Rede Xeque-Mate`, `Xeque-Mate CRM` e `Google Drive`: a Central acha pelo nome |
-| Xeque-Mate CRM | `whatsapp_status` (estado da conexão, cota do dia, última mensagem recebida). Nunca envia | responde com WhatsApp conectado e versão 1.9 ou mais (abaixo de 1.9 = falta: atualizar o app). Na versão 1.9, o `whatsapp_status` traz a linha "Placar: ligado desde DD/MM", que diz desde quando o placar conta. Número desconectado = "precisa entrar de novo". "Nenhum computador está ligado a este e-mail" = pedir para abrir o app (1.11 ou mais) e entrar com o mesmo e-mail. "Xeque-Mate CRM está offline" = app fechado no computador: pedir para abrir o app e conferir de novo; NÃO conta como falha da instalação. Alerta de recebimento parado = avisar e pedir para reabrir o app. "Sincronizando histórico do celular: N%" = ligado; avisar que a sincronização roda sozinha e precisa terminar antes da leitura do jeito de escrever (deixar o app aberto) |
+| Nexus | listar ou buscar 1 contato ou 1 imóvel. Olhar também o nome da ligação: tem que ser exatamente `Nexus` | responde, mesmo vazio, com o nome certo. Sem hífen ("Rede Xeque Mate", "Xeque Mate CRM") também vale. Vale o mesmo para `Rede Xeque-Mate`, `Xeque-Mate CRM` e `Google Drive`: a Central acha pelo nome |
+| Xeque-Mate CRM | `whatsapp_status` (estado da conexão, cota do dia, última mensagem recebida). Nunca envia | responde com WhatsApp conectado e versão 1.11 ou mais (abaixo de 1.11 = falta: atualizar o app). Na versão 1.9, o `whatsapp_status` traz a linha "Placar: ligado desde DD/MM", que diz desde quando o placar conta. Número desconectado = "precisa entrar de novo". "Nenhum computador está ligado a este e-mail" = pedir para abrir o app (1.11 ou mais) e entrar com o mesmo e-mail. "Xeque-Mate CRM está offline" = app fechado no computador: pedir para abrir o app e conferir de novo; NÃO conta como falha da instalação. Alerta de recebimento parado = avisar e pedir para reabrir o app. "Sincronizando histórico do celular: N%" = ligado; avisar que a sincronização roda sozinha e precisa terminar antes da leitura do jeito de escrever (deixar o app aberto) |
 | Google Agenda | listar as agendas (ex.: `list_calendars`) | responde |
+| My eXp (opcional) | `whoami` | responde com o nome dele |
 | Meta Ads (opcional) | listar contas de anúncio (ex.: `ads_get_ad_accounts`) | responde com pelo menos 1 conta |
 
 **Transcrição de áudio:** testar 1 áudio (`transcribe_audios`). Se não funcionar, avisar em uma linha e pedir na entrevista 2 áudios recentes. Não trava a instalação.
@@ -34,7 +35,7 @@ Uma linha. Copie e ajuste só o estado.
 `⚠️ Claude no Chrome: a extensão não respondeu. Abra o Chrome, clique no ícone do Claude e confira se está com a mesma conta.`
 
 **Conector da Rede, não ligado**
-`❌ Conector da Rede: em Plugins (na barra do lado), adicione o Conector da Rede e entre com o e-mail do My eXp. O código chega no seu e-mail e você digita lá, não aqui.`
+`❌ Conector da Rede: em Plugins (na barra do lado), clique em Central Xeque-Mate e em Vincular ao lado de Rede Xeque-Mate. Entre com o e-mail do My eXp.`
 
 **Conector da Rede, e-mail não aceito**
 `⚠️ Conector da Rede: o e-mail não foi aceito. Use o e-mail do seu My eXp. Se for esse mesmo, fale com a Rede pelo WhatsApp.`
@@ -61,7 +62,7 @@ Uma linha. Copie e ajuste só o estado.
 `✅ Meu placar: contando desde [DD/MM]. Ele fica na aba Placar do Xeque-Mate CRM.`
 
 **Xeque-Mate CRM, versão antiga**
-`❌ Xeque-Mate CRM: sua versão é antiga. Baixe a nova (https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing), instale por cima e abra.`
+`❌ Xeque-Mate CRM: sua versão é antiga. No painel do app, clique em Atualizar agora. Sem o botão, baixe a nova (https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing), instale por cima e abra.`
 
 **Claude no Chrome, não conferido aqui**
 `➖ Claude no Chrome: não deu para testar nesta conversa. Testo na primeira vez que precisar.`
