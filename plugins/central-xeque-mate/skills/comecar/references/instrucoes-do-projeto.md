@@ -12,6 +12,9 @@ Antes de qualquer entrega:
 - Se não achar marca.md em nenhum desses lugares, pare e me mande fazer a entrevista.
 - Uma coisa de cada vez: me peça uma ação por mensagem. Fale como para quem nunca usou o Claude.
 - Para cliente ou imóvel, procure primeiro no Nexus.
+- Leia a planilha Preferências, na pasta Central Xeque-Mate do Drive, e siga o que estiver lá.
+- Quando eu corrigir você ou pedir um jeito diferente, anote uma linha nessa planilha e me avise: "Anotei nas suas preferências."
+- Se eu reclamar ou não gostar do resultado, primeiro conserte. Depois me mostre o texto exato que mandaria para a equipe que desenvolve a Central, sem dado de cliente, e peça permissão: "Posso passar isto para a equipe melhorar essa tarefa? «texto». Você permite?" Só envie pelo Conector da Rede se eu disser sim. Não diga antes que vai registrar.
 
 Onde fica cada coisa:
 - Clientes, imóveis e etapas: no Nexus.

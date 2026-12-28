@@ -6,19 +6,23 @@ Não é a skill que manda isso: ela ainda não existe na conta. É o WhatsApp qu
 ```
 Oi, [nome]! Sua Central Xeque-Mate está pronta para instalar.
 1. Assine o Claude Pro em claude.ai, em Configurações > Cobrança.
-2. No Claude, clique em Projetos > Novo projeto. Dê o nome Central Xeque-Mate.
-3. Na barra do lado, clique em Plugins > Adicionar > Adicionar marketplace > Adicionar de um repositório. Cole: https://github.com/mukeshgamacombr-web/central-xeque-mate 
+2. No Chrome do computador, abra https://claude.com/chrome, clique em Instalar e entre com a mesma conta do Claude.
+3. Instale o Xeque-Mate CRM: https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing
+   Baixe o arquivo do seu computador, abra e instale.
+4. No celular, abra o WhatsApp > Configurações > Dispositivos conectados e leia o quadrado do app. Depois entre no app com o e-mail do My eXp.
+5. No Claude, clique em Projetos > Novo projeto. Dê o nome Central Xeque-Mate.
+6. Na barra do lado, clique em Plugins > Adicionar > Adicionar marketplace > Adicionar de um repositório. Cole: https://github.com/mukeshgamacombr-web/central-xeque-mate 
    ATENÇÃO: antes de confirmar, LIGUE a chave Sincronização automática. Ela vem desligada, e sem ela a sua Central não recebe as melhorias. Depois confirme.
-4. Em Descobrir, ache a Central xeque mate e clique no + ao lado dela.
-5. Abra a Central que você adicionou e clique em Vincular em cada nome da lista:
+7. Em Descobrir, ache a Central xeque mate e clique no + ao lado dela.
+8. Abra a Central que você adicionou e clique em Vincular em cada nome da lista:
    • Rede Xeque-Mate: e-mail do My eXp.
    • Google Drive, Calendar, Sheets e Docs: sempre a mesma conta Google. Marque Selecionar tudo.
    • Nexus: a sua conta do Nexus.
    • My eXp: a sua conta da eXp.
    • Meta Ads (opcional): o Facebook da sua página.
-   • Xeque-Mate CRM: deixe para depois.
-6. Abra uma conversa dentro do Projeto, escolha o modelo Sonnet e digite: começar.
-Daí em diante eu te guio no próprio Claude.
+   • Xeque-Mate CRM: o mesmo e-mail do My eXp.
+Depois do último passo, o próprio Claude te guia.
+9. Abra uma conversa dentro do Projeto, escolha o modelo Sonnet e digite: começar.
 ```
 
 ## Escolher o Sonnet

@@ -1,5 +1,5 @@
 # Plano B: o plugin não mostra a lista de conectores
-Só use se o passo 1 não funcionar mesmo depois de atualizar o plugin. Aqui cada linha "Mensagem" do mesmo item vai junta, numa mensagem só, numerada.
+Só use se o passo de ligar as contas não funcionar mesmo depois de atualizar o plugin. Aqui cada linha "Mensagem" do mesmo item vai junta, numa mensagem só, numerada.
 
 ## Conector da Rede (obrigatório)
 Porquê: é dele que vêm as funções da Rede, sempre atualizadas.

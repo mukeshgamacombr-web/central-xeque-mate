@@ -1,7 +1,7 @@
 # Xeque-Mate CRM, versão 1.11 ou mais (obrigatório)
 Porquê: é por ele que eu leio seu WhatsApp e deixo mensagem pronta para você mandar.
 
-Ele ainda não tem o app: mande instalar. Nunca mande "abrir o app" antes de instalar. Só pule a instalação se o `whatsapp_status` responder ou se ele disser que já tem. São 3 mensagens, um "ok" no fim de cada uma.
+Ele ainda não tem o app: mande instalar. Nunca mande "abrir o app" antes de instalar. Só pule a instalação se o `whatsapp_status` responder ou se ele disser que já tem. São 3 mensagens, um "ok" no fim de cada uma. O Vincular do Xeque-Mate CRM é no passo seguinte, o de ligar as contas; se as contas já foram ligadas sem ele, mande só: Plugins > Central Xeque-Mate > Vincular ao lado de Xeque-Mate CRM.
 
 - Mensagem (pergunta): "Vamos instalar o Xeque-Mate CRM. Seu computador é Windows ou Mac? Se for Mac: clique na maçã, lá em cima, em Sobre este Mac, e me diga se está escrito Chip Apple ou Intel."
 - Mensagem (instalar):
@@ -19,8 +19,7 @@ Ele ainda não tem o app: mande instalar. Nunca mande "abrir o app" antes de ins
   1. No celular, abra o WhatsApp > Configurações > Dispositivos conectados (ou Aparelhos conectados).
   2. Toque em Conectar dispositivo e aponte para o quadrado.
   3. No app, entre com o e-mail do My eXp. O código chega no e-mail. Digite no app, nunca aqui.
-  4. Aqui no Claude: Plugins > Central Xeque-Mate > Vincular ao lado de Xeque-Mate CRM. Entre com o mesmo e-mail.
-  Quando aparecer Conectado, me responda ok.
+  Deixe o app aberto. Quando terminar, me responda ok.
   ```
   Imagem: `img/zap-conectar.jpg`
 
