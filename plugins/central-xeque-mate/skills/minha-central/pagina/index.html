@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.18">
+<meta name="central-versao" content="3.19">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -455,6 +455,13 @@ const marca=(x,t)=>Object.assign(x,{teste:!!t});
 
 const D={};// cada chave: {ok, v} ou {ok:false}
 const FONTES={
+  modo:async()=>{try{ // copiloto nunca envia; vale a ficha.md mais nova do Drive
+    const r=json(await le('drive','search_files',{query:`title = 'ficha.md' and trashed = false`,pageSize:10,excludeContentSnippets:true}));
+    const f=(r.files||[]).filter(x=>x.title==='ficha.md').sort((a,b)=>String(b.modifiedTime||'').localeCompare(String(a.modifiedTime||'')))[0];
+    if(!f)return'';const c=await le('drive','read_file_content',{fileId:f.id});let j=null;try{j=json(c)}catch(e){}
+    const t=String((j&&(j.fileContent||j.content||j.text))||texto(c));
+    return((t.replace(/\\/g,'').match(/^[\s*>-]*modo:[\s*]*(copiloto|semi)/im)||[])[1]||'').toLowerCase();
+  }catch(e){return''}},
   membro:async()=>json(await le('rede','status_membro')),
   rede:async()=>{const j=json(await le('rede','placar_da_rede'));if(!j.tabelas)throw new Error('formato');return j},
   tarefas:async()=>(await paginas('list_tasks',{status:'todo'},'tasks')).map(t=>marca(t,ehT(t))),
@@ -668,8 +675,8 @@ function cartaoHoje(x){
   const a=el('div',{className:'ac'}),muda2=x.tipo==='equipe'&&!x.ir&&!x.tipo2;let t2;
   if(muda2&&s.edt){t2=el('textarea',{value:s.pd||'',readOnly:oc,placeholder:'Escreva como você quer que a equipe faça.','aria-label':'Como a equipe deve fazer',id:'t-'+x.id});t2.oninput=()=>{s.pd=t2.value;s.dia=ymd(new Date());salva()}}
   if(x.tipo==='equipe')a.append(bt(oc?'Entregando...':x.b,()=>pede(x),'',oc));
-  else if(tem&&!oc){a.append(bt('Aprovar e enviar',()=>aprova(x)));if(s.wz)a.append(bt('Abrir no WhatsApp',()=>abreZap(x),'g'));if(x.tipo==='escreve')a.append(bt('Escrever de novo',()=>escreve(x),'g'))}
-  else a.append(bt(s.e==='enviando'?'Enviando...':oc?'Escrevendo...':x.b,()=>escreve(x),'',oc));
+  else if(tem&&!oc){a.append(copiloto()?bt('Abrir no WhatsApp',()=>abreZap(x)):bt('Aprovar e enviar',()=>aprova(x)));if(s.wz&&!copiloto())a.append(bt('Abrir no WhatsApp',()=>abreZap(x),'g'));if(x.tipo==='escreve')a.append(bt('Escrever de novo',()=>escreve(x),'g'))}
+  else a.append(bt(s.e==='enviando'?'Enviando...':oc?'Escrevendo...':copiloto()&&x.b==='Aprovar e enviar'?'Ver mensagem':x.b,()=>escreve(x),'',oc));
   if(!oc&&(tem||muda2&&!s.edt))a.append(bt('Editar',()=>{if(!tem&&!s.edt){if(s.pd==null)s.pd=x.previa||'';muda(x,{edt:1})}const n=[...document.querySelectorAll('textarea')].find(n=>n.id==='t-'+x.id&&n.offsetParent);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},'g'));
   if(!oc)a.append(x.tipo2==='versao'?bt('Agora não',()=>muda(x,{e:'depois',s:''}),'x'):bt('Recusar',()=>recusa(x),'x'));
   const u=elo(x.u,'Abrir no Nexus');if(u)a.append(u);
@@ -700,7 +707,10 @@ async function desfaz(x){
   if(t&&foi&&!await gravaTarefa(t,1))muda(x,{er:1,s:'O cartão voltou, mas no Nexus a tarefa ficou concluída.'});
 }
 const cartaoRec=x=>el('div',{className:'c fe',id:'c-'+x.id},el('div',{className:'lin'},el('div',{},el('h4',{textContent:x.t}),el('p',{className:'pq',role:'status',textContent:`Recusado. ${est(x).s||''}`.trim()})),bt('Desfazer',()=>desfaz(x),'x')));
+const copiloto=()=>!!(D.modo&&D.modo.v==='copiloto');
 async function peloCRM(chat,text){ // só no clique do corretor; nunca repete sozinho
+  if(!ex&&!D.modo){try{D.modo={ok:true,v:await FONTES.modo()}}catch(e){}}
+  if(copiloto())return{e:'nao',s:'Você está no modo copiloto. Abra no WhatsApp e mande você.'};
   let ult;for(const s of certo.crm?[certo.crm]:NOMES.crm){
     try{
       const r=await mcp.callTool(s,'send_message',{chat,text,formato:'json'});certo.crm=s;let j=null;try{j=json(r)}catch(e){}
@@ -949,10 +959,10 @@ $('gtx').oninput=()=>{const t=$('gtx');t.style.height='auto';t.style.height=t.sc
 const TIPO={'imovel': 'lead-novo', 'captar': 'captar', 'visita': 'confirmar-visita', 'relatorio': 'relatorio', 'docs': 'lembrete-documento', 'plano': 'plano-pendente', 'estudo': 'estudo-30-dias', 'pos': 'pos-venda', 'funil': 'organizar-funil'};
 const LIM='Das 9h às 18h, uma mensagem por pessoa. Se ela escreveu algo novo, a equipe pergunta antes.';
 const R=[
-{id:'imovel',q:'Alguém novo pergunta de um imóvel seu',g:1,t:'Responder quem pergunta de um imóvel',f:'Manda o link do imóvel e faz uma pergunta.',m:'hora',l:'Só para quem chega pela primeira vez, uma vez por pessoa.',x:'Oi, Renato. Este é o sobrado do Boa Vista que você viu. É para morar ou para investir?'},
+{id:'imovel',q:'Alguém novo pergunta de um imóvel seu',g:1,t:'Responder quem pergunta de um imóvel',f:'Faz uma pergunta e manda o link. Para quem nunca escreveu, o link vai depois da resposta.',m:'hora',l:'Para lead novo e para quem cita o código ou o link. Uma vez por pessoa e por imóvel.',x:'Oi, Renato. Este é o sobrado do Boa Vista que você viu. É para morar ou para investir?'},
 {id:'captar',q:'Alguém novo diz que quer vender ou avaliar',g:1,t:'Responder quem quer vender',f:'Pede prédio, bairro e metragem. Nunca fala de preço.',m:'hora',l:'Só para quem chega pela primeira vez, uma vez por pessoa.',x:'Oi, Marta. Para eu preparar os números do seu imóvel, me passa o prédio, o bairro e a metragem?'},
 {id:'visita',q:'Existe uma visita marcada para amanhã',g:1,t:'Confirmar a visita na véspera',f:'Manda a confirmação para o comprador.',m:'ronda',l:LIM,x:'Oi, Paula. Nossa visita ao apartamento do Jardim Europa é amanhã às 10h. Está confirmado para você?'},
-{id:'relatorio',q:'O relatório de um imóvel captado vence',g:1,t:'Mandar o relatório da semana ao proprietário',f:'Monta o PDF e deixa a mensagem pronta para você enviar.',m:'ronda',l:'Uma vez por semana, por imóvel. Se faltar um número, a equipe pergunta antes.',x:'Oi, Sônia. O relatório da semana do seu apartamento está aqui. Posso te ligar hoje para falar dele?'},
+{id:'relatorio',q:'O relatório de um imóvel captado vence',g:1,t:'Mandar o relatório da semana ao proprietário',f:'Monta o PDF e manda ao proprietário, com a mensagem.',m:'ronda',l:'Uma vez por semana, por imóvel. Se faltar um número, a equipe pergunta antes.',x:'Oi, Sônia. O relatório da semana do seu apartamento está aqui. Posso te ligar hoje para falar dele?'},
 {id:'docs',q:'O prazo de um documento pedido passou',g:1,t:'Lembrar do documento que não chegou',f:'Cobra com educação quando o prazo passa.',m:'ronda',l:LIM,x:'Oi, Marcos. Falta só a matrícula para eu seguir com a venda. Consegue me mandar hoje?'},
 {id:'reuniao',q:'Existe uma reunião marcada para amanhã',g:2,t:'Confirmar a reunião com o proprietário',f:'Manda a mensagem na véspera.',m:'ronda',l:LIM,x:'Oi, Cabral. Nossa reunião é amanhã às 15h. Está confirmado para você?'},
 {id:'retorno',q:'A pessoa está há 3 dias sem responder',g:2,t:'Chamar de novo quem parou de responder',f:'Escreve depois de 3 dias, com um assunto novo.',m:'ronda',l:LIM,x:'Oi, Renato. O sobrado do Boa Vista abriu horário no sábado de manhã. Quer conhecer?'},
@@ -1322,7 +1332,8 @@ function pecaDe(t){ // texto pronto: o corretor lê, muda e aprova
   a.oninput=()=>{c.peca=a.value;salvaG();ajusta(a)};
   if(t.on)cx.append(el('p',{className:'foi',role:'status',textContent:t.on}));
   else{
-    if(d)cx.append(bt(t.envi?'Enviando...':'Aprovar e enviar',async()=>{
+    if(d&&copiloto())cx.append(bt('Abrir no WhatsApp',()=>{const m=c.peca.trim();if(m)zapDe(d.chat,m)}));
+    else if(d)cx.append(bt(t.envi?'Enviando...':'Aprovar e enviar',async()=>{
       const m=c.peca.trim();if(!m||t.envi||t.on)return;if(ex){t.on='Aprovado. No exemplo, a mensagem não sai.';salvaG();fala();return}
       t.envi=1;t.pe='';fala();const r=await peloCRM(d.chat,m);t.envi=0;
       if(r.e==='nao'){t.pe=r.s;t.wz=1}else t.on=r.e==='duvida'?'Não sei se a mensagem saiu. Confira no seu WhatsApp antes de repetir.':r.pg?`O CRM vai enviar ${r.pg}.`:`Enviada às ${hora()}.`;salvaG();fala()},'',!!t.envi));
