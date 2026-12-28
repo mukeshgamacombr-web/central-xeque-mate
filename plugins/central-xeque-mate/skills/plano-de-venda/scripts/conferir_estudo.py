@@ -64,6 +64,10 @@ def conferir(R):
     if len(set(links)) < len(links):
         faltas.append('Há dois parecidos com o mesmo link.')
     frases = [str(c.get('evidencia', '')).strip().lower() for c in viz]
+    # cada amostra mostrada leva foto e link (mesmo prédio também entra nos slides e no PDF)
+    for c in (R.get('mesmo_predio') or []):
+        if str(c.get('id')) not in ids and not str(c.get('href', '')).startswith('http'):
+            faltas.append(f'Mesmo prédio ({c.get("id", "sem id")}): falta o link do anúncio.')
     bons = [c['pr'] / c['m2'] for c in viz if num(c.get('pr')) and num(c.get('m2'))]
     med = statistics.median(bons) if bons else None
     conta = {}
@@ -229,9 +233,40 @@ def relatorio(c):
     return '\n'.join(o)
 
 
+def amostras(R):
+    """Os anúncios que aparecem com foto: a vizinhança e o mesmo prédio, cada um uma vez."""
+    vistos = {}
+    for c in (R.get('vizinhanca') or []) + (R.get('mesmo_predio') or []):
+        vistos.setdefault(str(c.get('id')), c)
+    return list(vistos.values())
+
+
+def tem_foto(c, pasta):
+    f = c.get('foto')
+    if not f: return False
+    f = os.path.join(pasta, f)
+    if not os.path.isfile(f): return False
+    with open(f, 'rb') as a:
+        ini = a.read(12)
+    return ini[:3] == b'\xff\xd8\xff' or ini[:8] == b'\x89PNG\r\n\x1a\n' or ini[8:12] == b'WEBP'   # imagem de verdade, não a página de bloqueio do portal
+
+
+def conferir_fotos(R, pasta, c):
+    lista, sem = amostras(R), []
+    for a in lista:
+        onde = f'{a.get("local") or a.get("ocup") or "anúncio"} ({a.get("id", "sem id")})'
+        if tem_foto(a, pasta): continue
+        if str(a.get('sem_foto', '')).strip(): sem.append(f'{onde}: {str(a["sem_foto"]).strip()}')
+        else: c['faltas'].append(f'{onde}: falta a foto da amostra. Salve em amostras/<id>.jpg e aponte no campo "foto"; se não der para baixar nem pelo navegador, escreva o motivo em "sem_foto".')
+    c['regras'].append(['Amostra com foto', sum(1 for a in lista if tem_foto(a, pasta)), len(lista), '; '.join(sem)])
+    if sem: c['ressalvas'].append(f'{len(sem)} amostra(s) sem foto, só com o link: ' + '; '.join(sem) + '.')
+    if c['faltas']: c['modo'] = 'reprovado'
+
+
 def rodar(pasta):
     d = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8'))
     c = conferir(d)
+    conferir_fotos(d, pasta, c)
     c['paradas'] = d.get('referencias_paradas', [])
     open(os.path.join(pasta, 'conferencia.md'), 'w', encoding='utf-8').write(relatorio(c))
     json.dump(c, open(os.path.join(pasta, 'conferencia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

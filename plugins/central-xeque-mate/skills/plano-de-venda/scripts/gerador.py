@@ -251,6 +251,31 @@ page(hd('Resposta 2 · Por quanto vender · os parecidos', tit_p, True) +
      f'''<div class="tb"><div class="tr th" style="{gr}"><p>#</p>{"".join(cel(x[2], x[1]) for x in COLS)}</div>{rr}</div>
 <p style="font-size:26px">{exp_p}</p>''', VR)
 
+# ---- as amostras em foto, cada uma com o link (os da conta primeiro, com o número da tabela)
+na_regua = {str(c['id']): k for k, c in enumerate(regua, 1)}
+todas = {str(c.get('id')): c for c in pred}
+todas.update({str(c['id']): {**todas.get(str(c['id']), {}), **c} for c in viz})
+todas = sorted(todas.items(), key=lambda t: (na_regua.get(t[0], 99), t[0] not in {str(c['id']) for c in viz}))
+def cartao(i, c):
+    k = na_regua.get(i)
+    ocup = c.get('ocup') or 'Mesmo prédio'
+    nome = c.get('local') or ocup[:1].upper() + ocup[1:]
+    selo = f'<p style="position:absolute;left:10px;top:10px;background:#506CAA;color:#fff;border-radius:8px;padding:2px 12px;font-size:24px;font-weight:700">{k}</p>' if k else ''
+    ft = (f'<img src="{img(c["foto"])}" style="width:100%;height:100%;object-fit:cover">' if conferir_estudo.tem_foto(c, D)
+          else '<p style="font-size:24px;line-height:208px;text-align:center" class="mut">Foto no anúncio</p>')
+    foto = f'<div style="position:relative;height:208px;border-radius:12px;overflow:hidden;background:#31303F">{ft}{selo}</div>'
+    if c.get('href'): foto = f'<a href="{c["href"]}" style="display:block;text-decoration:none">{foto}</a>'
+    link = a(c, 'Abrir o anúncio') if c.get('href') else ''
+    return (f'<div style="display:flex;flex-direction:column;gap:4px;min-width:0">{foto}'
+            f'<p style="font-size:24px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{nome}</p>'
+            f'<p style="font-size:24px">{mil(c["pr"])} · {c["m2"]:g} m²</p><p style="font-size:24px">{link}</p></div>')
+for j in range(0, len(todas), 10):
+    parte = todas[j:j + 10]
+    mais = len(todas) > 10
+    page(hd('Resposta 2 · Por quanto vender · os parecidos em foto', 'Toque na foto para abrir o anúncio.' + (f' ({j // 10 + 1} de {(len(todas) + 9) // 10})' if mais else ''), True) +
+         '<div class="g5" style="row-gap:28px">' + ''.join(cartao(*x) for x in parte) + '</div>' ,
+         VR + (f' · os números de 1 a {n_regua} são os da tabela do preço' if j == 0 else ''), 'tight')
+
 RS_ = T.get('resumo')
 ESP = P['preco'].get('esperado') if P['preco'].get('mostrar_esperado') else None   # o que o proprietário espera: só se o corretor marcar
 if SO_FAIXA: mk = [(concorre, 'no meio', '#fff', True)] + ([(ESP, 'o que você esperava', '#F2B544', False)] if ESP else [])
