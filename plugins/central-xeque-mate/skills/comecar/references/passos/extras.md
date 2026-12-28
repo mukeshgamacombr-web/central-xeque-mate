@@ -59,8 +59,8 @@ Os avisos do Xeque-Mate CRM chegam no computador e já vêm ligados.
 1. Mac: Ajustes do Sistema > Notificações > Xeque-Mate CRM. Ligue Permitir notificações.
 2. Windows: Configurações > Sistema > Notificações. Ligue o Xeque-Mate CRM.
 3. Confira se o modo Foco (ou Não perturbe) está desligado.
-4. No app, aba Avisos, mande um aviso de teste.
-Quer no celular também? Na mesma aba Avisos dá para ligar. É por sua conta, não é passo da instalação.
+4. No app, em Configurações, Avisos, mande um aviso de teste.
+Quer no celular também? Na mesma tela dá para ligar. É por sua conta, não é passo da instalação.
 
 ## Plano grátis (só se o corretor disser que é grátis)
 Porquê: sem o plano pago o Chrome e as ligações não funcionam.

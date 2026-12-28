@@ -61,6 +61,18 @@ Endereço não funcionou (plano B): abra https://www.crmnexus.ai no Chrome do co
 Login venceu: "Clique em Nexus. Depois em Vincular."
 Nome errado (ex.: "Nexus CRM"): "Vamos arrumar o nome. Apague essa ligação e adicione de novo com o nome Nexus." Uma ação por mensagem.
 
+## Xeque-Mate CRM (obrigatório)
+Porquê: é por ele que eu leio o seu WhatsApp.
+
+- Mensagem: "Abra o app do Xeque-Mate CRM no computador e deixe aberto."
+- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
+- Mensagem: "No campo URL do servidor, cole: https://zapcrm-relay.zapcrm.workers.dev/mcp" Imagem: `img/conector-url.jpg`
+- Mensagem: "Clique em Continuar."
+- Mensagem: "No campo Nome, escreva exatamente: Xeque-Mate CRM" Imagem: `img/conector-nome.jpg`
+- Mensagem: "Clique em Adicionar. Depois em Vincular." Imagem: `img/conector-vincular.jpg`
+- Mensagem: "Digite o e-mail do My eXp, o mesmo do app. O código chega no e-mail. Digite na tela deles, nunca aqui."
+
 ## Meta Ads (opcional, recomendado)
 Porquê: sem ele eu não monto seus anúncios.
 

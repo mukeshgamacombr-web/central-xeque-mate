@@ -1,6 +1,6 @@
 ---
 name: sobre-o-cliente
-description: "Guarda o que importa sobre cada cliente depois de uma reunião ou visita: pede um relato guiado, organiza família, trabalho, lazer, desejos, objeções, prazo e o que foi prometido, e grava no Nexus. Use depois de um encontro, em \"acabei de sair da reunião\", \"como foi a visita\", \"anota sobre o cliente\" ou /sobre-o-cliente."
+description: "Guarda o que importa sobre cada cliente depois de uma reunião ou visita: pede um relato guiado, organiza família, trabalho, lazer, desejos, objeções, prazo e o que foi prometido, e grava no Nexus. Use depois de um encontro, em \"acabei de sair da reunião\", \"vou te contar como foi a reunião\", \"anota sobre o cliente\" ou /sobre-o-cliente."
 ---
 
 # sobre-o-cliente (Rede Xeque-Mate)

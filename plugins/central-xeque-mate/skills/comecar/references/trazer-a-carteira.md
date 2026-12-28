@@ -9,7 +9,7 @@ Quando: logo depois da entrevista, é passo obrigatório da instalação; ou qua
 - mudar preço, publicar, tirar ou pausar anúncio (endereço oculto no portal: avisa e oferece mostrar, só com o ok);
 - criar pasta duplicada: busca em `imoveis/` pelo código antes;
 - apagar, arquivar ou mover nada no Nexus ou no Drive;
-- importar imóvel que o corretor não confirmou;
+- importar imóvel vendido, retirado, cancelado ou que o corretor mandou deixar de fora;
 - ler documento pessoal do proprietário além de anotar que existe;
 - inventar dado: o que o Nexus não tem fica `?` e vai para "Falta".
 

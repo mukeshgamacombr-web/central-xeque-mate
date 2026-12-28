@@ -59,7 +59,7 @@ Uma linha. Copie e ajuste só o estado.
 `⚠️ Xeque-Mate CRM: o conector está ligado, mas o seu WhatsApp saiu. Leia o QR code de novo pelo celular.`
 
 **Meu placar, contando (app na versão 1.9)**
-`✅ Meu placar: contando desde [DD/MM]. Ele fica na aba Placar do Xeque-Mate CRM.`
+`✅ Meu placar: contando desde [DD/MM]. Ele fica no Xeque-Mate CRM, em Configurações, Meu placar.`
 
 **Xeque-Mate CRM, versão antiga**
 `❌ Xeque-Mate CRM: sua versão é antiga. No painel do app, clique em Atualizar agora. Sem o botão, baixe a nova (https://drive.google.com/drive/folders/1GyHGWh3pO0r7BtvvgUFC1mMBFljay7AW?usp=sharing), instale por cima e abra.`
