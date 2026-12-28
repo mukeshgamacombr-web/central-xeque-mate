@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", /comecar ou /ajuda."
+description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", \"ligar as rondas\", /comecar ou /ajuda."
 ---
 
 # Começar (Rede Xeque-Mate) · v0.4
@@ -88,7 +88,7 @@ Travou? Me manda um print.
 Casos:
 - **Nada ligado ainda:** a linha "Já está ligado" sai e começa pelo Passo 1.
 - **Tudo ligado:** vai direto para a conferência final (seção 6).
-- **Modo ajuda:** mesmo formato, só com o que quebrou. Sem o parágrafo de abertura. Se nada quebrou: "Conferi tudo de novo. Está tudo ligado." Se o corretor colou um erro, diz a causa provável em uma frase. Se o Xeque-Mate CRM responder "está travado": "O Xeque-Mate CRM só abre para membros da Rede. Abra o app e entre com o e-mail que você usa no My eXp. Se ele não aceitar, fale com a equipe da Rede." Nexus desligado no app: ensina a criar token novo e colar na aba Nexus (nunca no chat).
+- **Modo ajuda:** mesmo formato, só com o que quebrou. Sem o parágrafo de abertura. Se nada quebrou: "Conferi tudo de novo. Está tudo ligado." Se o corretor colou um erro, diz a causa provável em uma frase. Se o Xeque-Mate CRM responder "está travado": "O Xeque-Mate CRM só abre para membros da Rede. Abra o app e entre com o e-mail que você usa no My eXp. Se ele não aceitar, fale com a equipe da Rede." Nexus desligado no app: ensina a criar token novo e colar em Configurações, Nexus (nunca no chat).
 - **Voltou numa conversa nova ("continuar instalação"):** confere tudo de novo e retoma do primeiro passo que falta. Não precisa guardar o passo: o que está ligado já diz.
 
 ## 4. Quando o corretor quer pular
@@ -143,7 +143,7 @@ No modo ajuda, a seção Instalação mostra só o que não está ✅. A última
 Quem pergunta das rondas é a `entrevista`, no fim (`entrega-e-qualidade.md`). Aqui só roda quando o corretor pede "ligar as rondas": quem instalou antes, quem recusou e mudou de ideia, ou quem desligou. Nunca pergunte das rondas por conta própria na instalação.
 Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado, e às 17h30, de segunda a sexta. Ela lê, prepara e cria cartões. Nada sai sem o seu ok. Posso ligar? Quer outro horário?"
 Com o sim (um pedido por mensagem):
-1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
+1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (`buscar_referencia`, `nome="gm"`, `arquivo="references/ronda.md"`).
 2. O "Sempre permitir" já foi feito na instalação (passo 4). Quem não fez: mande `references/passos/04-sempre-permitir.md`.
 3. Antes da primeira ronda, ponha no funil quem escreveu nos últimos 30 dias e não é lead. Deduza pela conversa e pergunte só o que ela não responde (`ronda.md`, "Quem é cliente?").
 4. Rode a primeira ronda agora e mostre o resultado.
