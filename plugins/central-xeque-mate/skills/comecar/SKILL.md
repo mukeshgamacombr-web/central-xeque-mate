@@ -53,13 +53,15 @@ O que é obrigatório e o que é opcional:
 | Passo | Item | Tipo | Por que o cérebro precisa |
 |---|---|---|---|
 | 0 | Plano pago do Claude (Pro ou acima) + Projeto + plugin | obrigatório, fora da skill | sem plano pago não tem Chrome, conectores nem conversa longa |
-| 1 | Ligar as contas no plugin: Rede Xeque-Mate, Google Drive, Agenda, Sheets, Docs, Nexus | obrigatório | skills da Rede, pasta, visitas, clientes e imóveis |
-| 1 | No mesmo passo: My eXp e Meta Ads | opcional, recomendado | a linha na eXp e os anúncios |
-| 2 | Claude no Chrome (extensão) | obrigatório | abre o Nexus, os portais e o Gerenciador de Anúncios quando a ligação direta não alcança |
-| 3 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
+| 1 | Claude no Chrome (extensão) | obrigatório | abre o Nexus, os portais e o Gerenciador de Anúncios quando a ligação direta não alcança |
+| 2 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
+| 3 | Ligar as contas no plugin: Rede Xeque-Mate, Google Drive, Agenda, Sheets, Docs, Nexus, Xeque-Mate CRM | obrigatório | skills da Rede, pasta, visitas, clientes e imóveis |
+| 3 | No mesmo passo: My eXp e Meta Ads | opcional, recomendado | a linha na eXp e os anúncios |
 | 4 | Sempre permitir | obrigatório | a ronda não para pedindo licença |
 
 Gmail não entra.
+
+A ordem é essa: Chrome e Xeque-Mate CRM vêm antes dos conectores, para o corretor já ter o CRM quando aparecer o Vincular dele.
 
 A instalação é de uma vez só, até o fim: nada fica para "a segunda etapa". O plugin já traz os conectores com o nome certo: o corretor só clica em Vincular.
 
@@ -72,15 +74,15 @@ A skill não manda "vou checar". Ela confere tudo em silêncio primeiro (seção
 
 ```
 Vamos ligar a sua Central Xeque-Mate.
-Eu peço uma coisa de cada vez. Você faz e me responde ok.
-Travou? Me manda um print que eu te ajudo.
-
 Já está ligado: [itens, numa linha só]
 Falta: [itens, numa linha só]
 
 ## Passo [n] de [N]: [nome]
 [o passo inteiro, do arquivo do passo, com os cliques numerados]
 [imagem junto, se o passo tiver]
+Travou? Me manda um print.
+
+**Quando terminar, me responda ok.**
 ```
 
 Casos:
@@ -129,7 +131,11 @@ Na conferência final, sempre nesta ordem e com estes nomes. Marcas: ✅ ligado 
 ## Guardei
 ## Falta saber
 ## Próxima skill
+
+**[o pedido: uma frase, com a palavra que ele digita]**
 ```
+
+A conferência final termina no pedido, nunca em "Próxima skill". Exemplo: **Para começar a entrevista, responda ok.** Item que não dá para testar daqui (Sempre permitir) sai como ✅, sem comentário e sem falar em "ok".
 
 No modo ajuda, a seção Instalação mostra só o que não está ✅. A última linha diz "O resto está ligado." quando for verdade.
 
@@ -139,7 +145,7 @@ Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado
 Com o sim (um pedido por mensagem):
 1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (peça ao conector: `buscar_referencia`).
 2. O "Sempre permitir" já foi feito na instalação (passo 4). Quem não fez: mande `references/passos/04-sempre-permitir.md`.
-3. Antes da primeira ronda, separe quem é cliente: mostre quem escreveu nos últimos 30 dias e não é lead, de 10 em 10 (nome ou número e data, sem o texto), com "proprietário, comprador, parceiro ou pessoal?". Ele para quando quiser. Não classificar sozinho. Regra em `ronda.md`, "Quem é cliente?".
+3. Antes da primeira ronda, ponha no funil quem escreveu nos últimos 30 dias e não é lead. Deduza pela conversa e pergunte só o que ela não responde (`ronda.md`, "Quem é cliente?").
 4. Rode a primeira ronda agora e mostre o resultado.
 5. Grave no Registro: `tarefa da manhã ligada` e `tarefa da tarde ligada`.
 
@@ -147,6 +153,7 @@ Diga também: "Para ela ler o WhatsApp, deixe o computador ligado com o Xeque-Ma
 Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez.
 
 ## 6b. O fim da instalação, nesta ordem
+A carteira, a proposta dos funis e os clientes do WhatsApp podem já estar prontos: a entrevista começa isso em paralelo. Antes de ler de novo, procure os arquivos em `entregas/` e peça só os oks que faltam.
 Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é a sua própria mensagem. Nunca junte dois.
 
 1. **Rondas:** ligadas ou recusadas (a pergunta é da `entrevista`).
@@ -160,6 +167,8 @@ Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é 
 
 ## 7. A próxima jogada já escrita
 Aqui não tem mensagem para cliente. Toda mensagem termina dizendo o que o corretor digita depois.
+
+**O pedido é sempre a última linha**: em negrito, sozinho, um por mensagem. Explicação, aviso, link e imagem vêm antes dele. Depois dele não vem nada. Vale para todas as mensagens da instalação, inclusive a conferência final. Não escreva o pedido no meio do texto.
 - No meio da instalação: "Quando terminar, me responda ok."
 - Conversa nova: "Abra uma conversa nova neste Projeto. Digite continuar instalação."
 - Faltou algo no fim: "Ligou? Digite ajuda que eu confiro de novo."
@@ -189,4 +198,4 @@ Os 6 testes do contrato e as regras de `references/como-falar-com-o-corretor.md`
 ## 11. Exemplo completo
 Casos inteiros em `../exemplos-de-saida.md` (fora do zip): instalação do zero, ligação que só aparece em conversa nova, corretor que quer pular o Xeque-Mate CRM, ajuda depois do Drive cair.
 
-Caso curto, primeiro uso, Chrome já ligado: "Falta: ligar as contas, Xeque-Mate CRM, Sempre permitir." e logo abaixo o passo 1 inteiro (`references/passos/01-ligar-as-contas.md`).
+Caso curto, primeiro uso, Chrome já ligado: "Falta: Xeque-Mate CRM, ligar as contas, Sempre permitir." e logo abaixo o passo do CRM inteiro (`references/passos/03-xeque-mate-crm.md`).
