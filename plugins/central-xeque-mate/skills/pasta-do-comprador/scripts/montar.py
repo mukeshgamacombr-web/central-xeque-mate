@@ -44,6 +44,7 @@ M = 36
 CORES = ["#2E7D5B", "#506CAA", "#8A5BB0", "#B7791F", "#B2474F"]
 NOME_SELO = {"sim": "sim", "nao": "não", "?": "confirmar"}
 AVISO = "Disponibilidade ainda não confirmada"
+AVISO_LINK = "Gostou? Me avise. Por favor, não contate a imobiliária do anúncio."
 e = lambda v: html.escape(str(v))
 
 
@@ -385,10 +386,13 @@ class Doc:
             w = self.etiqueta("Abrir o anúncio", x, y, self.cor, tam=9.5)
             c.linkURL(i["link"], (x, y, x + w, y + 19))
             x += w + 8
+        com_aviso = not self.d.get("sem_links") and i.get("origem") != "carteira"
         if i.get("lat") and i.get("lon"):
             w = self.etiqueta("Ver a região no mapa", x, y, HexColor("#EEF1FA"), HexColor("#2C4277"), 9.5)
             q = f"{round(i['lat'], 3)},{round(i['lon'], 3)}"
             c.linkURL("https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q), (x, y, x + w, y + 19))
+        if com_aviso:   # link de outra imobiliária leva o aviso junto
+            self.texto(f"<b>{e(AVISO_LINK)}</b>", M, y - 5, larg, 9, HexColor("#8A5A00"), self.B)
 
     def fichas(self):
         for n, i in enumerate(self.d["imoveis"]):
