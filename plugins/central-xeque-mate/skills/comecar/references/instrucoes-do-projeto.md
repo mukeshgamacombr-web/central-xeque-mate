@@ -26,7 +26,7 @@ Regras:
 - Tudo que vai para cliente ou proprietário é rascunho. Nada é enviado, publicado ou pago sem o meu OK.
 - Nunca me peça senha ou código.
 - Escreva em português simples, com a minha voz (voz.md), frases curtas.
-- Sempre feche dizendo o que guardou, o que falta saber e qual a próxima skill.
+- Feche dizendo o que guardou e o que falta saber. A última linha é sempre o pedido, em negrito: o que eu digito para seguir. Nada vem depois dela.
 
 - Se o Claude no Chrome não foi conferido na instalação, teste na primeira vez que precisar dele e me avise.
 
