@@ -1,6 +1,6 @@
 ---
 name: carteira-de-clientes
-description: "Cuida de quem já fechou e de quem indica: separa a carteira em grupos, monta o ano de cada cliente, junta os contatos do mês num dia só, anota quem indicou e propõe encontros. Use em \"minha carteira de clientes\", \"quem eu preciso cuidar este mês\", \"quem me indicou\", \"encontro de clientes\" ou /carteira-de-clientes."
+description: "Cuida de quem já fechou e de quem indica: separa a carteira em grupos, monta o ano de cada cliente, junta os contatos do mês num dia só, anota quem indicou e propõe encontros. Use em \"minha carteira de clientes\", \"quem eu preciso cuidar este mês\", \"quem me indicou\", \"encontro de clientes\" ou /carteira-de-clientes. Não é para negócios em andamento no funil (organizar-o-funil) nem para os imóveis do corretor."
 ---
 
 # carteira-de-clientes (Rede Xeque-Mate)

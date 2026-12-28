@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera a autorização de venda (Word + PDF) no visual aprovado (molde aprovado).
 
-Uso: python3 gerar_autorizacao.py dados.json saida_sem_extensao [--logo caminho.png]
+Uso: python3 gerar_autorizacao.py dados.json saida_sem_extensao [--logo caminho.png] [--logo-corretor caminho.png]
 O texto das cláusulas vem do dados.json (preenchido pela skill a partir do modelo do corretor
 ou do references/modelo-base.md). Este script só faz o visual: caixas dos dados, cláusulas
 numeradas com recuo, tabela de compromissos, rodapé com rubricas e página, [A CONFIRMAR] em amarelo.
@@ -103,7 +103,7 @@ def instalar_fonte():
         subprocess.run(['fc-cache', '-f'], capture_output=True)
     except Exception: pass
 
-def gerar(dados, saida, logo=LOGO):
+def gerar(dados, saida, logo=LOGO, logo_corretor=None):
     instalar_fonte()
     d = Document()
     st = d.styles['Normal']; st.font.name = FONTE; st.font.size = Pt(9.5)
@@ -111,6 +111,12 @@ def gerar(dados, saida, logo=LOGO):
     sec.left_margin = sec.right_margin = Cm(2.0); sec.top_margin = Cm(1.6); sec.bottom_margin = Cm(1.6)
     rodape(sec)
     if os.path.exists(logo): d.add_picture(logo, width=Cm(3.0))
+    if logo_corretor:
+        if not os.path.exists(logo_corretor): raise SystemExit(f'logo do corretor não encontrado: {logo_corretor}')
+        linha = d.paragraphs[-1] if d.paragraphs else d.add_paragraph()
+        r = linha.add_run('      ')
+        r = linha.add_run()
+        r.add_picture(logo_corretor, height=Cm(1.3))
     if dados.get('aviso'): par(d, dados['aviso'], 9, True, WD_ALIGN_PARAGRAPH.CENTER, after=2)
     t = par(d, dados['titulo'], 13, True, WD_ALIGN_PARAGRAPH.CENTER, before=6, after=2)
     for r in t.runs: r.font.color.rgb = NAVY
@@ -147,4 +153,5 @@ def gerar(dados, saida, logo=LOGO):
 if __name__ == '__main__':
     a = sys.argv[1:]
     logo = a[a.index('--logo') + 1] if '--logo' in a else LOGO
-    print(gerar(json.load(open(a[0])), a[1], logo))
+    lc = a[a.index('--logo-corretor') + 1] if '--logo-corretor' in a else None
+    print(gerar(json.load(open(a[0])), a[1], logo, lc))

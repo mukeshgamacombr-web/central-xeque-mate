@@ -1,6 +1,6 @@
 ---
 name: autorizacao-de-venda
-description: "Preenche a autorização de venda, com ou sem exclusividade, a partir da matrícula, dos documentos e do combinado na reunião; confere quem assina e move o negócio no Nexus. Use em \"fechei a captação\", \"monta a autorização\", \"o proprietário topou a exclusividade\", \"a autorização foi assinada\" ou /autorizacao-de-venda."
+description: "Preenche a autorização de venda, com ou sem exclusividade, a partir da matrícula, dos documentos e do combinado na reunião; confere quem assina e move o negócio no Nexus. Use em \"fechei a captação\", \"monta a autorização\", \"o proprietário topou a exclusividade\", \"a autorização foi assinada\", \"captei\", \"renovar a autorização\", \"a autorização vai vencer\" ou /autorizacao-de-venda."
 ---
 
 # autorizacao-de-venda (Rede Xeque-Mate)
