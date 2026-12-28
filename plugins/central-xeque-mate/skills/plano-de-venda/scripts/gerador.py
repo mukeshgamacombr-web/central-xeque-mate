@@ -342,7 +342,7 @@ ap = T['apresentacao']
 page(hd('Resposta 3 · Como ele vai aparecer', ap['titulo']) + '<div class="g3">' + ''.join(card3(c['lbl'], c['titulo'], f'<p>{c["texto"]}</p>', j == 0) for j, c in enumerate(ap['cards'])) + '</div>' + bar('O que isso quer dizer', ap['diz']))
 
 DIA = O.get('dia_portais', O.get('dia_anuncio', 7))        # dia em que ele entra nos portais
-DPAGO = O.get('dia_anuncio_pago', O.get('dia_anuncio', 7))  # dia em que começa o anúncio pago
+DPAGO = O.get('dia_anuncio_pago', O.get('dia_anuncio', 15))  # dia em que começa o anúncio pago
 TL_PADRAO = [('Dia 0', 'Assinatura e documentos'), ('Dia 5', 'Fotos e vídeo prontos'), *([(f'Dia {DIA}', 'Portais e anúncio pago no ar')] if DIA == DPAGO else sorted([(f'Dia {DIA}', 'Nos portais'), (f'Dia {DPAGO}', 'Anúncio pago no ar')], key=lambda x: int(x[0][4:]))), ('Dia 30', 'Primeira leitura do mercado'), ('Toda segunda', 'Seu relatório no WhatsApp')]
 tl = [tuple(x) for x in O.get('linha_do_tempo', TL_PADRAO)]
 portais = 'VivaReal, ZAP, OLX, Imovelweb, Chaves na Mão e os portais da eXp' + (', e JamesEdition' if LANC >= 1e6 else '')
