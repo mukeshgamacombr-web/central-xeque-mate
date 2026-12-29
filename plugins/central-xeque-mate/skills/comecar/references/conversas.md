@@ -2,6 +2,8 @@
 
 Algumas etapas vão em conversa nova, porque pesam. Só existe quando o Projeto tem as conversas coordenadas (abas Conversas e Contexto).
 
+No dia a dia, vale a regra das instruções do Projeto: pedido com entrega ganha conversa própria, sem perguntar. O que está abaixo é das etapas da instalação e da entrevista.
+
 ## Abrir a próxima
 Pergunte antes, em uma linha: "Agora vem [etapa]. Vai em uma conversa nova. Posso abrir?"
 - Sim, e você tem como pedir ou abrir uma conversa do Projeto (ex.: mandar mensagem ao coordenador): peça, com o que ela deve fazer em uma frase ("minha voz", "entrevista", "trazer minha carteira"). Depois: "Abri. Ela está na lista de conversas, com o nome [etapa]. Clique nela."
