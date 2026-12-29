@@ -25,7 +25,9 @@ dados.json (só "comprador", "corretor" e, em cada imóvel, "nome" e "link" são
 "limite_min" é o tempo que o cliente pediu. Se ele não pediu, deixar de fora: o círculo usa 10.
 "modo": "a pe" ou "carro". "min" sem valor é estimado pela distância (só a pé).
 "disponivel": true só quando o corretor falou com quem anuncia e confirmou. Carteira própria já conta.
-"ruas": saída do baixar_mapa.py. Sem ela, o mapa sai só com o círculo e os pontos.
+"ruas": saída do baixar_mapa.py. Sem ela, o mapa sai sem as ruas, com os pontos, os bairros e a escala.
+O mapa é obrigatório: todo imóvel leva "lat" e "lon" e o programa para se faltar. "destino" é opcional
+(sem ele, não há círculo). "sem_mapa": true só quando o corretor pedir para tirar o mapa.
 """
 import html, io, json, math, os, re, sys, urllib.parse
 
@@ -68,6 +70,14 @@ def conferir(d):
         for v in i.get("criterios", []):
             if v not in NOME_SELO:
                 parar(f"critério de {i['nome']} precisa ser sim, nao ou ?.")
+    if not d.get("sem_mapa") and not d.get("encerrada"):
+        falta = [str(i.get("nome", "?")) for i in imoveis if not tem_ponto(i)]
+        if falta:
+            parar("o mapa é obrigatório e falta a localização (lat e lon) de: " + ", ".join(falta)
+                  + ". Pegue no anúncio ou no Google Maps (passo 4 da skill).")
+        dest = d.get("destino")
+        if dest and not tem_ponto(dest):
+            parar("o destino está sem lat e lon. Pegue no Google Maps ou tire o destino.")
     for k in ("cor", "fundo"):
         if k in d and not re.fullmatch(r"#[0-9a-fA-F]{6}", d[k]):
             parar(f"{k} precisa ser uma cor como #506CAA.")
@@ -80,6 +90,14 @@ def conferir(d):
                          "telefone": r"\(?\b\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b"}.items():
         if re.search(padrao, texto):
             parar(f"há {nome} nos dados. A página não leva isso.")
+
+
+def tem_ponto(o):
+    return all(isinstance(o.get(k), (int, float)) and o[k] for k in ("lat", "lon"))
+
+
+def tem_ruas(d):
+    return bool(d.get("ruas")) and os.path.exists(d["ruas"])
 
 
 def confirmado(i):
@@ -144,19 +162,24 @@ class Doc:
     def mapa(self, x0, y0, w, h):
         d, c = self.d, self.c
         dest = d.get("destino") or {}
-        com = [(n, i) for n, i in enumerate(d["imoveis"]) if i.get("lat") and i.get("lon")]
-        if not com or not dest.get("lat"):
+        com = [(n, i) for n, i in enumerate(d["imoveis"]) if tem_ponto(i)]
+        if d.get("sem_mapa") or not com:
             return False
+        tem_destino = tem_ponto(dest)
         limite, carro = dest.get("limite_min") or 10, dest.get("modo") == "carro"
-        raio = limite * (400 if carro else 80) / 1.3  # metros, linha reta
-        k = 111320 * math.cos(math.radians(dest["lat"]))
-        m = lambda lat, lon: ((lon - dest["lon"]) * k, (lat - dest["lat"]) * 110540)
+        raio = limite * (400 if carro else 80) / 1.3 if tem_destino else 0  # metros, linha reta
+        # sem destino, o centro do mapa é o meio dos imóveis
+        lat0 = dest["lat"] if tem_destino else sum(round(i["lat"], 3) for _, i in com) / len(com)
+        lon0 = dest["lon"] if tem_destino else sum(round(i["lon"], 3) for _, i in com) / len(com)
+        k = 111320 * math.cos(math.radians(lat0))
+        m = lambda lat, lon: ((lon - lon0) * k, (lat - lat0) * 110540)
         # ponto aproximado (cerca de 100 m): o documento nunca mostra o endereço
         pts = [m(round(i["lat"], 3), round(i["lon"], 3)) for _, i in com]
-        xs = [p[0] for p in pts] + [-raio, raio]
-        ys = [p[1] for p in pts] + [-raio, raio]
+        borda = raio or 450  # sem destino, nunca aproximar a ponto de mostrar o prédio
+        xs = [p[0] for p in pts] + ([-raio, raio] if tem_destino else [])
+        ys = [p[1] for p in pts] + ([-raio, raio] if tem_destino else [])
         cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
-        esc = min((w - 90) / (max(xs) - min(xs)), (h - 70) / (max(ys) - min(ys)))
+        esc = min((w - 90) / max(max(xs) - min(xs), 2 * borda), (h - 70) / max(max(ys) - min(ys), 2 * borda))
         p = lambda mx, my: (x0 + w / 2 + (mx - cx) * esc, y0 + h / 2 + (my - cy) * esc)
         c.saveState()
         cl = c.beginPath()
@@ -202,16 +225,17 @@ class Doc:
                     c.drawCentredString(0, -2.5, nome.replace("Avenida", "Av.").replace("Rua", "R."))
                     c.restoreState()
         fx, fy = p(0, 0)
-        c.saveState()
-        c.setFillColor(self.cor)
-        c.setFillAlpha(0.1)
-        c.circle(fx, fy, raio * esc, fill=1, stroke=0)
-        c.restoreState()
-        c.setStrokeColor(self.cor)
-        c.setLineWidth(1.8)
-        c.setDash(6, 4)
-        c.circle(fx, fy, raio * esc, fill=0, stroke=1)
-        c.setDash()
+        if tem_destino:
+            c.saveState()
+            c.setFillColor(self.cor)
+            c.setFillAlpha(0.1)
+            c.circle(fx, fy, raio * esc, fill=1, stroke=0)
+            c.restoreState()
+            c.setStrokeColor(self.cor)
+            c.setLineWidth(1.8)
+            c.setDash(6, 4)
+            c.circle(fx, fy, raio * esc, fill=0, stroke=1)
+            c.setDash()
         c.restoreState()
 
         def rotulo(txt, x, y, cor):
@@ -223,11 +247,14 @@ class Doc:
             c.drawCentredString(x, y + 6, txt)
             return (x - tw / 2, y, x + tw / 2, y + 19)
 
-        c.setFillColor(self.fundo)
-        c.setStrokeColor(white)
-        c.setLineWidth(2.5)
-        c.circle(fx, fy, 7, fill=1, stroke=1)
-        ocupado = [rotulo(str(dest.get("nome", "Destino"))[:24], fx, fy - 28, self.fundo)]
+        ocupado = []
+        if tem_destino:
+            c.setFillColor(self.fundo)
+            c.setStrokeColor(white)
+            c.setLineWidth(2.5)
+            c.circle(fx, fy, 7, fill=1, stroke=1)
+            ocupado.append(rotulo(str(dest.get("nome", "Destino"))[:24], fx, fy - 28, self.fundo))
+        self.escala(x0, y0, esc)
         for (n, i), pt in zip(com, pts):
             x, y = p(*pt)
             cor = HexColor(CORES[n])
@@ -246,8 +273,24 @@ class Doc:
             c.circle(x, y, 4.5, fill=1, stroke=1)
             r = rotulo(txt, x, ly, cor)
             ocupado.append(r)
+            if not tem_ruas(d) and i.get("bairro"):  # sem as ruas, o bairro situa o ponto
+                c.setFillColor(self.tinta)
+                c.setFont(self.B, 8)
+                c.drawCentredString(min(max(x, x0 + 45), x0 + w - 45), y - 15, str(i["bairro"])[:22])
             c.linkRect("", f"f{n}", r, relative=0)
         return True
+
+    def escala(self, x0, y0, esc):
+        c = self.c
+        metros = next((v for v in (5000, 2000, 1000, 500, 200, 100) if v * esc <= 110), 100)
+        larg = metros * esc
+        self.caixa(x0 + 10, y0 + 10, larg + 16, 24, white, 6)
+        c.setStrokeColor(self.tinta)
+        c.setLineWidth(1.5)
+        c.line(x0 + 18, y0 + 18, x0 + 18 + larg, y0 + 18)
+        c.setFillColor(self.tinta)
+        c.setFont(self.T, 7)
+        c.drawString(x0 + 18, y0 + 23, f"{metros // 1000} km" if metros >= 1000 else f"{metros} m")
 
     # ---------- páginas ----------
     def capa(self):
@@ -269,8 +312,9 @@ class Doc:
             y = y - 14 - alt - 8
             limite = dest.get("limite_min") or 10
             modo = "de carro" if dest.get("modo") == "carro" else "a pé"
-            fonte = " Ruas: Overture Maps e OpenStreetMap." if d.get("ruas") and os.path.exists(d["ruas"]) else ""
-            y = self.texto(e(f"O círculo marca cerca de {limite} minutos {modo}. Os pontos mostram a região, sem o endereço exato. Toque num preço para ver o imóvel.{fonte}"),
+            fonte = " Ruas: Overture Maps e OpenStreetMap." if tem_ruas(d) else ""
+            circulo = f"O círculo marca cerca de {limite} minutos {modo}. " if tem_ponto(dest) else ""
+            y = self.texto(e(f"{circulo}Os pontos mostram a região, sem o endereço exato. Toque num preço para ver o imóvel.{fonte}"),
                            M, y, W - 2 * M, 8, self.claro) - 8
         else:
             y -= 16
@@ -446,6 +490,8 @@ def notas(d, caminho):
         if i.get("nota_corretor"):
             L.append("  " + str(i["nota_corretor"]))
         L.append("")
+    if d.get("imoveis") and not d.get("sem_mapa") and not tem_ruas(d):
+        L.append("MAPA SEM AS RUAS: o mapa das ruas não baixou. Saiu com os pontos, os bairros e a escala.")
     open(caminho, "w", encoding="utf-8").write("\n".join(L))
 
 
@@ -468,6 +514,8 @@ def main(entrada, saida):
     nome_notas = os.path.splitext(saida)[0] + "-notas.txt"
     notas(d, nome_notas)
     print("ok:", saida, "| notas do corretor:", nome_notas)
+    if d["imoveis"] and not d.get("encerrada") and not d.get("sem_mapa") and not tem_ruas(d):
+        print("AVISO: o mapa saiu sem as ruas. Diga isso ao corretor.")
 
 
 if __name__ == "__main__":
