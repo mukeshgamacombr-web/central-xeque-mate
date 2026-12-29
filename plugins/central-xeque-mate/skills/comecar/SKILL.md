@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", \"ligar as rondas\", /comecar ou /ajuda."
+description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confere e liga Conector da Rede, Chrome, Drive, Agenda, Nexus, Xeque-Mate CRM e Meta, e cria a pasta no Drive. Também traz a carteira do Nexus. Use em \"começar\", \"instalar\", \"ajuda\", \"parou de funcionar\", \"trazer minha carteira\", \"ligar as rondas\", \"texto novo das instruções do Projeto\", /comecar ou /ajuda."
 ---
 
 # Começar (Rede Xeque-Mate) · v0.4
@@ -110,7 +110,7 @@ Casos:
 6c. **Chrome que não responde aqui.** Algumas conversas não enxergam a extensão. Se o corretor instalou, entrou com a mesma conta e a conversa continua sem ver o Chrome depois de 2 tentativas, marque "não conferido aqui": segue a instalação, libera a entrevista e diz uma vez "Vou testar o Chrome na primeira vez que precisar dele." Nunca marque como ligado nem escreva que deu certo. Na planilha, "Chrome não conferido".
 7. **Pasta no Drive.** Assim que o Drive dá certo, cria a pasta (`references/pasta-no-drive.md`) antes do próximo passo e diz, numa mensagem só dela: "Criei a pasta Central Xeque-Mate no seu Drive: [link]." A linha da planilha só entra na conferência final.
 8. **Conferência final.** Quando a fila acaba, confere tudo de novo em silêncio (algo pode ter caído no caminho) e mostra o resultado da seção 6.
-9. **Texto do Projeto.** Depois da conferência final do modo começar, segue `references/passos/05-instrucoes-do-projeto.md`, numa mensagem só, com o link da pasta já colocado. No modo ajuda, só se o corretor pedir ou se a pasta foi criada de novo.
+9. **Texto do Projeto.** Depois da conferência final do modo começar, segue `references/passos/05-instrucoes-do-projeto.md`, numa mensagem só, com o link da pasta já colocado. No modo ajuda, só se o corretor pedir ou se a pasta foi criada de novo. Se ele pedir o texto novo das instruções do Projeto, mande só a mensagem "Quem já instalou" desse arquivo, sem conferir o resto.
 10. **Registro.** Grava a linha na planilha Registro do Cérebro. Se o Conector da Rede está ligado, chama `registrar_resultado` com a skill `comecar` e se deu certo. Nunca manda texto do corretor.
 
 **Os 4 estados de cada item** (uso interno; para o corretor, sempre em frase simples):
