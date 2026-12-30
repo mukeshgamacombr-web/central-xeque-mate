@@ -31,7 +31,8 @@ def arte(a, m):
         y += tam * 1.14
     topo = y - tam * .55
     f, ls, tam = caber(a['apoio'], m['fonte_texto'], 42, W - 150, 3, 32) if a.get('apoio') else (None, [], 0)
-    base = ALTO - FAIXA - 40 - 108
+    faixa = FAIXA if m.get('nome') or m.get('com_logo') else 0   # sem assinatura nem logo, sem faixa
+    base = ALTO - faixa - 40 - 108
     yy = base - 34 - (len(ls) - 1) * tam * 1.3 - tam * .25
     fim = yy - tam - 22
     for i, x in enumerate(ls):
@@ -55,15 +56,17 @@ def arte(a, m):
     d = d.resize((round(d.width * k), round(d.height * k)), Image.LANCZOS)
     q.img.paste(d, ((W * S - d.width) // 2, round((topo + (fim - topo) / 2) * S - d.height / 2)))
     # faixa clara com quem assina
-    q.ret(0, ALTO - FAIXA, W, FAIXA, 0, m['claro'])
+    if faixa:
+        q.ret(0, ALTO - faixa, W, faixa, 0, m['claro'])
     meio = ALTO - FAIXA / 2
     if m.get('nome'):
         q.txt(75, meio + (0 if m.get('assinatura') else 14), m['nome'], fonte(m['fonte_titulo'], 42), m['tinta'])
         if m.get('assinatura'):
             q.txt(75, meio + 42, m['assinatura'], fonte(m['fonte_texto'], 28), m['tinta'])
-    # co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
-    lg = cobranding.dupla(m.get('logo'), 80 * S, m['claro'], larg_max=480 * S)
-    q.img.paste(lg, (round((W - 75) * S - lg.width), round(meio * S - lg.height / 2)), lg)
+    # sem logo, salvo pedido do corretor ("com_logo"); com pedido, o dele junto com o da eXp
+    if m.get('com_logo'):
+        lg = cobranding.dupla(m.get('logo'), 80 * S, m['claro'], larg_max=480 * S)
+        q.img.paste(lg, (round((W - 75) * S - lg.width), round(meio * S - lg.height / 2)), lg)
     return q.img.reduce(S)
 
 

@@ -13,7 +13,7 @@ W, H, FPS, S = 1080, 1920, 30, 2
 FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fontes')
 # Os nomes são os mesmos do marca.md. O padrão é a marca da eXp; a do corretor entra por cima.
 PADRAO = {'escuro': '#0C0F24', 'fundo': '#FFFFFF', 'texto': '#0C0F24', 'destaque': '#506CAA', 'claro_sobre_escuro': '#FFFFFF',
-          'destaque_sobre_escuro': None, 'nome': '', 'assinatura': '', 'frase': '', 'foto': None, 'logo': None,
+          'destaque_sobre_escuro': None, 'nome': '', 'assinatura': '', 'frase': '', 'foto': None, 'logo': None, 'com_logo': False,
           'fonte_titulo': 'Manrope-Bold.ttf', 'fonte_texto': 'Manrope-SemiBold.ttf', 'fonte_numero': None, 'fonte_rotulo': None}
 
 

@@ -12,7 +12,7 @@ body{background:#F4F6FA;color:#0C0F24;font-family:M;font-size:9.6pt;line-height:
 .k{font-family:MB;font-size:7.5pt;letter-spacing:.18em;color:#9FB3DB;text-transform:uppercase}
 h1{font-family:G;font-weight:600;font-size:22pt;line-height:1.1;margin:3mm 0 2mm}
 .sub{font-size:9pt;opacity:.85}
-.logo{position:absolute;right:11mm;bottom:8mm;height:8mm;filter:invert(1)}
+.logo{position:absolute;right:11mm;top:8mm;height:8mm}
 .logo-corretor{right:30mm;filter:none;max-width:45mm;object-fit:contain}
 .wrap{padding:7mm 11mm}
 .dest{background:#0C0F24;color:#F4F6FA;border-radius:3mm;padding:4mm 5mm;margin-bottom:5mm;display:flex;gap:4mm;align-items:center}

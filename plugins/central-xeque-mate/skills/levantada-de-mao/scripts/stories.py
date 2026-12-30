@@ -60,7 +60,9 @@ def main():
     meu = os.path.join(base, m["logo"]) if m.get("logo") else None
 
     def marca(t, y):
-        """Logo do corretor junto com o da eXp (co-branding)."""
+        """Só quando o corretor pede ("com_logo"): o logo dele junto com o da eXp."""
+        if not m.get("com_logo"):
+            return
         fundo = cobranding.fundo_de(t, (84, y, 400, y + 64))
         junto = cobranding.dupla(meu, 64, fundo, larg_max=600)
         t.paste(junto, (84, y), junto)
@@ -76,14 +78,15 @@ def main():
     # 2. as 3 opções (zona segura: 250 em cima, 340 embaixo)
     t = Image.new("RGB", (W, H), escuro); d = ImageDraw.Draw(t)
     y = bloco(d, plano["titulo"], 230, 62, claro) + 30
+    alt = 260 if m.get("com_logo") else 290   # com logo a foto encolhe para ele caber
     for i, im in enumerate(ims):
-        t.paste(foto(p(i), 912, 260), (84, y))
-        yy = bloco(d, im["preco"], y + 276, 58, claro)
+        t.paste(foto(p(i), 912, alt), (84, y))
+        yy = bloco(d, im["preco"], y + alt + 16, 58, claro)
         yy = bloco(d, im["linha"], yy - 4, 36, claro, bold=False)
         d.rectangle((84, yy + 10, 164, yy + 16), fill=destaque)
         y = yy + 40
     marca(t, 1650)
-    if y > 1650:
+    if y > (1650 if m.get("com_logo") else 1700):
         sys.exit("Os 3 imóveis não couberam: encurte o título e as linhas.")
     t.save(os.path.join(saida, "story-2.png"))
 

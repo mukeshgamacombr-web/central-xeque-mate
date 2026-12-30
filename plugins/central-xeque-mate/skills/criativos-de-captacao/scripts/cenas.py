@@ -215,8 +215,9 @@ class Final:
     def __init__(self, m, d, ini):
         self.m, self.d, self.ini = m, d, ini
         self.foto = self.logo = None
-        # co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
-        self.logo = cobranding.dupla(m.get('logo'), 90 * S, m['claro'], larg_max=520 * S)
+        # sem logo, salvo pedido do corretor ("com_logo"); com pedido, o dele junto com o da eXp
+        if m.get('com_logo'):
+            self.logo = cobranding.dupla(m.get('logo'), 90 * S, m['claro'], larg_max=520 * S)
         if m.get('foto'):
             from PIL import ImageOps
             im = ImageOps.fit(ImageOps.exif_transpose(Image.open(m['foto'])).convert('RGB'), (190 * S, 240 * S), centering=(.5, .3))

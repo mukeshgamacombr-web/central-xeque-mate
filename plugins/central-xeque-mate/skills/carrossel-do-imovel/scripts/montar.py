@@ -305,7 +305,9 @@ class Pagina:
         self.img.paste(lin.resize((w, h)), (int(x0), int(y0)))
 
     def marca_junta(self, x, cy, alt, ancora="dir", cor=None):
-        """Logo do corretor junto com o da eXp (co-branding). Devolve a imagem e onde colar."""
+        """Logo do corretor junto com o da eXp. Só quando o corretor pede ("com_logo")."""
+        if not self.m.get("com_logo"):
+            return Image.new("RGBA", (0, 0)), (0, 0)
         alt = int(alt * self.u)
         cam = self.m.get("logo")
         if cam:
@@ -326,6 +328,8 @@ class Pagina:
         return junto, (int(x0), int(cy - junto.height / 2))
 
     def logo(self, x, cy, alt=70, ancora="dir", cor=None):
+        if not self.m.get("com_logo"):
+            return 0
         junto, onde = self.marca_junta(x, cy, alt, ancora, cor)
         self.img.paste(junto, onde, junto)
         return junto.width
@@ -341,7 +345,7 @@ class Pagina:
     def selo(self, txt, cy, italico=False, largura_max=None, logo_dir=False, tam=None):
         fo = self.f("fonte_italico", tam or 46) if italico else self.f("fonte_titulo", tam or 36)
         esp = 0 if italico else 7
-        reserva = self.marca_junta(self.w - self.mg, cy, 66)[0].width + 24 * self.u if logo_dir else 0
+        reserva = self.marca_junta(self.w - self.mg, cy, 66)[0].width + 24 * self.u if logo_dir and self.m.get("com_logo") else 0
         area_dir = self.w - self.mg - reserva
         lim = (largura_max or self.w * 0.8)
         if self.larg(txt, fo, esp * self.u) + 72 * self.u > lim:
@@ -570,7 +574,7 @@ class Pagina:
         fotos = p["fotos"][:6]
         n = len(fotos)
         g = 10 * self.u
-        com_logo = p.get("logo", True)
+        com_logo = self.m.get("com_logo") and p.get("logo", True)
         base = self.h - (110 * self.u if com_logo else 0)
         vert = self.h > self.w
         linhas = {1: [[0]], 2: [[0, 1]], 3: [[0], [1, 2]], 4: [[0, 1], [2, 3]], 5: [[0, 1], [2, 3, 4]],
