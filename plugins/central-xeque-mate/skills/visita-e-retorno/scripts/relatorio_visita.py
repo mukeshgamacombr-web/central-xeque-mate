@@ -5,7 +5,7 @@ Precisa de: pip install reportlab pillow
 dados.json (o que não existir, deixar de fora; nada do comprador que o identifique):
 {"corretor": "Ana Lima", "assinatura": "Associada à eXp Realty Brasil · CRECI 00.000-PR", "telefone": "(41) 90000-0000",
  "creci_juridico": "CRECI-J 36654-J SP · 7947 PR",
- "logo": "logo-da-marca.png (sem = eXp)", "cor": "#E4202B",
+ "logo": "logo-do-corretor.png (sai junto com o da eXp; sem = só eXp)", "cor": "#E4202B",
  "subtitulo": "O que o cliente achou do apartamento de vocês",
  "endereco": "Rua Exemplo 100, apto 12 · Bairro, Cidade/UF", "codigo": "NX-0000", "anunciado": "R$ 500.000",
  "cliente": "Marina" (só o primeiro nome),
@@ -28,6 +28,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 from reportlab.lib.utils import ImageReader
+import cobranding
 from PIL import Image, ImageOps
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -87,11 +88,9 @@ def par(x, y, s, largura, fonte="R", tam=10, cor_=TINTA):
     return y - h
 
 # cabeçalho
-logo = achar(d["logo"]) if d.get("logo") else os.path.join(AQUI, "logo-exp.png")
-if not d.get("logo"):  # o arquivo da eXp é branco: pinta de escuro para o papel
-    alfa = Image.open(logo).convert("RGBA").getchannel("A")
-    logo = Image.new("RGBA", alfa.size, "#0C0F24"); logo.putalpha(alfa); logo = logo.crop(alfa.getbbox())
-im = ImageReader(logo); iw, ih = im.getSize(); k = min(120 / iw, 46 / ih)
+# co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
+junto = cobranding.dupla(achar(d["logo"]) if d.get("logo") else None, 200, (255, 255, 255))
+im = ImageReader(junto); iw, ih = im.getSize(); k = min(220 / iw, 40 / ih)
 c.drawImage(im, M, A - 36 - ih * k, iw * k, ih * k, mask="auto")
 txt(L - M, A - 46, d["corretor"], "B", 10, direita=True)
 for i, s in enumerate(x for x in (d.get("assinatura"), d.get("telefone")) if x):

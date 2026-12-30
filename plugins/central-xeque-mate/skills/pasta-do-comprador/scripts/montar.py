@@ -38,6 +38,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+import cobranding
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -300,6 +301,12 @@ class Doc:
         c.setFillColor(self.claro)
         c.setFont(self.T, 9)
         c.drawString(M, H - M, f"{d['corretor']} · {d.get('assinatura', '')}".rstrip(" ·"))
+        # co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
+        meu = d.get("logo")
+        junto = ImageReader(cobranding.dupla(meu if meu and os.path.exists(meu) else None, 120, self.fundo.hexval()[2:]))
+        iw, ih = junto.getSize()
+        k = min(26 / ih, 190 / iw)
+        c.drawImage(junto, W - M - iw * k, H - M - 8, iw * k, ih * k, mask="auto")
         qtd = len(d["imoveis"])
         titulo = d.get("titulo") or f"separei {qtd} {'imóvel' if qtd == 1 else 'imóveis'} para você"
         y = self.texto(e(f"{d['comprador']}, {titulo}"), M, H - M - 14, W - 2 * M, 25, white, self.B, 1.18) - 8
@@ -501,6 +508,7 @@ def main(entrada, saida):
     base = os.path.dirname(os.path.abspath(entrada))
     rel = lambda p: os.path.join(base, p) if p else p
     d["ruas"] = rel(d.get("ruas"))
+    d["logo"] = rel(d.get("logo"))
     for i in d.setdefault("imoveis", []):
         i["fotos"] = [rel(f) for f in i.get("fotos", [])]
     zap = re.sub(r"\D", "", str(d.get("whatsapp", "")))

@@ -11,6 +11,7 @@ import json
 import os
 import sys
 from PIL import Image, ImageChops
+import cobranding
 from cenas import ANIMACOES
 from motor import H, S, W, Tela, botao, caber, fonte, paleta
 
@@ -60,12 +61,9 @@ def arte(a, m):
         q.txt(75, meio + (0 if m.get('assinatura') else 14), m['nome'], fonte(m['fonte_titulo'], 42), m['tinta'])
         if m.get('assinatura'):
             q.txt(75, meio + 42, m['assinatura'], fonte(m['fonte_texto'], 28), m['tinta'])
-    if m.get('logo'):
-        lg = Image.open(m['logo']).convert('RGBA')
-        lg = lg.crop(lg.getbbox())
-        k = min(300 * S / lg.width, 90 * S / lg.height)
-        lg = lg.resize((round(lg.width * k), round(lg.height * k)), Image.LANCZOS)
-        q.img.paste(lg, (round((W - 75) * S - lg.width), round(meio * S - lg.height / 2)), lg)
+    # co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
+    lg = cobranding.dupla(m.get('logo'), 80 * S, m['claro'], larg_max=480 * S)
+    q.img.paste(lg, (round((W - 75) * S - lg.width), round(meio * S - lg.height / 2)), lg)
     return q.img.reduce(S)
 
 

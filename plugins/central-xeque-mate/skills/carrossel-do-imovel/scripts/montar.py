@@ -28,6 +28,7 @@ import os
 import sys
 
 import numpy as np
+import cobranding
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, features
 
 # algarismos alinhados (R$ 3.750.000 e não algarismos "antigos"), quando o Pillow tem raqm
@@ -303,27 +304,31 @@ class Pagina:
             lin.putpixel((i, 0), tuple(int(a[k] + (b[k] - a[k]) * t) for k in range(3)))
         self.img.paste(lin.resize((w, h)), (int(x0), int(y0)))
 
-    def logo(self, x, cy, alt=70, ancora="dir", cor=None):
-        alt *= self.u
+    def marca_junta(self, x, cy, alt, ancora="dir", cor=None):
+        """Logo do corretor junto com o da eXp (co-branding). Devolve a imagem e onde colar."""
+        alt = int(alt * self.u)
         cam = self.m.get("logo")
         if cam:
             cam = cam if os.path.isabs(cam) else os.path.join(self.base, cam)
-            lg = Image.open(cam).convert("RGBA")
-            bb = lg.getchannel("A").getbbox()
-            lg = lg.crop(bb) if bb else lg
-            lg = lg.resize((max(1, int(lg.width * alt / lg.height)), int(alt)), Image.LANCZOS)
-            pint = Image.new("RGBA", lg.size, (cor or rgb(self.m["logo_cor"])) + (255,))
-            pint.putalpha(lg.getchannel("A"))
-            lw = lg.width
-            x0 = x - lw if ancora == "dir" else (x - lw / 2 if ancora == "centro" else x)
-            self.img.paste(pint, (int(x0), int(cy - alt / 2)), pint)
-            return lw
-        fo = self.f("fonte_forte", 34)
-        t = self.m.get("logo_texto", "")
-        lw = self.larg(t, fo)
-        x0 = x - lw if ancora == "dir" else (x - lw / 2 if ancora == "centro" else x)
-        self.d.text((x0, cy - fo.size * 0.6), t, font=fo, fill=cor or self.tx)
-        return lw
+        meu = cam or None
+        txt = self.m.get("logo_texto", "")
+        if not meu and txt and txt.strip().lower() != "exp realty":  # marca própria sem arquivo: o texto dela
+            fo = self.f("fonte_forte", 34)
+            meu = Image.new("RGBA", (int(self.larg(txt, fo)) + 4, int(fo.size * 1.3)), (0, 0, 0, 0))
+            ImageDraw.Draw(meu).text((2, 0), txt, font=fo, fill=(0, 0, 0, 255))
+        estimada = alt * 4 if meu else alt * 2
+        x0 = x - estimada if ancora == "dir" else (x - estimada / 2 if ancora == "centro" else x)
+        fundo = cobranding.fundo_de(self.img, (x0, cy - alt / 2, x0 + estimada, cy + alt / 2))
+        claro = sum(fundo) / 3 < 140
+        tinta = (cor or (rgb(self.m["claro_sobre_escuro"]) if claro else rgb(self.m["logo_cor"]))) if meu else None
+        junto = cobranding.dupla(meu, alt, fundo, tinta)
+        x0 = x - junto.width if ancora == "dir" else (x - junto.width / 2 if ancora == "centro" else x)
+        return junto, (int(x0), int(cy - junto.height / 2))
+
+    def logo(self, x, cy, alt=70, ancora="dir", cor=None):
+        junto, onde = self.marca_junta(x, cy, alt, ancora, cor)
+        self.img.paste(junto, onde, junto)
+        return junto.width
 
     def logo_entre_filetes(self, cy, cor_logo=None, cor_fil=None):
         lw = self.logo(self.w / 2, cy, 78, "centro", cor_logo)
@@ -336,7 +341,8 @@ class Pagina:
     def selo(self, txt, cy, italico=False, largura_max=None, logo_dir=False, tam=None):
         fo = self.f("fonte_italico", tam or 46) if italico else self.f("fonte_titulo", tam or 36)
         esp = 0 if italico else 7
-        area_dir = self.w - self.mg - (190 * self.u if logo_dir else 0)
+        reserva = self.marca_junta(self.w - self.mg, cy, 66)[0].width + 24 * self.u if logo_dir else 0
+        area_dir = self.w - self.mg - reserva
         lim = (largura_max or self.w * 0.8)
         if self.larg(txt, fo, esp * self.u) + 72 * self.u > lim:
             fo = self.caber(txt, "fonte_italico" if italico else "fonte_titulo", tam or 46,
