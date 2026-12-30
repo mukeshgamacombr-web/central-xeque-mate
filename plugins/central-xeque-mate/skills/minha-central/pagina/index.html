@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.20">
+<meta name="central-versao" content="3.21">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 13 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,7 @@ h2.s{font-size:22px;margin:36px 0 6px}.s+p{margin-bottom:12px}
 #fios{overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:12px}
 .anx{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}.anx b{overflow-wrap:anywhere}
 .tst{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}.tst p{font-size:15px}
+.lk{color:var(--me);text-decoration:underline;text-underline-offset:3px;font-weight:600;overflow-wrap:anywhere;display:inline-block;padding:6px 0}
 blockquote{margin:12px 0 0;padding:10px 14px;background:var(--bg);border-radius:10px;color:var(--gz);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
 .prev{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px 14px;margin-top:12px}.prev small{color:var(--cz);font-size:13px}.prev p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gz)}
 .linha h4,.rg h4,.c h4,.rg p{overflow-wrap:anywhere}.li a{color:var(--me);font-size:14px;display:table;padding:6px 0}.c>.qd{margin-top:10px}a.b{font:700 15px var(--d)}
@@ -395,6 +396,12 @@ const $=i=>document.getElementById(i);
 const el=(t,o={},...f)=>{const n=document.createElement(t);for(const k in o)k in n?n[k]=o[k]:n.setAttribute(k,o[k]);n.append(...f.filter(x=>x!==false&&x!==0&&x!=null&&x!==''));return n};
 const bt=(x,fn,c='',d=false)=>el('button',{type:'button',className:c,textContent:x,disabled:d,onclick:fn});
 const hora=()=>hm(Date.now());
+// texto da equipe com endereço https clicável; o resto continua texto puro, nunca HTML
+const comElo=t=>{const o=[],s=String(t||'');let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"'`“”‘’]+/gi)){let u=m[0].replace(/[.,;:!?*…]+$/,'');while(/[)\]}]$/.test(u)&&!/[(\[{]/.test(u))u=u.slice(0,-1).replace(/[.,;:!?*…]+$/,'');
+  let h;try{h=new URL(u)}catch(e){continue}if(h.protocol!=='https:'||h.username||h.password||!h.hostname.includes('.'))continue;
+  const c=h.host+(h.pathname+h.search).replace(/\/$/,''),n=h.host==='drive.google.com'?(/^\/drive\/(u\/\d+\/)?folders\//.test(h.pathname)?'Abrir a pasta no Drive':/^\/file\//.test(h.pathname)?'Abrir o arquivo no Drive':''):'';
+  o.push(s.slice(i,m.index),el('a',{className:'lk',href:h.href,target:'_blank',rel:'noopener noreferrer',title:c,textContent:n||(c.length>60?c.slice(0,59)+'…':c)}));i=m.index+u.length}
+  o.push(s.slice(i));return o};
 const elo=(u,x)=>/^https:\/\//.test(u||'')&&el('a',{className:'b g',href:u,target:'_blank',rel:'noopener',textContent:x});
 const n1=(n,um,mais)=>`${n} ${n===1?um:mais}`;
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -690,7 +697,7 @@ function cartaoHoje(x){
   if(!oc&&(tem||muda2&&!s.edt))a.append(bt('Editar',()=>{if(!tem&&!s.edt){if(s.pd==null)s.pd=x.previa||'';muda(x,{edt:1})}const n=[...document.querySelectorAll('textarea')].find(n=>n.id==='t-'+x.id&&n.offsetParent);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},'g'));
   if(!oc)a.append(x.tipo2==='versao'?bt('Agora não',()=>muda(x,{e:'depois',s:''}),'x'):bt('Recusar',()=>recusa(x),'x'));if(!oc&&!x.tipo2)a.append(bt('Amanhã',()=>muda(x,{e:'depois',s:''}),'x am'));
   const u=elo(x.u,'Abrir no Nexus');if(u)a.append(u);
-  return el('div',{className:'c'+(x.v?' comv':''),id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq ctx',textContent:x.p}),x.v&&el('p',{className:'vale'},el('b',{textContent:'Por que vale: '}),x.v[0].toLowerCase()+x.v.slice(1)),x.cita&&el('blockquote',{textContent:x.cita}),x.tipo==='equipe'&&x.previa&&!t2&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t||t2,
+  return el('div',{className:'c'+(x.v?' comv':''),id:'c-'+x.id},el('div',{className:'quem'},cara(dono(x),'mini'),el('span',{textContent:pesC(dono(x))})),el('h4',{textContent:x.t}),x.p&&el('p',{className:'pq ctx',textContent:x.p}),x.v&&el('p',{className:'vale'},el('b',{textContent:'Por que vale: '}),x.v[0].toLowerCase()+x.v.slice(1)),x.cita&&el('blockquote',{},...(x.tipo==='equipe'?comElo(x.cita):[x.cita])),x.tipo==='equipe'&&x.previa&&!t2&&el('p',{className:'pq',textContent:x.previa}),x.itens&&el('details',{className:'itens'},el('summary',{textContent:'Ver quais são'}),el('ul',{},...x.itens.slice(0,40).map(i=>el('li',{textContent:i})),x.itens.length>40&&el('li',{textContent:`E mais ${x.itens.length-40}.`}))),t||t2,
     s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),el('p',{className:'ft',textContent:`${x.para&&x.tipo!=='equipe'&&!ex?`Para: ${fone(x.para)}. `:''}De onde veio: ${x.f.replace(/\.$/,'')}.`}),selo(x),a);
 }
 /* recusar: conclui a tarefa no Nexus (etiqueta gm_nao nos cartões da equipe) e tira o cartão. Fica guardado no banco, para valer em qualquer aparelho. */
@@ -1245,7 +1252,7 @@ function cartaoEntrega(x){
     if(x.ok)a.append(bt(oc?'Entregando...':x.ok,()=>vai1(`Aprovado, pode fazer: ${x.ok}. É sobre a resposta ${x.uid} desta conversa.`,''),'',oc));
     if(baixa)a.append(baixa);if(!oc){if(!x.ok&&!baixa&&!x.pede)a.append(bt('Já vi',()=>fim('')));a.append(bt('Pedir mudança',()=>{for(const n of document.querySelectorAll('video,audio'))n.pause();muda(x,{mu:1,m:ex?'':agoraEm(x.arqs,'h'+x.uid),s:'',er:0});const n=$('t-'+x.id);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},'g'));if(x.ok||baixa||x.pede)a.append(x.ok?bt('Recusar',()=>recusa(x),'x'):bt('Já vi',()=>fim(''),'x'))}
   }
-  return el('div',{className:'c ent',id:'c-'+x.id},el('div',{className:'quem'},cara(x.quem,'mini'),el('span',{textContent:pesC(x.quem)})),el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:x.p}),...(t?[]:ex?[el('blockquote',{textContent:x.cita}),...A]:[...A,el('blockquote',{textContent:x.cita})]),t,s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),a);
+  return el('div',{className:'c ent',id:'c-'+x.id},el('div',{className:'quem'},cara(x.quem,'mini'),el('span',{textContent:pesC(x.quem)})),el('h4',{textContent:x.t}),el('p',{className:'pq',textContent:x.p}),...(t?[]:ex?[el('blockquote',{textContent:x.cita}),...A]:[...A,el('blockquote',{},...comElo(x.cita))]),t,s.s&&el('p',{className:'st'+(s.er?' er':''),id:'s-'+x.id,role:'status',textContent:s.s}),a);
 }
 function simula(q,t,r){if(!ex)return;const e0=ex;setTimeout(()=>{if(ex!==e0)return;SIM.push({id:'s'+Date.now(),para:q,t,r:r||EXE(q),em:Date.now()});novaEntrega()},6000)}
 const AVI=new Set();let espE=0;
@@ -1398,13 +1405,13 @@ function equipeDe(t){ // o trabalho que foi para a equipe, e o que voltou
   if(t.sim)o.push(el('p',{className:'foi',role:'status',textContent:`No exemplo, nada roda. Com os seus dados, ${t.para?pes(t.para):'a equipe'} começaria agora, e a resposta chegaria aqui.`}));
   if(t.er&&!L.length&&t.tq&&t.fid)o.push(el('p',{className:'nota',role:'status',textContent:FTOQ}),el('div',{className:'ac'},bt(`Entregar para ${k==='GM'?'a equipe':pes(k)}`,()=>{t.er='';delega(t,t.x,t.para||'',[])})));
   else if(t.er&&!L.length){o.push(el('p',{className:'st er',role:'status',textContent:t.er}));if(t.fid&&!t.indo)o.push(el('div',{className:'ac'},bt('Tentar de novo',()=>{t.er='';delega(t,t.x,t.para||'',[])}),bt('Copiar para o Claude',async e=>{const b=e.target,m=`Ache a minha Central no Registro, passe a acompanhar os pedidos dela nesta conversa e responda lá este pedido, que não foi entregue (id ${t.fid}): ${limpo(t.x)}`;try{await navigator.clipboard.writeText(m);b.textContent='Copiado. Cole no Claude'}catch(y){t.cop=m;fala()}},'g')),t.cop&&el('textarea',{className:'peca',readOnly:true,value:t.cop}))}
-  for(const m of L){o.push(el('div',{className:'volta'},el('small',{textContent:`Chegou ${quando(m.em)}`}),el('p',{textContent:String(m.texto||'')}),visor((Array.isArray(m.arquivos)?m.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)),'g'+m.id)))}
+  for(const m of L){o.push(el('div',{className:'volta'},el('small',{textContent:`Chegou ${quando(m.em)}`}),el('p',{},...comElo(m.texto)),visor((Array.isArray(m.arquivos)?m.arquivos:[]).filter(a=>a&&/^[\w-]{8,64}$/.test(a.id)),'g'+m.id)))}
   const u=L[L.length-1],ped=u&&typeof u.pede_ok==='string'&&u.pede_ok.trim().slice(0,40);
   if(ped)o.push(t.apr===u.id?el('p',{className:'foi',textContent:'Você aprovou.'}):el('div',{className:'ac'},bt(ped,()=>{t.apr=u.id;salvaG();seguinte(ped,`Aprovado, pode fazer: ${ped}. É sobre a resposta ${u.id} desta conversa.`,t.para)})));
   if(!L.length&&!t.sim&&!(t.er&&!t.env)){const dem=t.env&&Date.now()-t.em>300000;o.push(el('p',{className:'faz',role:'status',textContent:t.indo?'Entregando o pedido...':AND[t.env]&&AND[t.env].etapa?`${corta1(AND[t.env].etapa,120)}. Você pode usar o resto da Central.`:dem?'Trabalho grande leva mais tempo. Você pode usar o resto da Central ou fechar, e a resposta chega aqui e no Hoje.':`${pes(k)} está trabalhando nisso. A resposta chega aqui e no Hoje, e você pode usar o resto da Central.`}))}
   return o;
 }
-const cartaoG=t=>[t.c&&el('p',{className:'diz',textContent:t.c.gm}),t.c&&t.c.quem&&lados(QUEM[t.c.quem]),t.c&&t.c.resposta&&el('p',{className:t.c.quem?'txm':'lead txm',textContent:t.c.resposta}),...(t.c&&t.c.peca?pecaDe(t):[]),...equipeDe(t)].filter(Boolean);
+const cartaoG=t=>[t.c&&el('p',{className:'diz'},...comElo(t.c.gm)),t.c&&t.c.quem&&lados(QUEM[t.c.quem]),t.c&&t.c.resposta&&el('p',{className:t.c.quem?'txm':'lead txm'},...comElo(t.c.resposta)),...(t.c&&t.c.peca?pecaDe(t):[]),...equipeDe(t)].filter(Boolean);
 let marcaG='';
 function fala(){
   botao();const t=H.t,c=t&&t.c,ini=!t;
@@ -1418,7 +1425,7 @@ function fala(){
   $('mou').querySelectorAll('.peca').forEach(ajusta);
   $('mch').replaceChildren(...(H.oc?[]:t?(c&&c.ajustes||[]):SUGM()).map(x=>bt(x,()=>conversa(x),'g')),...(t&&!H.oc?[bt('Nova conversa',()=>{hn++;H={};fala();$('mti').focus({preventScroll:true});scrollTo({top:0})},'x')]:[]));
   const an=t?TU.filter(y=>y.cv===t.cv&&y!==t&&y.i<t.i):[];$('man').hidden=!an.length||!!H.oc;
-  $('man').replaceChildren(el('summary',{textContent:'Ver a conversa até aqui'}),...an.map(a=>el('div',{},el('p',{},el('b',{textContent:'Você: '}),limpo(a.x)),a.c&&el('p',{},el('b',{textContent:'GM: '}),a.c.gm),a.c&&a.c.resposta&&el('p',{},a.c.quem&&el('b',{textContent:a.c.quem+': '}),a.c.resposta),a.c&&a.c.peca&&el('p',{textContent:a.c.peca}),...respostas(a.env).map(r=>el('p',{},el('b',{textContent:pes(a.para||'GM')+': '}),String(r.texto||''))))));
+  $('man').replaceChildren(el('summary',{textContent:'Ver a conversa até aqui'}),...an.map(a=>el('div',{},el('p',{},el('b',{textContent:'Você: '}),limpo(a.x)),a.c&&el('p',{},el('b',{textContent:'GM: '}),...comElo(a.c.gm)),a.c&&a.c.resposta&&el('p',{},a.c.quem&&el('b',{textContent:a.c.quem+': '}),...comElo(a.c.resposta)),a.c&&a.c.peca&&el('p',{textContent:a.c.peca}),...respostas(a.env).map(r=>el('p',{},el('b',{textContent:pes(a.para||'GM')+': '}),...comElo(r.texto))))));
   const L=H.oc?[]:pedidos().filter(p=>!t||p.id!==t.env);
   const GV=H.oc||!t||!t.env?[]:entregas().filter(x=>x.env===t.env&&x.pede&&!ACAB.includes(est(x).e)); // só na conversa daquele pedido
   $('mro').replaceChildren(...(CST?[el('p',{className:'st er',role:'status',style:'margin:0 0 18px',textContent:CST})]:[]),...GV.map(x=>el('div',{className:'ac',style:'margin:0 0 22px'},bt(x.pede==='video'?`Mandar o vídeo para ${pes(x.quem)}`:`Gravar a voz para ${pes(x.quem)}`,()=>{est(x).gr=1;salva();$('avE').hidden=true;vai('hoje');hoje();if(fLig()){if(!doDia().some(y=>y.id===x.id)){LOTE.unshift(x.id);hoje()}const n=[...$('fdr').children].find(y=>y.dataset.id===x.id);if(n){n.scrollTop=0;$('fdr').scrollTop=n.offsetTop;fBarra()}}else decide(x.id)}))),...(L.length?[el('p',{className:'nota',textContent:'Seus pedidos à equipe'}),el('ul',{},...L.map(p=>el('li',{},el('button',{type:'button',className:'pd'+(p.novo?' nv':''),onclick:()=>abre(p.id)},cara(P[p.para]?p.para:'GM','pq2'),el('span',{},el('b',{textContent:p.t}),el('small',{textContent:p.st})))))),el('div',{className:'ac'},bt('Ver todos em Trabalhos',()=>{vai('trab');scrollTo(0,0)},'x'))]:[]));
