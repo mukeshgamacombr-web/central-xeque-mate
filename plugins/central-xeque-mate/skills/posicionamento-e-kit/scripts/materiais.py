@@ -292,7 +292,7 @@ class Materiais:
         return [A(f"inset:0;background:{self.escuro}")
                 + A(f"left:90px;top:110px;color:{self.claro};font:700 30px Man;letter-spacing:6px", "PARA OS VIZINHOS")
                 + A(f"left:84px;top:220px;width:1080px;color:{branco};font:400 180px/.98 {self.F};letter-spacing:-3px",
-                    f'Acabei de anunciar um imóvel <i style="color:{self.claro}">aqui no bairro.</i>')
+                    f'{self.frase("vizinhos_titulo", "Acabei de anunciar um imóvel")} <i style="color:{self.claro}">{self.frase("vizinhos_destaque", "aqui no bairro.")}</i>')
                 + A(f"left:90px;top:1010px;width:980px;color:{branco};font:400 44px/1.45 Man",
                     "Quer saber por quanto dá para vender o seu hoje? Eu faço um estudo de mercado com imóveis parecidos e te explico. Me chama no WhatsApp e eu começo o estudo do seu imóvel.")
                 + A("left:90px;bottom:90px;width:300px;height:300px;background:#FFFFFF;border-radius:20px")

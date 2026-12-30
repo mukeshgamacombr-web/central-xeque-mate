@@ -1,6 +1,6 @@
 ---
 name: prospeccao-em-circulo
-description: "Depois de vender ou anunciar um imóvel, acha no EEmóvel quem mora em volta, monta a lista para ligar, o roteiro, a conversa com porteiro e zelador, a carta, o folheto e a placa com QR. Use em \"prospecção em círculo\", \"vendi um imóvel\", \"acabei de anunciar\", \"falar com os vizinhos\", \"quem mora em volta\" ou /prospeccao-em-circulo."
+description: "Depois de vender ou anunciar um imóvel, acha no EEmóvel quem mora em volta, monta a lista, a mensagem de WhatsApp, a conversa com porteiro e zelador, a carta, o folheto e a placa com QR. Use em \"prospecção em círculo\", \"vendi um imóvel\", \"acabei de anunciar\", \"falar com os vizinhos\", \"quem mora em volta\" ou /prospeccao-em-circulo."
 ---
 
 # prospeccao-em-circulo (Rede Xeque-Mate)
