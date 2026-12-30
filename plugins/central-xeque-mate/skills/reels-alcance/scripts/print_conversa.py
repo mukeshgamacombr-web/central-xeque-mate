@@ -17,13 +17,16 @@ W, H = 1080, 1920
 out, dados = sys.argv[1], json.loads(sys.argv[2])
 img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
 fm = ImageFont.truetype(SANS, 34); fh = ImageFont.truetype(SANS, 22); fc = ImageFont.truetype(SANSB, 34)
-CW = 820; x0 = (W - CW) // 2; y = int(dados.get('y', 980))
+CW = 720; x0 = (W - CW) // 2; y = int(dados.get('y', 980))
 # cartão do print
 linhas = []
 for m in dados['msgs']:
     ls = textwrap.wrap(m['texto'], 26) or ['']
     linhas.append((m, ls))
 alt = 90 + sum(30 + 44 * len(ls) + 30 for _, ls in linhas) + 20
+if alt > 1440 - 500:
+    sys.exit('conversa longa demais para a safe zone: encurtar as mensagens')
+y = max(500, min(y, 1440 - alt))  # o print inteiro fica acima da legenda do Instagram
 card = Image.new('RGBA', (CW, alt), (236, 229, 221, 255)); cd = ImageDraw.Draw(card)
 cd.rectangle((0, 0, CW, 80), fill=(32, 44, 51, 255))
 cd.ellipse((24, 16, 72, 64), fill=(160, 170, 175, 255))
@@ -45,7 +48,7 @@ img = Image.alpha_composite(sh, img); img.paste(card, (x0, y), mask); d = ImageD
 
 
 def linha(t, fonte, tam, yv, contorno=0):
-    while tam > 20 and d.textlength(t, font=ImageFont.truetype(fonte, tam)) > 980:
+    while tam > 20 and d.textlength(t, font=ImageFont.truetype(fonte, tam)) > 940:
         tam -= 2
     f = ImageFont.truetype(fonte, tam); x = (W - d.textlength(t, font=f)) / 2
     d.text((x, yv), t, font=f, fill='white', stroke_width=contorno, stroke_fill='black')
@@ -54,5 +57,5 @@ def linha(t, fonte, tam, yv, contorno=0):
 for i, t in enumerate(dados.get('topo') or []):
     linha(t, SANSB, 60, 330 + i * 76, contorno=4)
 if dados.get('creci'):
-    linha(dados['creci'], SANS, 26, 1590, contorno=2)
+    linha(dados['creci'], SANS, 26, 1380, contorno=2)
 img.save(out); print(out)
