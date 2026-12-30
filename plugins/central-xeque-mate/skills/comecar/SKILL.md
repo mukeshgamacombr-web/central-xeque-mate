@@ -57,6 +57,7 @@ O que é obrigatório e o que é opcional:
 | 2 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
 | 3 | Ligar as contas no plugin: Rede Xeque-Mate, Google Drive, Agenda, Sheets, Docs, Nexus, Xeque-Mate CRM | obrigatório | skills da Rede, pasta, visitas, clientes e imóveis |
 | 3 | No mesmo passo: My eXp e Meta Ads | opcional, recomendado | a linha na eXp e os anúncios |
+| 3 | No mesmo passo: Canva | opcional | editar os seus materiais impressos |
 | 4 | Sempre permitir | obrigatório | a ronda não para pedindo licença |
 
 Gmail não entra.
@@ -92,7 +93,7 @@ Casos:
 - **Voltou numa conversa nova ("continuar instalação"):** confere tudo de novo e retoma do primeiro passo que falta. Não precisa guardar o passo: o que está ligado já diz.
 
 ## 4. Quando o corretor quer pular
-- **Meta Ads (opcional):** "pular", "depois" ou "não uso" pula na hora e segue.
+- **Meta Ads e Canva (opcionais):** "pular", "depois" ou "não uso" pula na hora e segue.
 - **Obrigatório, porque quer ("depois eu ligo", "pula"):** não pula. Responde: "Esse é obrigatório. Sem ele o cérebro não funciona. Vamos fazer juntos agora?" e repete o passo, mais curto.
 - **Obrigatório, travou de verdade:** depois de 2 tentativas sem dar certo, oferece: "Não deu desta vez. Quer pular e resolver depois? A entrevista vai esperar por ele." Só pula se o corretor disser sim. No fim, a entrevista não libera.
 

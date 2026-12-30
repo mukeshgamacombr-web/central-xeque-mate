@@ -17,6 +17,7 @@ Os nomes das ferramentas mudam de conector para conector. Use a que fizer a leit
 | Xeque-Mate CRM | `whatsapp_status` (estado da conexão, cota do dia, última mensagem recebida). Nunca envia | responde com WhatsApp conectado e versão 1.11 ou mais (abaixo de 1.11 = falta: atualizar o app). Na versão 1.9, o `whatsapp_status` traz a linha "Placar: ligado desde DD/MM", que diz desde quando o placar conta. Número desconectado = "precisa entrar de novo". "Nenhum computador está ligado a este e-mail" = pedir para abrir o app (1.11 ou mais) e entrar com o mesmo e-mail. "Xeque-Mate CRM está offline" = app fechado no computador: pedir para abrir o app e conferir de novo; NÃO conta como falha da instalação. Alerta de recebimento parado = avisar e pedir para reabrir o app. "Sincronizando histórico do celular: N%" = ligado; avisar que a sincronização roda sozinha e precisa terminar antes da leitura do jeito de escrever (deixar o app aberto) |
 | Google Agenda | listar as agendas (ex.: `list_calendars`) | responde |
 | My eXp (opcional) | `whoami` | responde com o nome dele |
+| Canva (opcional) | listar os kits de marca (ex.: `list-brand-kits`) | responde sem erro, mesmo com a lista vazia |
 | Meta Ads (opcional) | listar contas de anúncio (ex.: `ads_get_ad_accounts`) | responde com pelo menos 1 conta |
 
 **Transcrição de áudio:** testar 1 áudio (`transcribe_audios`). Se não funcionar, avisar em uma linha e pedir na entrevista 2 áudios recentes. Não trava a instalação.
@@ -72,6 +73,9 @@ Uma linha. Copie e ajuste só o estado.
 
 **Meta Ads (opcional, recomendado)**
 `➖ Meta Ads: não ligado. Sem ele não tem gestor de tráfego nem campanha. Vale ligar antes do primeiro imóvel captado.`
+
+**Canva (opcional)**
+`➖ Canva: não ligado. Você recebe os materiais prontos para a gráfica. Para editar os materiais, ligue o Canva.`
 
 **Qualquer item fora do ar**
 `⚠️ [Item]: o conector não respondeu agora. Tente de novo em alguns minutos. Se continuar, avise a Rede.`

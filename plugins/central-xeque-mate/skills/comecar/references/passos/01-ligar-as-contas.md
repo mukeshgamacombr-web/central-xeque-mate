@@ -16,6 +16,7 @@ Uma mensagem só, inteira. O "ok" vem no fim. Quem já está ligado sai da lista
   • Nexus: entre com a sua conta do Nexus.
   • My eXp: entre com a sua conta da eXp.
   • Meta Ads (para anúncios, opcional): entre com o Facebook da sua página. Marque a página e a conta de anúncio.
+  • Canva (opcional): entre com a sua conta para editar seus materiais impressos, como cartão e placa.
   • Xeque-Mate CRM: o mesmo e-mail do My eXp. O app precisa estar aberto no computador.
   Se pedirem código, digite na tela deles, nunca aqui.
   Quando aparecer Conectado em todos, me responda ok.

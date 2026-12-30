@@ -1,6 +1,79 @@
-{"nome":"Marina Exemplo","telefone":"(16) 99000-0000","creci":"000000-F","empresa":"eXp Realty","email":"marina@exemplo.com.br",
- "instagram":"@marina.exemplo","regiao":"Zona Sul de Ribeirão Preto",
- "frase":"Ajudo você a vender seu apartamento na Zona Sul sabendo o que está acontecendo, toda semana.",
- "marca":{"escuro":"#0C0F24","destaque":"#506CAA"},
- "apresentacao":[{"titulo":"O que eu faço","itens":["Estudo de mercado com imóveis parecidos","Fotos, anúncio e portais","Relatório toda semana"]},
-                 {"titulo":"Onde eu trabalho","itens":["Jardim Sul e bairros vizinhos"]}]}
+{
+ "nome": "Marina Exemplo",
+ "telefone": "(16) 99000-0000",
+ "creci": "000000-F",
+ "empresa": "eXp Realty",
+ "email": "marina@exemplo.com.br",
+ "instagram": "@marina.exemplo",
+ "regiao": "Zona Sul de Ribeirão Preto",
+ "frase": "Ajudo você a vender seu apartamento na Zona Sul sabendo o que está acontecendo, toda semana.",
+ "marca": {
+  "escuro": "#0C0F24",
+  "destaque": "#506CAA"
+ },
+ "apresentacao": [
+  {
+   "titulo": "O que eu faço",
+   "itens": [
+    "Estudo de mercado com imóveis parecidos",
+    "Fotos, anúncio e portais",
+    "Relatório toda semana"
+   ]
+  },
+  {
+   "titulo": "Onde eu trabalho",
+   "itens": [
+    "Jardim Sul e bairros vizinhos"
+   ]
+  }
+ ],
+ "primeiro_nome": "Marina",
+ "titulo": "Corretora de Imóveis",
+ "cidade": "Ribeirão Preto",
+ "bairros": "Zona Sul",
+ "territorio_curto": "Zona Sul",
+ "foto": "foto.jpg",
+ "materiais": [
+  "cartao",
+  "placa",
+  "placa-foto",
+  "faixa-vendido",
+  "pasta",
+  "chaveiro",
+  "um-ano",
+  "aniversario",
+  "fim-de-ano",
+  "folheto-vizinhanca",
+  "folheto-imovel"
+ ],
+ "imovel": {
+  "local": "Jardim Exemplo · Cidade Exemplo-SP",
+  "titulo": "Casa à venda com quintal grande, a 30 minutos do centro.",
+  "dados": [
+   [
+    "220 m²",
+    "construídos"
+   ],
+   [
+    "4 quartos",
+    "2 suítes"
+   ],
+   [
+    "4 vagas",
+    "cobertas"
+   ],
+   [
+    "2.500 m²",
+    "de terreno"
+   ]
+  ],
+  "preco": "R$ 2.000.000",
+  "observacao": "Aceita financiamento. Energia solar e poço.",
+  "fotos": [
+   "fachada.jpg",
+   "suite.jpg",
+   "varanda.jpg"
+  ],
+  "link": ""
+ }
+}

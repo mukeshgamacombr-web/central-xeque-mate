@@ -88,3 +88,17 @@ Porquê: sem ele eu não monto seus anúncios.
 - Mensagem: "Marque a sua página e a sua conta de anúncio."
 
 Login venceu: "Clique em Meta Ads. Depois em Vincular. Use o mesmo Facebook."
+
+## Canva (opcional)
+Porquê: para editar os materiais impressos.
+
+- Mensagem: "Com o Canva ligado, você edita seus materiais impressos, como cartão e placa. É opcional: sem ele, você recebe tudo pronto para a gráfica. Quer ligar agora? Responda ok, ou pular."
+- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
+- Mensagem: "No campo URL do servidor, cole: https://mcp.canva.com/mcp" Imagem: `img/conector-url.jpg`
+- Mensagem: "Clique em Continuar."
+- Mensagem: "No campo Nome, escreva exatamente: Canva" Imagem: `img/conector-nome.jpg`
+- Mensagem: "Clique em Adicionar. Depois em Vincular." Imagem: `img/conector-vincular.jpg`
+- Mensagem: "Entre com a sua conta do Canva."
+
+Login venceu: "Clique em Canva. Depois em Vincular. Use a mesma conta."
