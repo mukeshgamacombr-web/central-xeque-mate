@@ -8,6 +8,7 @@
     "Nexus": { "type": "http", "url": "https://prodgtrxoxbsczmqstmz.supabase.co/functions/v1/nexus-mcp" },
     "My eXp": { "type": "http", "url": "https://expmcp.exprealty.com/functions/v1/mcp" },
     "Meta Ads": { "type": "http", "url": "https://mcp.facebook.com/ads" },
+    "Canva": { "type": "http", "url": "https://mcp.canva.com/mcp" },
     "Xeque-Mate CRM": { "type": "http", "url": "https://zapcrm-relay.zapcrm.workers.dev/mcp" }
   }
 }

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Kit de entrada do corretor. Uso: python3 kit.py kit.json pasta_de_saida
 
-Gera placa, cartão (frente e verso), foto de perfil, capa, assinatura e apresentação
-de uma página, na marca do corretor. O texto que entra é o texto que sai.
+Gera foto de perfil, capa, assinatura e apresentação de uma página, na marca do corretor. O texto que entra é o texto que sai.
 Obrigatórios: nome, telefone (com DDD) e creci. "empresa" é "eXp Realty" se não vier.
 """
 import json
@@ -116,41 +115,6 @@ class Kit:
         img = Image.new("RGB", (w, h), cor)
         return img, ImageDraw.Draw(img)
 
-    def placa(self):
-        img, dr = self.nova(3200, 2400, self.escuro)
-        self.escrever(dr, 200, 130, "VENDE", 520, self.claro, 2800, max_linhas=1)
-        self.escrever(dr, 200, 850, self.d["telefone"], 330, self.claro, 2800, max_linhas=1)
-        # faixa na cor da marca: é o que faz a placa ser reconhecida de longe
-        dr.rectangle((0, 1500, 3200, 2400), fill=self.destaque)
-        sobre = max((self.claro, self.escuro), key=lambda c: contraste(c, self.destaque))
-        usado = self.marca(img, 3000, 1950, 280, self.destaque, "logo_claro" if sobre == self.claro else "logo")
-        largura = 2800 - usado - 120
-        self.escrever(dr, 200, 1700, self.d["nome"], 210, sobre, largura, max_linhas=1)
-        self.escrever(dr, 200, 2050, self.registro, 120, sobre, largura, False, 1)
-        self.salvar(img, "placa-80x60.png", 102)
-
-    def cartao(self):
-        img, dr = self.nova(1122, 697, self.escuro)  # 9 x 5 cm + 3 mm de sangria, 300 dpi
-        logo = self.d.get("logo_claro")
-        if logo and os.path.exists(logo):
-            junto = cobranding.dupla(logo, 150, self.escuro, larg_max=900)
-            img.paste(junto, ((1122 - junto.width) // 2, (697 - junto.height) // 2), junto)
-        else:
-            self.marca(img, 1032, 590, 90, self.escuro)
-            tam = 80
-            while dr.textlength(self.d["nome"], font=self.fonte(tam)) > 920 and tam > 30:
-                tam -= 4
-            dr.text((561, 348), self.d["nome"], font=self.fonte(tam), fill=self.claro, anchor="mm")
-        self.salvar(img, "cartao-frente.png", 300)
-        img, dr = self.nova(1122, 697, self.fundo)
-        dr.rectangle((0, 0, 40, 697), fill=self.destaque)
-        y = self.escrever(dr, 100, 90, self.d["nome"], 72, self.texto, 920)
-        y = self.escrever(dr, 100, y + 8, self.d.get("frase", ""), 36, self.destaque, 920, False, 2)
-        for t in [self.d["telefone"], self.d.get("email"), self.d.get("instagram"), self.registro]:
-            y = self.escrever(dr, 100, max(y + 6, 340) if t == self.d["telefone"] else y + 6, t, 40, self.texto, 920, False, 1)
-        self.marca(img, 1062, 100, 64, self.fundo)
-        self.salvar(img, "cartao-verso.png", 300)
-
     def perfil(self):
         img, dr = self.nova(1080, 1080, self.escuro)
         foto = self.d.get("foto")
@@ -214,7 +178,7 @@ def main():
         sys.exit(erro)
     os.makedirs(sys.argv[2], exist_ok=True)
     k = Kit(d, sys.argv[2])
-    for peca in d.get("pecas", ["placa", "cartao", "perfil", "capa", "assinatura", "apresentacao"]):
+    for peca in d.get("pecas", ["perfil", "capa", "assinatura", "apresentacao"]):
         getattr(k, peca)()
 
 

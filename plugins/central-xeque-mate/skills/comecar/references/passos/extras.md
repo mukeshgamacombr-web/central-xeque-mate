@@ -20,6 +20,7 @@ Oi, [nome]! Sua Central Xeque-Mate está pronta para instalar.
    • Nexus: a sua conta do Nexus.
    • My eXp: a sua conta da eXp.
    • Meta Ads (opcional): o Facebook da sua página.
+   • Canva (opcional): entre com a sua conta para editar seus materiais impressos, como cartão e placa.
    • Xeque-Mate CRM: o mesmo e-mail do My eXp.
 Depois do último passo, o próprio Claude te guia.
 9. Abra uma conversa dentro do Projeto, escolha o modelo Sonnet e digite: começar.

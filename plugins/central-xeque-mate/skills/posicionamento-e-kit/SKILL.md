@@ -1,6 +1,6 @@
 ---
 name: posicionamento-e-kit
-description: "Escreve o posicionamento do corretor (nicho, promessa, bios, frase de apresentação) e monta o kit na marca dele: placa, cartão, perfil, capa, assinatura e apresentação de uma página. Use em \"arrumar meu perfil\", \"bio\", \"cartão de visita\", \"placa\", \"meu kit\" ou /posicionamento-e-kit."
+description: "Escreve o posicionamento do corretor (nicho, promessa, bios, frase de apresentação) e monta o kit na marca dele, com arquivo de gráfica: cartão de visita, placa, folhetos, pasta, chaveiro, cartões de datas, perfil, capa, assinatura e apresentação. Use em \"arrumar meu perfil\", \"bio\", \"cartão de visita\", \"placa\", \"folheto\", \"material impresso\", \"meu kit\" ou /posicionamento-e-kit."
 ---
 
 # posicionamento-e-kit (Rede Xeque-Mate)
