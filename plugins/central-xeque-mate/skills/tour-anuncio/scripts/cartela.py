@@ -24,6 +24,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQUI = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(AQUI, '..', 'fontes')
 W, H = 1080, 1920
+# Safe zone dos Reels: nada de texto fora daqui (o Instagram cobre o topo, o canto direito e a parte de baixo)
+TOPO, FUNDO, LADO, DIREITA = 280, 1250, 70, 880   # DIREITA vale de y=750 para baixo, onde ficam os botões
 
 out, modelo, dados = sys.argv[1], sys.argv[2], json.loads(sys.argv[3] if len(sys.argv) > 3 else '{}')
 marca = dados.get('marca') or {}
@@ -88,7 +90,7 @@ def larg(t, f, track, dd=d):
     return sum(dd.textlength(c, font=f) for c in t) + track * (len(t) - 1) if track else dd.textlength(t, font=f)
 
 
-def caber(t, fonte, tam, maxw=980, track=0):
+def caber(t, fonte, tam, maxw=W - 2 * LADO, track=0):
     while tam > 20 and larg(t, abrir(fonte, tam), track) > maxw:
         tam -= 2
     return tam
@@ -97,7 +99,9 @@ def caber(t, fonte, tam, maxw=980, track=0):
 def linha(t, fonte, tam, y, track=0, fill='white', dd=d, contorno=0):
     if not t:
         return
-    tam = caber(t, fonte, tam, track=track)
+    y = max(TOPO, min(y, FUNDO - tam))
+    maxw = 2 * (DIREITA - W // 2) if y + tam > 750 else W - 2 * LADO
+    tam = caber(t, fonte, tam, maxw, track)
     f = abrir(fonte, tam)
     x = (W - larg(t, f, track, dd)) / 2
     if contorno:
@@ -139,7 +143,7 @@ elif modelo == 'meme':
     topo = [t for t in (g('topo') or []) if t]
     if topo:
         f = abrir(SANSB, 44)
-        tams = [caber(t, SANSB, 44, maxw=900) for t in topo]
+        tams = [caber(t, SANSB, 44, maxw=870) for t in topo]
         w = max(sd.textlength(t, font=abrir(SANSB, s)) for t, s in zip(topo, tams)) + 70
         h = 40 + 60 * len(topo)
         sd.rounded_rectangle(((W - w) / 2, 300, (W + w) / 2, 300 + h), radius=18, fill=(255, 255, 255, 245))
@@ -153,6 +157,7 @@ elif modelo == 'texto':
     ls = [t for t in (g('linhas') or []) if t]
     fonte = {'serif': SER, 'sans': SANS, 'meme': SANSB}.get(g('fonte') or 'serif', SER)
     tam = int(g('tam') or 44); y0 = int(g('y') or 760); passo = int(tam * 1.25)
+    y0 = max(TOPO, min(y0, FUNDO - passo * len(ls)))  # o bloco inteiro fica na safe zone
     if g('faixa') or (CLARO and g('fonte') != 'meme'):  # a letra 'meme' já tem contorno preto
         faixa(y0 + passo * len(ls) // 2, max(120, passo * len(ls)), 85)
     for i, t in enumerate(ls):
@@ -162,8 +167,8 @@ elif modelo == 'texto':
             linha(t, fonte, tam, y0 + i * passo)
 
 if g('creci'):
-    faixa(1605, 60, 70)
-    linha(g('creci'), SANS, 26, 1590, track=1)
+    faixa(FUNDO - 45, 60, 70)
+    linha(g('creci'), SANS, 26, FUNDO - 60, track=1)
 
 a = img.split()[3]
 sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
