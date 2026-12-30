@@ -10,6 +10,7 @@ import os
 import re
 import sys
 
+import cobranding
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 FONTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fontes")
@@ -99,6 +100,13 @@ class Kit:
             return None
         return ImageOps.contain(ImageOps.exif_transpose(Image.open(p)).convert("RGBA"), caixa)
 
+    def marca(self, img, direita, meio, alt, fundo, chave="logo"):
+        """Logo do corretor junto com o da eXp (co-branding), alinhado pela direita."""
+        caminho = self.d.get(chave)
+        junto = cobranding.dupla(caminho if caminho and os.path.exists(caminho) else None, alt, fundo, larg_max=img.width * 0.45)
+        img.paste(junto, (int(direita - junto.width), int(meio - junto.height / 2)), junto)
+        return junto.width
+
     def salvar(self, img, nome, dpi=None):
         caminho = os.path.join(self.saida, nome)
         img.save(caminho, **({"dpi": (dpi, dpi)} if dpi else {}))
@@ -115,21 +123,20 @@ class Kit:
         # faixa na cor da marca: é o que faz a placa ser reconhecida de longe
         dr.rectangle((0, 1500, 3200, 2400), fill=self.destaque)
         sobre = max((self.claro, self.escuro), key=lambda c: contraste(c, self.destaque))
-        logo = self.imagem("logo_claro" if sobre == self.claro else "logo", (900, 500))
-        largura = 2800
-        if logo:
-            img.paste(logo, (3000 - logo.width, 1950 - logo.height // 2), logo)
-            largura -= logo.width + 120
+        usado = self.marca(img, 3000, 1950, 280, self.destaque, "logo_claro" if sobre == self.claro else "logo")
+        largura = 2800 - usado - 120
         self.escrever(dr, 200, 1700, self.d["nome"], 210, sobre, largura, max_linhas=1)
         self.escrever(dr, 200, 2050, self.registro, 120, sobre, largura, False, 1)
         self.salvar(img, "placa-80x60.png", 102)
 
     def cartao(self):
         img, dr = self.nova(1122, 697, self.escuro)  # 9 x 5 cm + 3 mm de sangria, 300 dpi
-        logo = self.imagem("logo_claro", (600, 260))
-        if logo:
-            img.paste(logo, ((1122 - logo.width) // 2, (697 - logo.height) // 2), logo)
+        logo = self.d.get("logo_claro")
+        if logo and os.path.exists(logo):
+            junto = cobranding.dupla(logo, 150, self.escuro, larg_max=900)
+            img.paste(junto, ((1122 - junto.width) // 2, (697 - junto.height) // 2), junto)
         else:
+            self.marca(img, 1032, 590, 90, self.escuro)
             tam = 80
             while dr.textlength(self.d["nome"], font=self.fonte(tam)) > 920 and tam > 30:
                 tam -= 4
@@ -141,6 +148,7 @@ class Kit:
         y = self.escrever(dr, 100, y + 8, self.d.get("frase", ""), 36, self.destaque, 920, False, 2)
         for t in [self.d["telefone"], self.d.get("email"), self.d.get("instagram"), self.registro]:
             y = self.escrever(dr, 100, max(y + 6, 340) if t == self.d["telefone"] else y + 6, t, 40, self.texto, 920, False, 1)
+        self.marca(img, 1062, 100, 64, self.fundo)
         self.salvar(img, "cartao-verso.png", 300)
 
     def perfil(self):
@@ -160,6 +168,7 @@ class Kit:
     def capa(self):
         img, dr = self.nova(1640, 624, self.escuro)
         dr.rectangle((0, 604, 1640, 624), fill=self.destaque)
+        self.marca(img, 1560, 530, 70, self.escuro, "logo_claro")
         y = self.escrever(dr, 120, 150, self.d.get("frase", self.d["nome"]), 74, self.claro, 1400)
         self.escrever(dr, 120, y + 30, f"{self.d['nome']} · {self.d.get('regiao', '')}", 36, self.claro, 1400, False, 1)
         self.salvar(img, "capa.png")
@@ -170,6 +179,7 @@ class Kit:
         y = self.escrever(dr, 34, 24, self.d["nome"], 34, self.texto, 540, True, 1)
         for t in [self.d.get("frase"), self.d["telefone"], self.registro]:
             y = self.escrever(dr, 34, y + 2, t, 20, self.texto, 540, False, 1)
+        self.marca(img, 582, 165, 36, self.fundo)
         self.salvar(img, "assinatura.png")
 
     def apresentacao(self):
@@ -189,6 +199,7 @@ class Kit:
         if y > 1620:
             sys.exit("apresentação: texto demais para uma página, encurte os blocos")
         self.escrever(dr, 90, 1650, f"{self.d['telefone']} · {self.d.get('instagram', '')} · {self.registro}", 30, self.texto, 1060, False, 1)
+        self.marca(img, 1150, 490, 80, self.escuro, "logo_claro")
         self.salvar(img, "apresentacao-a4.png", 150)
         img.save(os.path.join(self.saida, "apresentacao-a4.pdf"), resolution=150)
 

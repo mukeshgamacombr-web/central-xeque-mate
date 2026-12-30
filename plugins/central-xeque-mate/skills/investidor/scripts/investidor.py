@@ -178,7 +178,10 @@ def pagina(c, cab, linhas, notas, avisos, extra, base):
         return f"<div class=rola><table><tr>{''.join(f'<th>{e(x)}</th>' for x in cab)}</tr>{corpo}</table></div>"
     lista = lambda itens: "<ul>" + "".join(f"<li>{e(i)}</li>" for i in itens) + "</ul>"
     foto = f'<img class=foto src="{embutir(m["foto"], base)}" alt="">' if m.get("foto") else ""
-    logo = f'<img class=logo src="{embutir(m["logo"], base)}" alt="">' if m.get("logo") else ""
+    # co-branding: o logo do corretor sai junto com o da eXp; sem o dele, só o da eXp
+    meu = f'<img class=logo src="{embutir(m["logo"], base)}" alt="">' if m.get("logo") else ""
+    exp = embutir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "exp-logo.png"), base)
+    logo = f'<span class=marcas>{meu}<img class=logo src="{exp}" alt="eXp Realty" style="filter:brightness(0)"></span>'
     nome = m.get("nome") or c.get("corretor", "")
     linha_nome = " · ".join(e(x) for x in (nome, m.get("empresa", "eXp Realty") if nome else "") if x)  # sem CRECI: regra 22
     contato = " · ".join(e(x) for x in (m.get("telefone"), m.get("email"), m.get("instagram")) if x)
@@ -194,7 +197,7 @@ header{{background:{escuro};color:#fff;padding:20px;border-radius:10px;-webkit-p
 .aviso{{background:#FFF4D6;color:#4A3500;border-radius:10px;padding:12px 16px;margin:14px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}.aviso ul{{margin:4px 0 0;padding-left:18px}}
 .rola{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;margin:14px 0;font-variant-numeric:tabular-nums}}
 td,th{{border-bottom:1px solid #ddd;padding:7px;text-align:right}}td:first-child,th:first-child{{text-align:left}}th{{border-bottom:2px solid {destaque}}}
-footer{{display:flex;gap:14px;align-items:center;border-top:2px solid {destaque};margin-top:22px;padding-top:14px}}.foto{{width:64px;height:64px;border-radius:50%;object-fit:cover}}.logo{{height:34px;margin-left:auto}}
+footer{{display:flex;gap:14px;align-items:center;border-top:2px solid {destaque};margin-top:22px;padding-top:14px}}.foto{{width:64px;height:64px;border-radius:50%;object-fit:cover}}.marcas{{margin-left:auto;display:flex;gap:14px;align-items:center}}.logo{{height:34px;max-width:150px;object-fit:contain}}
 small{{color:#555;display:block;margin-top:12px}}</style></head>
 <body><header><h1>{e(c['titulo'])}</h1>{e(c.get('data',''))}</header>
 {aviso}{frase}{tabela(cab, linhas)}{lista(notas)}{muda}<h2>De onde vêm os números</h2>{lista(c.get('fontes', []))}

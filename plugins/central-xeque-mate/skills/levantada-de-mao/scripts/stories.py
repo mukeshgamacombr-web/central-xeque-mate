@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """3 stories 1080x1920 da levantada de mão. Uso: stories.py plano.json saida/"""
 import json, sys, os
+import cobranding
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 1080, 1920
@@ -56,24 +57,36 @@ def main():
     if len(ims) != 3:
         sys.exit("O plano precisa de 3 imóveis.")
     p = lambda i: os.path.join(base, ims[i]["foto"])
+    meu = os.path.join(base, m["logo"]) if m.get("logo") else None
+
+    def marca(t, y):
+        """Só quando o corretor pede ("com_logo"): o logo dele junto com o da eXp."""
+        if not m.get("com_logo"):
+            return
+        fundo = cobranding.fundo_de(t, (84, y, 400, y + 64))
+        junto = cobranding.dupla(meu, 64, fundo, larg_max=600)
+        t.paste(junto, (84, y), junto)
 
     # 1. pergunta
     t = capa(p(0), escuro); d = ImageDraw.Draw(t)
     y = 1560 - altura(d, plano["pergunta"], 96)
     d.rectangle((84, y - 46, 244, y - 34), fill=destaque)
     bloco(d, plano["pergunta"], y, 96, claro)
+    marca(t, 270)
     t.save(os.path.join(saida, "story-1.png"))
 
     # 2. as 3 opções (zona segura: 250 em cima, 340 embaixo)
     t = Image.new("RGB", (W, H), escuro); d = ImageDraw.Draw(t)
     y = bloco(d, plano["titulo"], 230, 62, claro) + 30
+    alt = 260 if m.get("com_logo") else 290   # com logo a foto encolhe para ele caber
     for i, im in enumerate(ims):
-        t.paste(foto(p(i), 912, 290), (84, y))
-        yy = bloco(d, im["preco"], y + 306, 58, claro)
+        t.paste(foto(p(i), 912, alt), (84, y))
+        yy = bloco(d, im["preco"], y + alt + 16, 58, claro)
         yy = bloco(d, im["linha"], yy - 4, 36, claro, bold=False)
         d.rectangle((84, yy + 10, 164, yy + 16), fill=destaque)
         y = yy + 40
-    if y > 1700:
+    marca(t, 1650)
+    if y > (1650 if m.get("com_logo") else 1700):
         sys.exit("Os 3 imóveis não couberam: encurte o título e as linhas.")
     t.save(os.path.join(saida, "story-2.png"))
 
@@ -87,6 +100,7 @@ def main():
         sys.exit("Botão comprido demais.")
     d.rounded_rectangle((84, y, 84 + larg, y + 126), radius=63, fill=destaque)
     d.text((144, y + 30), plano["botao"], font=f, fill=claro)
+    marca(t, 270)
     t.save(os.path.join(saida, "story-3.png"))
     print("3 stories em", saida)
 

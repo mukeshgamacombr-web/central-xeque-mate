@@ -14,6 +14,7 @@ R = json.load(open(f'{D}/regua.json'))
 P = json.load(open(f'{D}/plano.json'))
 T = P.get('textos', {})
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cobranding
 import conferir_estudo
 CONF = conferir_estudo.rodar(D)
 if CONF['modo'] in ('reprovado', 'sem_base'):
@@ -111,7 +112,12 @@ def img(p): return 'file://' + (p if p.startswith('/') else f'{D}/{p}')
 
 SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # pasta da skill
 FONTS = P.get('fontes_dir') or next((p for p in [f'{SK}/assets/fonts', f'{D}/node_modules/@fontsource'] if os.path.isdir(p)), f'{SK}/assets/fonts')
-P.setdefault('fotos', {}).setdefault('logo', f'{SK}/scripts/exp-logo.png')
+P.setdefault('fotos', {})['logo'] = f'{SK}/scripts/exp-logo.png'   # o da eXp sai sempre
+# co-branding: com "fotos.logo_corretor" (o logo do marca.md), ele sai junto com o da eXp
+MEU = P['fotos'].get('logo_corretor')
+if MEU:
+    cobranding.dupla(MEU if MEU.startswith('/') else f'{D}/{MEU}', 200, (12, 15, 36)).save(f'{D}/logo-duplo.png')
+    P['fotos']['logo'] = f'{D}/logo-duplo.png'
 CSS = ''.join(f"@font-face{{font-family:{f.capitalize()};font-weight:{w};src:url(file://{FONTS}/{f}/files/{f}-latin-{w}-normal.woff2)}}"
               for f, ws in [('manrope', (400, 700, 800)), ('roboto', (400, 500, 700))] for w in ws) + """
 @page{size:1920px 1080px;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{background:#0C0F24}
@@ -128,7 +134,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:#8A8898;text-und
 .bar{display:flex;gap:40px;align-items:center;border:1px solid #686672;border-radius:16px;padding:28px 40px}.bar.ac{background:#506CAA;border-color:#506CAA}.bar .lbl{width:300px;flex:none}.bar p{flex:1;font-size:30px;color:#fff}
 .tb{display:flex;flex-direction:column}.tr{display:grid;gap:16px;padding:12px 16px;border-bottom:1px solid #686672;align-items:center}.tr p{font-size:28px}
 .tr.th{border-bottom:2px solid #686672;padding:10px 16px;align-items:end}.tr.th p{font-size:24px;font-weight:700;color:#D3DAE9}.tr.hl{background:#506CAA;border-bottom:none}.tr.hl p{color:#fff}.tr.sm p{font-size:26px}
-.r{text-align:right}.logo{position:absolute;right:128px;top:44px;width:132px;height:68px;object-fit:contain}
+.r{text-align:right}.logo{position:absolute;right:128px;top:44px;height:68px;max-width:420px;object-fit:contain}
 .foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;gap:40px;font-size:24px;color:#D3DAE9}.blue .foot{color:#fff}
 .note{position:absolute;left:128px;bottom:112px;width:1664px;font-size:24px;line-height:1.4}.spacer{flex:1}"""
 
@@ -154,7 +160,7 @@ CSS += '.s.tight{gap:28px}.kc{padding:28px;gap:12px}.kc .big{font-size:52px}.kc 
 CAPA = P['fotos'].get('capa')   # a reunião costuma ser antes da captação: sem foto, a capa ocupa a largura toda
 CW = 960 if CAPA else 1560
 PAGES.append(((f'<img src="{img(CAPA)}" style="position:absolute;left:1152px;top:0;width:768px;height:1080px;object-fit:cover">' if CAPA else '') +
- f'''<img src="{img(P['fotos']['logo'])}" style="position:absolute;left:128px;top:72px;width:154px;height:80px;object-fit:contain"><div class="spacer"></div>
+ f'''<img src="{img(P['fotos']['logo'])}" style="position:absolute;left:128px;top:72px;height:80px;max-width:520px;object-fit:contain"><div class="spacer"></div>
 <p class="eb" style="width:{CW}px">Plano de venda · {P['data']}</p><h1 style="width:{CW}px">{P['proprietario']}, este é o plano para vender {O_SEU} {I['tipo']} {I['onde']}.</h1>
 <div style="width:160px;height:6px;background:#506CAA"></div><div style="display:flex;flex-direction:column;gap:8px;width:{CW}px">
 <p style="font-size:30px;font-weight:700;color:#fff">{I['titulo']}</p><p class="mut">{I['linha']}</p></div>''',

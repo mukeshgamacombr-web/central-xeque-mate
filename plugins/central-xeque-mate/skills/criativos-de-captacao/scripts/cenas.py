@@ -5,6 +5,7 @@ Regra: preço, dias e nome de prédio aqui são exemplo, e a tela diz "exemplo",
 import math
 import random
 from PIL import Image, ImageFilter
+import cobranding
 from motor import (W, H, S, Tela, botao, caber, entre, fonte, largura, lim, mix, predios, quebrar, sai, trecho, vai)
 
 
@@ -214,11 +215,9 @@ class Final:
     def __init__(self, m, d, ini):
         self.m, self.d, self.ini = m, d, ini
         self.foto = self.logo = None
-        if m.get('logo'):
-            lg = Image.open(m['logo']).convert('RGBA')
-            lg = lg.crop(lg.getbbox())
-            k = min(300 * S / lg.width, 110 * S / lg.height)
-            self.logo = lg.resize((round(lg.width * k), round(lg.height * k)), Image.LANCZOS)
+        # sem logo, salvo pedido do corretor ("com_logo"); com pedido, o dele junto com o da eXp
+        if m.get('com_logo'):
+            self.logo = cobranding.dupla(m.get('logo'), 90 * S, m['claro'], larg_max=520 * S)
         if m.get('foto'):
             from PIL import ImageOps
             im = ImageOps.fit(ImageOps.exif_transpose(Image.open(m['foto'])).convert('RGB'), (190 * S, 240 * S), centering=(.5, .3))
