@@ -55,7 +55,20 @@ if SO_FAIXA and P['preco'].get('lancamento'):
 if not SO_FAIXA and not P['preco'].get('lancamento'): sys.exit('ERRO: preco.lancamento faltando no plano.json.')
 LANC = sum(faixa) / 2 if SO_FAIXA else P['preco']['lancamento']   # no modo faixa é só a base do custo de esperar, nunca aparece como preço sugerido
 FECH = LANC * (1 - DESC)
-CM = P['preco'].get('custo_mensal', 0)          # condomínio + IPTU conhecidos, por mês
+# custo mensal do imóvel: "condominio_mensal" e "iptu_mensal" separados; o campo antigo "custo_mensal" (soma) ainda vale.
+# O plano só diz que contou o que entrou na conta; o que falta aparece como "falta confirmar".
+_co, _ip = P['preco'].get('condominio_mensal'), P['preco'].get('iptu_mensal')
+if _co is None and _ip is None:
+    _cm = P['preco'].get('custo_mensal') or 0
+    _sem_iptu = 'IPTU' in (T.get('confirmar_curto') or '') + (T.get('a_confirmar') or '')
+    CUSTOS = [('Condomínio e IPTU', None)] if not _cm else [('Condomínio', _cm), ('IPTU', None)] if _sem_iptu else [('Condomínio e IPTU', _cm)]
+else:
+    CUSTOS = [('Condomínio', _co), ('IPTU', _ip)]
+CM = sum(v or 0 for _, v in CUSTOS)
+CUSTOS = [(k, v) for k, v in CUSTOS if v != 0]      # zero = o imóvel não tem esse custo
+_min = lambda k: k if k == 'IPTU' else k[0].lower() + k[1:]
+CONTADOS = ' e '.join(_min(k) for k, v in CUSTOS if v)
+FALTAM = ' e '.join(_min(k) for k, v in CUSTOS if v is None)
 liq = FECH * (1 - COM); rend = liq * TAXA_LIQ; rend12 = rend + CM * 12; rendm = rend12 / 12
 empate = (liq + rend + CM * 12) / (1 - COM)
 alto = [c for c in viz if c.get('padrao') == 'alto']
@@ -152,6 +165,7 @@ def page(body, foot=RODAPE, cls='', logo=True): PAGES.append((body, foot, cls, l
 def hd(eb, h, sm=False): return f'<div class="hd"><p class="eb">{eb}</p><h2 class="{"sm" if sm else ""}">{h}</h2></div>'
 def bar(lbl, txt, ac=False): return f'<div class="bar{" ac" if ac else ""}"><p class="lbl">{lbl}</p><p>{txt}</p></div>'
 def ul(items, fs=28): return f'<ul style="font-size:{fs}px">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+def conta(l): return '<div class="tb">' + ''.join(f'<div class="tr" style="grid-template-columns:1.2fr 1fr"><p>{k}</p><p class="r"><b>{v}</b></p></div>' for k, v in l) + '</div>'
 def kpi(lbl, val, sub, ac=False): return f'<div class="c{" ac" if ac else ""}" style="padding:36px"><p class="lbl">{lbl}</p><p class="big">{val}</p><p style="font-size:26px">{sub}</p></div>'
 def card3(lbl, h, body, ac=False): return f'<div class="c{" ac" if ac else ""}"><p class="lbl">{lbl}</p><h3>{h}</h3>{body}</div>'
 
@@ -224,10 +238,21 @@ pred = R.get('mesmo_predio') or []
 if pred:
     vids = set(T['predio_destaque']) if 'predio_destaque' in T else {c['id'] for c in viz}; OBS = T.get('predio_obs', {})
     def obs(c): return OBS.get(c['id']) or ('' if not isinstance(c.get('dias'), (int, float)) else 'Parado' if c['dias'] > 180 else 'Anúncio novo' if c['dias'] <= 7 else '')
-    gp = 'grid-template-columns:28fr 5fr 11fr 8fr 9fr 21fr' + (';padding:6px 16px' if len(pred) > 7 else '')
-    rows = ''.join(f'<div class="tr sm{" hl" if c["id"] in vids else ""}" style="{gp}"><p>{a(c, c["ocup"][:1].upper() + c["ocup"][1:])}</p><p class="r">{c["m2"]}</p><p class="r">{mil(c["pr"])}</p><p class="r">{n0(ppm(c))}</p><p class="r">{no_ar(c)}</p><p>{obs(c)}</p></div>' for c in pred)
-    page(hd('Resposta 2 · Por quanto vender · o mesmo prédio', T['predio_titulo'], True) + f'<div class="tb"><div class="tr th" style="{gp}"><p>Como está (clique para abrir)</p><p class="r">m²</p><p class="r">Preço</p><p class="r">R$/m²</p><p class="r">No ar há</p><p>Observação</p></div>{rows}</div>' +
-         (bar('O que isso diz', T['predio_diz']) if T.get('predio_diz') else ''), VR)
+    TEM_OBS = any(obs(c) for c in pred)
+    gp = 'grid-template-columns:28fr 5fr 11fr 8fr 9fr' + (' 21fr' if TEM_OBS else '') + (';padding:6px 16px' if len(pred) > 7 else '')
+    rows = ''.join(f'<div class="tr sm{" hl" if c["id"] in vids else ""}" style="{gp}"><p>{a(c, c["ocup"][:1].upper() + c["ocup"][1:])}</p><p class="r">{c["m2"]}</p><p class="r">{mil(c["pr"])}</p><p class="r">{n0(ppm(c))}</p><p class="r">{no_ar(c)}</p>{f"<p>{obs(c)}</p>" if TEM_OBS else ""}</div>' for c in pred)
+    def ficha_predio(c):
+        l = [('Como está', c['ocup'][:1].upper() + c['ocup'][1:]), ('Metragem', f"{c['m2']:g} m²")] + ([('Vagas', c['vagas'])] if isinstance(c.get('vagas'), (int, float)) else []) + \
+            [('Preço pedido', rs(c['pr'])), ('Preço por m²', rs(ppm(c))), ('No ar há', no_ar(c))] + ([('Observação', obs(c))] if obs(c) else [])
+        um = len(pred) == 1
+        ft = f'<img src="{img(c["foto"])}" style="width:100%;height:{430 if um else 165}px;object-fit:cover;border-radius:16px">' if conferir_estudo.tem_foto(c, D) else ''
+        dados = conta(l) + (f'<p>{a(c, "Abrir o anúncio")}</p>' if c.get('href') else '')
+        if um: return f'<div style="display:grid;grid-template-columns:{"1fr 1.25fr" if ft else "1fr"};gap:44px">{ft}<div style="display:flex;flex-direction:column;gap:20px">{dados}</div></div>'
+        return f'<div style="display:flex;flex-direction:column;gap:12px">{ft}{dados.replace('class="tr" style="', 'class="tr sm" style="padding:5px 0;') if ft else dados}</div>'
+    diz = bar('O que isso diz', T['predio_diz']) if T.get('predio_diz') else ''
+    if len(pred) <= 2:   # tabela de 1 ou 2 linhas deixava a página vazia
+        page(hd('Resposta 2 · Por quanto vender · o mesmo prédio', T['predio_titulo'], True) + (ficha_predio(pred[0]) if len(pred) == 1 else '<div class="g2" style="gap:44px">' + ''.join(map(ficha_predio, pred)) + '</div>') + diz.replace('class="bar', 'class="bar sl'), VR, 'tight')
+    else: page(hd('Resposta 2 · Por quanto vender · o mesmo prédio', T['predio_titulo'], True) + f'<div class="tb"><div class="tr th" style="{gp}"><p>Como está (clique para abrir)</p><p class="r">m²</p><p class="r">Preço</p><p class="r">R$/m²</p><p class="r">No ar há</p>{"<p>Observação</p>" if TEM_OBS else ""}</div>{rows}</div>' + diz, VR)
 
 rr = ''; ins = False
 fn = R['funil']; fn['regua'] = n_regua
@@ -275,10 +300,11 @@ def cartao(i, c):
     return (f'<div style="display:flex;flex-direction:column;gap:4px;min-width:0">{foto}'
             f'<p style="font-size:24px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{nome}</p>'
             f'<p style="font-size:24px">{mil(c["pr"])} · {c["m2"]:g} m²</p><p style="font-size:24px">{link}</p></div>')
-for j in range(0, len(todas), 10):
-    parte = todas[j:j + 10]
-    mais = len(todas) > 10
-    page(hd('Resposta 2 · Por quanto vender · os parecidos em foto', 'Toque na foto para abrir o anúncio.' + (f' ({j // 10 + 1} de {(len(todas) + 9) // 10})' if mais else ''), True) +
+_pg = math.ceil(len(todas) / 10); POR = math.ceil(len(todas) / _pg)   # divide por igual, para não sobrar 1 foto sozinha
+for j in range(0, len(todas), POR):
+    parte = todas[j:j + POR]
+    mais = _pg > 1
+    page(hd('Resposta 2 · Por quanto vender · os parecidos em foto', 'Toque na foto para abrir o anúncio.' + (f' ({j // POR + 1} de {_pg})' if mais else ''), True) +
          '<div class="g5" style="row-gap:28px">' + ''.join(cartao(*x) for x in parte) + '</div>' ,
          VR + (f' · os números de 1 a {n_regua} são os da tabela do preço' if j == 0 else ''), 'tight')
 
@@ -318,7 +344,7 @@ page(hd('Resposta 2 · Por quanto vender · a decisão', RS_['titulo'] if RS_ el
      (f"Em azul, a faixa dos {n_regua} parecidos:" if not CORES.get("escuro") else f"A barra mostra a faixa dos {n_regua} parecidos:") + f" {mil(faixa[0])} a {mil(faixa[1])}" + ("" if BRUTO else f", em {AREA} m²") + (" · preços pedidos, não é avaliação" if SO_FAIXA else " · estimativa"), 'tight')
 
 # ---- quanto tempo e quanto custa esperar (ritmo e fila da região)
-custo_txt = (f'Em um ano, são <b>{mil(rend12)}</b>. Para valer a pena esperar, ele teria que vender por <b>{mil(empate)}</b> daqui a um ano.')
+custo_txt = (f'Em um ano, são <b>{mil(rend12)}</b>. Para valer a pena esperar, você teria que vender por <b>{mil(empate)}</b> daqui a um ano.')
 fila_html = ''
 if RIT:
     av = RIT.get('a_venda') or len(viz)
@@ -337,11 +363,13 @@ if RIT:
                      f'<p style="font-size:32px;color:#fff;font-weight:700">Tem {av} parecidos à venda. Sai {vm_t}.</p>'
                      f'<div style="display:flex;flex-wrap:wrap;gap:12px">{sq}</div>'
                      + ('' if SO_FAIXA else f'<p>No preço sugerido, o seu fica em {pos}º lugar entre os {av + 1} pelo preço do m². Quem está na frente da fila vende primeiro.</p>') + '</div>')
+conta_html = ('<div class="c" style="gap:14px"><p class="lbl">De onde vem a conta</p>' + conta([('O que o dinheiro renderia', f'{rs(rend / 12)} por mês')] + [(k, f'{rs(v)} por mês' if v else 'falta confirmar') for k, v in CUSTOS] +
+              [(f'Total, sem {FALTAM}' if FALTAM else 'Total', f'{rs(rendm)} por mês')]) + '</div>')
 rit_txt = f"Na sua região, um imóvel como o seu leva cerca de {RIT['dias_medios']} dias para vender." if RIT else ''
 page(hd('Resposta 2 · Por quanto vender · o tempo', f'Cada mês sem vender custa cerca de {mil(rendm)}.') +
      f'<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:24px"><div class="c ac" style="gap:14px"><p class="lbl">Custo de esperar</p><p class="big">{mil(rendm)} por mês</p>'
-     f'<p>É o que o dinheiro da venda renderia aplicado{", mais condomínio e IPTU" if CM else ""}{", contando o meio da faixa" if SO_FAIXA else ""}. {custo_txt}</p>{f"<p>{rit_txt}</p>" if rit_txt else ""}</div>{fila_html or bar("Ritmo", "O ritmo da região ainda não foi estimado.")}</div>',
-     f"Selic {pct(SELIC)}, {pct(TAXA_LIQ)} líquido · comissão {COM_TXT} · {T.get('confirmar_curto') or (f'condomínio {rs(CM)}/mês' if CM else 'condomínio e IPTU a confirmar')} · estimativa, não recomendação de investimento", 'tight')
+     f'<p>É o que o dinheiro da venda renderia aplicado{", mais " + " e ".join(f"o {x}" for x in CONTADOS.split(" e ")) if CM else ""}{", contando o meio da faixa" if SO_FAIXA else ""}. {custo_txt}</p>{f"<p>{rit_txt}</p>" if rit_txt else ""}</div>{fila_html or conta_html}</div>',
+     f"Selic {pct(SELIC)}, {pct(TAXA_LIQ)} líquido · comissão {COM_TXT} · {(T.get('confirmar_curto') or ' · '.join(x for x in [f'{CONTADOS} {rs(CM)}/mês' if CM else '', f'{FALTAM} a confirmar' if FALTAM else ''] if x)).rstrip('. ')} · estimativa, não recomendação de investimento", 'tight')
 
 # ============================== 3 · PRESENÇA (2 páginas) ==============================
 ap = T['apresentacao']
@@ -430,18 +458,21 @@ FL = T.get('funil', ['anúncios na busca', 'abertos um a um', 'parecidos nas fot
 fv = [fn['cartoes'], fn['abertos'], fn['candidatos_fotos'], fn['mobiliados_confirmados'], fn['recentes'], fn['regua']]
 fh = ''.join(f'<div class="c sm{" ac" if j == 5 else ""}"><p class="big" style="font-size:52px">{v}</p><p style="font-size:24px">{t}</p></div>' for j, (v, t) in enumerate(zip(fv, FL)))
 G = R['geral']; grupos = [(k, G[k]) for k in T['bairro_grupos']] if T.get('bairro_grupos') else [(k, v) for k, v in G.items() if isinstance(v, dict) and k != 'todos'][:2]
-bt = ' · '.join(f'{T.get("bairro_nomes", {}).get(k, k)}: R$ {n0(v["med"])}/m² ({v["n"]} anúncios)' for k, v in grupos)
+bt = ' · '.join(f'{T.get("bairro_nomes", {}).get(k, k)}: R$ {n0(v["med"])}/m² ({v["n"]} {"anúncio" if v["n"] == 1 else "anúncios"})' for k, v in grupos)
 par = R.get('referencias_paradas', [])
 pt = ' · '.join(a(x, f'{x["local"]}, {mil(x["pr"])}') for x in par[:7])
+velhos = ('<h3 style="font-size:28px">Anunciados há mais de 6 meses</h3><p style="font-size:22px">Nenhum entrou como referência neste estudo.</p>' if not par else
+          f'<h3 style="font-size:28px">1 anunciado há mais de 6 meses</h3><p style="font-size:22px">Não vendeu no preço pedido, então fica só como referência: {pt}.</p>' if len(par) == 1 else
+          f'<h3 style="font-size:28px">{len(par)} anunciados há mais de 6 meses</h3><p style="font-size:22px">Não venderam no preço pedido, então ficam só como referência: {pt}.</p>')
 metodo = 'os parecidos mais próximos que achei, com as fotos vistas uma a uma; ' + ('como são poucos, usei todos.' if SO_FAIXA else 'a metade de menor preço por m² fica, porque é com ela que o comprador compara.')
 page(hd('Anexo · como escolhi os parecidos', f'De {fn["cartoes"]} anúncios, ' + (f'usei {n_regua} para chegar à faixa.' if SO_FAIXA else f'{n_regua} disputam o comprador com o seu.'), True) + f'''<div class="g6">{fh}</div>
 <p style="font-size:24px"><b>O método:</b> {metodo} <b>O bairro</b>, só para situar: {bt}.</p>
-<div class="g2"><div class="c" style="padding:28px;gap:10px"><h3 style="font-size:28px">{len(par)} anunciados há mais de 6 meses</h3><p style="font-size:22px">Não venderam no preço pedido, então ficam só como referência: {pt}.</p></div>
+<div class="g2"><div class="c" style="padding:28px;gap:10px">{velhos}</div>
 <div class="c" style="padding:28px;gap:10px"><h3 style="font-size:28px">Os que ficaram de fora</h3><p style="font-size:24px">{T['fora']}</p></div></div>''', EST)
 
 fl = lambda k, v: f'<div class="tr sm" style="grid-template-columns:230px 1fr;padding:7px 0;align-items:start"><p style="font-size:23px"><b>{k}</b></p><p style="font-size:23px">{v}</p></div>'
 tx = '; '.join(f"{x['nome'].split(',')[0]} {pct(x['taxa'])} (renda {rs(x['renda'])})" for x in TAXAS)
-fA = [('Famílias', f"{M['fonte_domicilios']}: {n0(DOM)} domicílios ocupados, cada um contado como uma família, e {n0(M['moradores'])} moradores em {M['municipio']}."),
+fA = [('Famílias', f"{M['fonte_domicilios'].split(' · ')[0]}: {n0(DOM)} domicílios ocupados, cada um contado como uma família, e {n0(M['moradores'])} moradores em {M['municipio']}."),
       ('Quem pode comprar', f'{pct(CAP, 1)} das famílias têm renda de {rs(REF["renda"])} ou mais: renda da família no Brasil, PNAD 2025 (IBGE), conservadora para cidades de renda maior. {pct(JOR[0], 0)} a {pct(JOR[1], 0)} delas comprando em 12 meses: premissa do estudo.'),
       ('Conta do banco', f"Preço de exemplo de {mil(EXEMPLO)}, 20% de entrada, SAC em 35 anos, parcela até 30% da renda. Taxas + TR: {tx}. Fontes: {P['juros']['fonte_taxas']}.")] + \
      ([('Sem banco', M['sem_banco_detalhe'])] if M.get('sem_banco_detalhe') else [])
