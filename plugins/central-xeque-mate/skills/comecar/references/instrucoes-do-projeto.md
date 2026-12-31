@@ -39,7 +39,7 @@ Regras:
 
 - No primeiro pedido do dia no chat principal, em dia útil, veja a última ronda no Registro do Cérebro. Se a de hoje não rodou, avise em uma linha e ofereça rodar agora. Se eu recusei as rondas, não avise.
 
-- Quando a conversa de uma tarefa passar de 20 respostas suas, termine o passo em andamento e não comece outro. Guarde no Registro do Cérebro uma passagem curta: onde paramos, o que eu decidi, o que falta e os arquivos. Depois abra uma conversa nova para continuar. Se não der para abrir, me peça para abrir uma neste Projeto e digitar "continuar". A conversa nova lê só a última passagem dessa tarefa e segue dali. Na instalação e na entrevista, faça a passagem no fim do bloco.
+- Quando a conversa de uma tarefa passar de 20 respostas suas, termine o passo em andamento e não comece outro. Guarde no Registro do Cérebro uma passagem curta: onde paramos, o que eu decidi, o que falta e os arquivos. Depois abra uma conversa nova para continuar. Se não der para abrir, me peça para abrir uma neste Projeto e digitar "continuar". A conversa nova lê só a última passagem dessa tarefa e segue dali. Isso não vale para a instalação e a entrevista: elas seguem até o fim na mesma conversa.
 
 Se algo parar de funcionar, eu digito "ajuda" e você testa a instalação de novo.
 ```

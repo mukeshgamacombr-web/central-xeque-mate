@@ -1,6 +1,6 @@
 ---
 name: entrevista
-description: "Entrevista de começo da Central Xeque-Mate: monta os 6 arquivos que as outras skills leem (ficha, marca, território, oferta, modelos e voz), tira o jeito de escrever das conversas do Xeque-Mate CRM e define o modo de trabalho. Use em \"entrevista\", \"minha marca\", \"minha voz\", \"onde eu parei\" ou /entrevista. Roda depois da comecar."
+description: "Entrevista de começo da Central Xeque-Mate: monta os 6 arquivos que as outras skills leem (ficha, marca, território, oferta, modelos e voz), tira o jeito de escrever das conversas do Xeque-Mate CRM e liga os funis e as rondas. Use em \"entrevista\", \"minha marca\", \"minha voz\", \"onde eu parei\" ou /entrevista. Roda depois da comecar."
 ---
 
 # entrevista (Rede Xeque-Mate)

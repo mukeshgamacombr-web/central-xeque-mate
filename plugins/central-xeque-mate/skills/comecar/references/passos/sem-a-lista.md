@@ -1,10 +1,11 @@
 # Plano B: o plugin não mostra a lista de conectores
+Nunca mande link que abre a janela de conectores (não funciona). O caminho é sempre a barra do lado esquerdo. Não achou Conectores ali dentro: peça um print e guie pelo que aparece.
 Só use se o passo de ligar as contas não funcionar mesmo depois de atualizar o plugin. Aqui cada linha "Mensagem" do mesmo item vai junta, numa mensagem só, numerada.
 
 ## Conector da Rede (obrigatório)
 Porquê: é dele que vêm as funções da Rede, sempre atualizadas.
 
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
 - Mensagem: "No campo URL do servidor, cole: https://conector-rede.zapcrm.workers.dev/mcp" Imagem: `img/conector-url.jpg`
 - Mensagem: "Clique em Continuar."
@@ -19,7 +20,7 @@ E-mail não aceito: "Use o e-mail que está no seu My eXp. Se for esse mesmo, fa
 ## Google Drive (obrigatório)
 Porquê: é onde fica a pasta com tudo que eu fizer para você.
 
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Na caixa Procurar, escreva Google Drive. Clique em Google Drive." Imagem: `img/drive-procurar.jpg`
 - Mensagem: "Clique em Vincular. Em algumas telas o botão diz Conectar." Imagem: `img/conector-vincular.jpg`
 - Mensagem: "Escolha a sua conta Google. É nela que vou guardar tudo." Imagem: `img/google-conta.jpg`
@@ -32,7 +33,7 @@ Login venceu: "Clique em Google Drive. Depois em Vincular. Use a mesma conta Goo
 ## Google Agenda (obrigatório)
 Porquê: é ali que entram as visitas e as reuniões.
 
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Na caixa Procurar, escreva Google Calendar. Clique em Google Calendar."
 - Mensagem: "Clique em Vincular. Em algumas telas o botão diz Conectar." Imagem: `img/conector-vincular.jpg`
 - Mensagem: "Escolha a mesma conta Google do Drive."
@@ -45,7 +46,7 @@ Login venceu: "Clique em Google Agenda. Depois em Vincular."
 ## Nexus (obrigatório)
 Porquê: é lá que moram seus clientes e seus imóveis.
 
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
 - Mensagem: "No campo URL do servidor, cole: https://prodgtrxoxbsczmqstmz.supabase.co/functions/v1/nexus-mcp" Imagem: `img/conector-url.jpg`
 - Mensagem: "Clique em Continuar."
@@ -65,7 +66,7 @@ Nome errado (ex.: "Nexus CRM"): "Vamos arrumar o nome. Apague essa ligação e a
 Porquê: é por ele que eu leio o seu WhatsApp.
 
 - Mensagem: "Abra o app do Xeque-Mate CRM no computador e deixe aberto."
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
 - Mensagem: "No campo URL do servidor, cole: https://zapcrm-relay.zapcrm.workers.dev/mcp" Imagem: `img/conector-url.jpg`
 - Mensagem: "Clique em Continuar."
@@ -77,7 +78,7 @@ Porquê: é por ele que eu leio o seu WhatsApp.
 Porquê: sem ele eu não monto seus anúncios.
 
 - Mensagem: "Este é opcional. Ele serve para os seus anúncios. Quer ligar agora? Responda ok, ou pular."
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
 - Mensagem: "No campo URL do servidor, cole: https://mcp.facebook.com/ads" Imagem: `img/conector-url.jpg`
 - Mensagem: "Clique em Continuar."
@@ -93,7 +94,7 @@ Login venceu: "Clique em Meta Ads. Depois em Vincular. Use o mesmo Facebook."
 Porquê: para editar os materiais impressos.
 
 - Mensagem: "Com o Canva ligado, você edita seus materiais impressos, como cartão e placa. É opcional: sem ele, você recebe tudo pronto para a gráfica. Quer ligar agora? Responda ok, ou pular."
-- Mensagem: "Clique neste link: https://claude.ai/customize/connectors"
+- Mensagem: "Na barra do lado esquerdo, clique em Plugins. Depois clique em Conectores."
 - Mensagem: "Clique em Adicionar. Depois em Adicionar conector personalizado." Imagem: `img/conector-adicionar.jpg`
 - Mensagem: "No campo URL do servidor, cole: https://mcp.canva.com/mcp" Imagem: `img/conector-url.jpg`
 - Mensagem: "Clique em Continuar."
