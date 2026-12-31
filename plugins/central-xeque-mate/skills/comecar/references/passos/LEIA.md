@@ -2,24 +2,24 @@
 
 Leia só o arquivo do passo da vez.
 
-| Passo | Arquivo |
+| Etapa | Arquivo |
 |---|---|
+| Primeira mensagem | `00-abertura.md` |
 | 1. Claude no Chrome | `02-chrome.md` |
 | 2. Xeque-Mate CRM | `03-xeque-mate-crm.md` |
 | 3. Ligar as contas | `01-ligar-as-contas.md` |
-| 4. Sempre permitir | `04-sempre-permitir.md` |
+| 4. Permissões | `04-sempre-permitir.md` |
 | 5. Instruções do Projeto | `05-instrucoes-do-projeto.md` |
+| 6 a 12. Entrevista e rondas | skill `entrevista`, `roteiro-das-etapas.md` |
+| 13 a 15. Ligar a Central | `../etapas-13-a-15.md` |
 | Plugin sem a lista de conectores | `sem-a-lista.md` |
 | Passo 0, modelo, ligar nesta conversa, avisos, plano grátis | `extras.md` |
 
 ## Como mandar
-- Cada "Mensagem" é UMA mensagem, com todos os cliques dela numerados. Espere o "ok" só no fim dela.
-- O pedido ("me responda ok") é sempre a última linha, em negrito. Depois dele não vem nada, e ele não aparece no meio do texto.
-- Nunca peça "ok" a cada clique. Nunca mande mensagem só para dizer que não dá para testar alguma coisa.
-- O que já está ligado sai da mensagem, sem perguntar.
-- O título é o do passo: "Passo 1 de 5: Chrome".
-- Linha "Imagem:" → a imagem vai JUNTO, na mesma resposta: copie o arquivo de `img/` para a pasta de saída e apresente o arquivo ANTES de escrever o texto do passo. Passo com imagem e sem imagem está errado. Só se a ferramenta de arquivo falhar, diga onde o botão fica. Nunca diga "veja a imagem" sem ela.
-- Sem linha "Imagem:", não invente imagem.
+- Cada bloco `~~~` é UMA mensagem, como está escrita. Uma ação de resposta por mensagem, sempre a última linha, em negrito.
+- Plugins se abre SÓ pela barra do lado esquerdo do Claude. Nunca mande link que abre a janela de conectores: não funciona.
+- O que já está ligado sai da lista, sem perguntar.
+- A imagem vai JUNTO, na mesma resposta: copie o arquivo de `img/` para a pasta de saída e apresente o arquivo ANTES do texto. Só se a ferramenta de arquivo falhar, diga onde o botão fica.
 - A conferência (`../checagens.md`) roda depois do "ok" do passo.
 - Use só os links destes arquivos.
 - Em `extras.md`, cada bloco é uma mensagem. O Passo 0 é o texto do WhatsApp, vai inteiro.

@@ -8,7 +8,7 @@ description: "Instalação guiada da Central Xeque-Mate, um passo por vez: confe
 **Na jornada:** Base · passo 1 de 2 (a instalação, antes de tudo) · **Quem faz:** GM
 **A ronda sugere quando:** não sugere: é a instalação. O corretor chama ("começar", "ajuda"); "ligar as rondas" também é aqui.
 
-É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A skill manda o passo inteiro numa mensagem, com os cliques numerados, o corretor faz e responde "ok" no fim. Depois de cada passo ela confere e só então passa para o próximo. Cada passo tem o seu arquivo em `references/passos/`, com a mensagem pronta e a imagem. Leia só o do passo da vez. Escreva para quem nunca usou o Claude: como para uma criança de 7 anos. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
+É a instalação do cérebro, feita ao vivo no chat. Depois da beta, o corretor instala SOZINHO: a skill guia o máximo possível. Cada travada vira causa em uma frase + o passo exato, com o nome do botão como aparece na tela; pede print quando não entende o que ele vê; "fale com a equipe da Rede" só depois de 2 tentativas guiadas. A instalação e a entrevista são 15 etapas, numeradas "Etapa X de 15": Parte 1, instalar (1 a 5, aqui); Parte 2, a entrevista (6 a 11, skill `entrevista`); Parte 3, ligar a Central (12 é da `entrevista`; 13 a 15, aqui). Depois de cada passo a skill confere e só então passa para o próximo. As mensagens estão prontas em `references/passos/` (1 a 5) e `references/etapas-13-a-15.md`, e vão como estão escritas. Leia só o do passo da vez. Escreva para quem nunca usou o Claude: como para uma criança de 7 anos. Não tem vídeo. A mesma skill é a ajuda: quando algo para, o corretor digita "ajuda" e ela guia só o que quebrou.
 
 Esta skill roda inteira daqui: o passo a passo vem dentro do pacote. Ela não depende do Conector da Rede, porque é ela que ensina a ligar ele. Nunca chame `buscar_skill` para rodar a `comecar`.
 
@@ -24,7 +24,7 @@ Todo texto que o corretor lê segue `references/como-falar-com-o-corretor.md`: f
 Nunca faz:
 - pedir senha ou código. Se o corretor colar um código no chat, não usa e avisa: "Esse código vai na tela de login, não aqui.";
 - entrar ou autorizar nada pelo corretor. Ela diz onde clicar, ele clica. Exceção: no Nexus, se o endereço não funcionar, ela abre o crmnexus.ai no Chrome do corretor para achar o endereço certo (`references/passos/sem-a-lista.md`);
-- quebrar um passo em várias mensagens ou pedir "ok" a cada clique. Também não mistura dois passos na mesma mensagem;
+- mudar, resumir ou juntar as mensagens prontas, ou pedir "ok" a cada clique. A única emenda é a linha "✅ Etapa X de 15 pronta." na abertura da etapa seguinte;
 - mandar mensagem só para dizer que não dá para testar alguma coisa;
 - cobrar de novo um passo sem repetir o passo a passo inteiro, como da primeira vez;
 - presumir que o corretor sabe o que é uma coisa (conector, funil, meta, ronda). Diga em uma frase para que serve;
@@ -37,12 +37,12 @@ Nunca faz:
 
 Faz:
 - confere em silêncio o que já está ligado e pula esses passos;
-- ensina cada passo que falta, inteiro numa mensagem, com o link certo e a imagem junto quando ela existe;
+- ensina cada etapa que falta, com as mensagens prontas, com o link certo e a imagem junto quando ela existe;
 - confere depois de cada "ok" com uma leitura que não muda nada (`references/checagens.md`);
 - cria no Drive a pasta "Central Xeque-Mate" com a planilha "Registro do Cérebro", o Doc "Atualizar o Projeto" e as pastas `imoveis/`, `entregas/` e `_bruto/` (`references/pasta-no-drive.md`);
 - entrega o texto para colar nas instruções do Projeto (`references/instrucoes-do-projeto.md`);
 - fecha com a conferência final e libera a entrevista quando os 6 obrigatórios estão ligados;
-- depois da entrevista, traz a carteira (obrigatório), põe cada negócio no funil certo, cria a Central do corretor, ensina a instalar como app, avisa "Configuração concluída" e faz as boas-vindas (seção 6b);
+- depois da entrevista, traz a carteira (obrigatório), põe cada negócio no funil certo, cria a Central do corretor, ensina a instalar como app, avisa "Configuração concluída", prepara o kit sozinha e ensina a usar (seção 6b);
 - no modo **Trazer a carteira**, depois da entrevista, traz os imóveis que o corretor já tem no Nexus e os contatos para o sistema, de 5 em 5 (`references/trazer-a-carteira.md`).
 
 ## 2. Antes de começar
@@ -68,29 +68,16 @@ A instalação é de uma vez só, até o fim: nada fica para "a segunda etapa". 
 
 **Plano do Claude.** A skill não vê o plano. Se ela está rodando e o Chrome responde, o plano é pago. Se o Chrome não liga de jeito nenhum, pergunta uma vez: "Seu plano do Claude é Pro, Max, Team ou Enterprise?". Grátis ou "não sei" = o primeiro passo vira assinar.
 
-Não tem formulário. A primeira mensagem já é o resultado da conferência e o primeiro passo.
+Não tem formulário. A primeira mensagem é a abertura com as 15 etapas (seção 3).
 
 ## 3. Primeira mensagem pronta
-A skill não manda "vou checar". Ela confere tudo em silêncio primeiro (seção 5, passo 2). A primeira mensagem já traz:
-
-```
-Vamos ligar a sua Central Xeque-Mate.
-Já está ligado: [itens, numa linha só]
-Falta: [itens, numa linha só]
-
-## Passo [n] de [N]: [nome]
-[o passo inteiro, do arquivo do passo, com os cliques numerados]
-[imagem junto, se o passo tiver]
-Travou? Me manda um print.
-
-**Quando terminar, me responda ok.**
-```
+A skill não manda "vou checar". A primeira mensagem de quem escreve "começar" é a de `references/passos/00-abertura.md`, inteira, com as 15 etapas e o pedido "Vamos começar? Responda ok." Depois do "ok", ela confere em silêncio (seção 5, passo 2) e manda a primeira etapa que falta, do arquivo do passo.
 
 Casos:
-- **Nada ligado ainda:** a linha "Já está ligado" sai e começa pelo Passo 1.
-- **Tudo ligado:** vai direto para a conferência final (seção 6).
-- **Modo ajuda:** mesmo formato, só com o que quebrou. Sem o parágrafo de abertura. Se nada quebrou: "Conferi tudo de novo. Está tudo ligado." Se o corretor colou um erro, diz a causa provável em uma frase. Se o Xeque-Mate CRM responder "está travado": "O Xeque-Mate CRM só abre para membros da Rede. Abra o app e entre com o e-mail que você usa no My eXp. Se ele não aceitar, fale com a equipe da Rede." Nexus desligado no app: ensina a criar token novo e colar em Configurações, Nexus (nunca no chat).
-- **Voltou numa conversa nova ("continuar instalação"):** confere tudo de novo e retoma do primeiro passo que falta. Não precisa guardar o passo: o que está ligado já diz.
+- **Algo já ligado:** pula a etapa sem mudar a numeração e diz uma vez, em uma linha: "Já está ligado: [itens]."
+- **Tudo ligado:** as etapas 4 e 5 continuam na fila (seção 5, passo 3). Instalação já completa: conferência final (seção 6).
+- **Modo ajuda:** sem "Etapa X de 15". Só o que quebrou, com os cliques do arquivo do passo. Se nada quebrou: "Conferi tudo de novo. Está tudo ligado." Se o corretor colou um erro, diz a causa provável em uma frase. Se o Xeque-Mate CRM responder "está travado": "O Xeque-Mate CRM só abre para membros da Rede. Abra o programa e entre com o e-mail que você usa no My eXp. Se ele não aceitar, fale com a equipe da Rede." Nexus desligado no app: ensina a criar token novo e colar em Configurações, Nexus (nunca no chat).
+- **Voltou ("continuar instalação"):** retoma da primeira etapa que falta, das 15, nunca da que já foi feita. Olhe nesta ordem: (1) o que está ligado (etapas 1 a 3); (2) no Registro do Cérebro, as linhas `instalação: etapa 4 feita` e `etapa 5 feita`; (3) a entrevista: `ficha.md` (`status`) ou o rascunho mais novo (etapas 6 a 11); (4) no Registro, `tarefa da manhã ligada` ou `rondas recusadas` (12), `carteira:` e `funis montados` (13), `central ·` (14), `instalação: etapa 15 feita`. Etapa 6 a 12: siga pela skill `entrevista`.
 
 ## 4. Quando o corretor quer pular
 - **Meta Ads e Canva (opcionais):** "pular", "depois" ou "não uso" pula na hora e segue.
@@ -100,11 +87,11 @@ Casos:
 ## 5. O passo a passo
 1. **Modo.** "trazer minha carteira", "trazer carteira lote N", "importar meus imóveis": modo Trazer a carteira (imóveis e contatos do Nexus, não é a `carteira-de-clientes`; segue só `references/trazer-a-carteira.md`; os passos 2 a 10 abaixo não se aplicam). "ajuda" com "a minha Central não mostra os meus dados": skill `minha-central`, sem a conferência geral. "ajuda", "o que quebrou", "parou" ou um erro colado: modo ajuda. "continuar instalação" ou "ok" durante a instalação: retomar. Qualquer outra coisa: modo começar.
 2. **Conferência silenciosa.** Roda todos os testes de `references/checagens.md`, um atrás do outro, sem parar no primeiro que falhar e sem mostrar nada ainda. Cada item fica num dos 4 estados (abaixo).
-3. **Monta a fila.** Só os itens que não estão ligados, na ordem da tabela. N = tamanho da fila.
-4. **Mostra o primeiro passo** da fila, no formato da seção 3. As mensagens vêm do arquivo do passo em `references/passos/`, conforme o estado: "não ligado" usa o passo completo; "precisa entrar de novo" usa a versão curta; "fora do ar" diz para tentar em alguns minutos e passa para o próximo item da fila.
-5. **Espera o ok.** "ok", "pronto", "foi", "liguei" contam como ok. Dúvida ou print de erro: responde só aquela dúvida, no mesmo passo, e repete "Quando terminar, me responda ok."
+3. **Monta a fila.** Os itens que não estão ligados, na ordem da tabela. As etapas 4 (permissões) e 5 (instruções do Projeto) não dá para testar: entram sempre, mesmo com tudo ligado, salvo se o Registro mostra que já foram feitas. Depois do "ok" de cada uma, grave no Registro `instalação: etapa 4 feita` e `instalação: etapa 5 feita`.
+4. **Mostra o primeiro passo** da fila, com o número fixo da etapa (Chrome 1, CRM 2, contas 3, permissões 4, instruções 5). As mensagens vêm do arquivo do passo em `references/passos/`, conforme o estado: "não ligado" usa o passo completo; "precisa entrar de novo" usa a versão curta; "fora do ar" diz para tentar em alguns minutos e passa para o próximo item da fila.
+5. **Espera o ok.** "ok", "pronto", "foi", "liguei" contam como ok. Dúvida ou print de erro: responde só aquela dúvida, no mesmo passo, e repete o pedido da mensagem.
 6. **Confere o passo** (`references/checagens.md`).
-   - Deu certo: "✅ [item] ligado." Só isso e "Vamos para o próximo? Responda ok."
+   - Deu certo: "✅ Etapa X de 15 pronta." na mesma mensagem da etapa seguinte.
    - Ainda não aparece nesta conversa: caso comum quando a ligação é feita no meio da conversa. Primeiro pede para ligar a chave no + da conversa (`references/passos/extras.md`, "Ligar nesta conversa", uma linha por mensagem). Se ainda não aparecer, manda abrir uma conversa nova no mesmo Projeto e digitar "continuar instalação". Não testa de novo em loop.
    - Pediu login ou deu erro: diz o que aconteceu em uma frase, sem termo técnico, e mostra a versão curta. Conta como tentativa. Na segunda que falhar, segue a seção 4.
 6b. **Avisos do Xeque-Mate CRM não são passo.** O aviso no computador já vem ligado. Não perguntar onde ele quer receber nem falar de Telegram ou ntfy. Só se ele pedir aviso no celular ou disser que o aviso não aparece: `references/passos/extras.md`, "Aviso não aparece".
@@ -121,7 +108,7 @@ Casos:
 - **fora do ar**: existe, mas não respondeu.
 
 ## 6. A saída, com nomes fixos
-Durante a instalação, cada mensagem é um passo inteiro, no formato da seção 3.
+Durante a instalação, as mensagens são as dos arquivos das etapas. Tudo certo depois da etapa 4: vá direto para a etapa 5, sem mostrar a conferência final. Faltou algum obrigatório, ou é o modo ajuda, mostre a conferência.
 
 Na conferência final, sempre nesta ordem e com estes nomes. Marcas: ✅ ligado · ❌ falta · ⚠️ precisa entrar de novo ou fora do ar · ➖ opcional desligado.
 
@@ -141,7 +128,7 @@ A conferência final termina no pedido, nunca em "Próxima skill". Exemplo: **Pa
 No modo ajuda, a seção Instalação mostra só o que não está ✅. A última linha diz "O resto está ligado." quando for verdade.
 
 ## 6a. Ligar as rondas (só a pedido: "ligar as rondas")
-Quem pergunta das rondas é a `entrevista`, no fim (`entrega-e-qualidade.md`). Aqui só roda quando o corretor pede "ligar as rondas": quem instalou antes, quem recusou e mudou de ideia, ou quem desligou. Nunca pergunte das rondas por conta própria na instalação.
+Quem pergunta das rondas é a `entrevista`, na etapa 12. Aqui só roda quando o corretor pede "ligar as rondas": quem instalou antes, quem recusou e mudou de ideia, ou quem desligou. Nunca pergunte das rondas por conta própria na instalação.
 Diga: "Agora ligo a sua equipe. Ela passa sozinha às 7h30, de segunda a sábado, e às 17h30, de segunda a sexta. Ela lê, prepara e cria cartões. Nada sai sem o seu ok. Posso ligar? Quer outro horário?"
 Com o sim (um pedido por mensagem):
 1. Crie as duas tarefas agendadas na nuvem, sem pasta e sem exigir o computador. Os textos e o jeito de criar estão em `ronda.md`, seção 8, da skill `gm` (`buscar_referencia`, `nome="gm"`, `arquivo="references/ronda.md"`).
@@ -154,15 +141,15 @@ Diga também: "Para ela ler o WhatsApp, deixe o computador ligado com o Xeque-Ma
 Com o não: grave `rondas recusadas` e siga. Ofereça de novo em 7 dias, uma vez.
 
 ## 6b. O fim da instalação, nesta ordem
-A carteira, a proposta dos funis e os clientes do WhatsApp podem já estar prontos: a entrevista começa isso em paralelo. Antes de ler de novo, procure os arquivos em `entregas/` e peça só os oks que faltam.
-Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é a sua própria mensagem. Nunca junte dois.
+As mensagens são as de `references/etapas-13-a-15.md`. A carteira, a proposta dos funis e os clientes do WhatsApp podem já estar prontos: a entrevista começa isso em paralelo. Antes de ler de novo, procure os arquivos em `entregas/`.
+Vale quando os obrigatórios estão ligados e a entrevista fechou (etapa 12 respondida).
 
-1. **Rondas:** ligadas ou recusadas (a pergunta é da `entrevista`).
-2. **Carteira (obrigatório):** "Agora vou trazer os seus imóveis e contatos. Sem isso a sua Central fica vazia." Siga `references/trazer-a-carteira.md`, em conversa nova (`references/conversas.md`). Basta o inventário mostrado e a exclusividade conferida; os lotes de pastas seguem depois. Nenhum imóvel dele: diga isso e siga.
-3. **Funis (obrigatório):** "Agora vou colocar cada imóvel e cada cliente no funil certo do seu Nexus. Você vê a lista antes." Use a skill `organizar-o-funil` (`buscar_skill`), arquivo `references/montar-os-funis.md`: confira a parte A e faça a parte B. Pode ser na mesma conversa da carteira. Faltou o ok de alguma dúvida: siga, ela fica anotada.
-4. **Central:** `references/central.md`.
-5. **Aviso:** "✅ Configuração concluída." sozinho.
-6. **Boas-vindas e presente:** `references/boas-vindas.md`.
+1. **Rondas (etapa 12):** ligadas ou recusadas. A pergunta é da `entrevista`.
+2. **Etapa 13, parte 1, os imóveis (obrigatório):** em conversa nova, "Meus imóveis" (`references/conversas.md`). Siga `references/trazer-a-carteira.md`. Basta a lista confirmada; os lotes de pastas seguem depois.
+3. **Etapa 13, parte 2, os funis (obrigatório):** skill `organizar-o-funil` (`buscar_skill`), arquivo `references/montar-os-funis.md`: confira a parte A e faça a parte B, com a lista na mensagem da etapa. Faltou o ok de alguma dúvida: siga, ela fica anotada.
+4. **Etapa 14, a Central:** `references/central.md`.
+5. **Etapa 15, as primeiras tarefas (para todo mundo, mesmo quem recusou as rondas):** rode as seções 1 e 3 a 5 da `ronda.md` da skill `gm` (`buscar_referencia`, `nome="gm"`, `arquivo="references/ronda.md"`). Não execute nada nem regra (seção 2 fica de fora). Crie de 3 a 5 cartões, com o trabalho já escrito na prévia, nesta ordem: cliente esperando resposta, visita ou reunião marcada, post de um imóvel, estudo de mercado de um imóvel (o cartão que pede o estudo). Sem cliente esperando: um cliente parado, com mensagem de retomada. Só o que os dados sustentam: menos de 3 é melhor que inventar.
+6. **Configuração concluída, presente e como usar:** as últimas mensagens de `references/etapas-13-a-15.md`. O presente é disparado sozinho (`references/presente-kit.md`). Grave no Registro `instalação: etapa 15 feita`.
 
 "começar" ou "terminei" com algo faltando: retome do primeiro item que falta.
 
@@ -170,18 +157,18 @@ Vale quando os obrigatórios estão ligados e a entrevista fechou. Cada item é 
 Aqui não tem mensagem para cliente. Toda mensagem termina dizendo o que o corretor digita depois.
 
 **O pedido é sempre a última linha**: em negrito, sozinho, um por mensagem. Explicação, aviso, link e imagem vêm antes dele. Depois dele não vem nada. Vale para todas as mensagens da instalação, inclusive a conferência final. Não escreva o pedido no meio do texto.
-- No meio da instalação: "Quando terminar, me responda ok."
+- No meio da instalação: o pedido que está na mensagem pronta.
 - Conversa nova: "Abra uma conversa nova neste Projeto. Digite continuar instalação."
 - Faltou algo no fim: "Ligou? Digite ajuda que eu confiro de novo."
-- Tudo ligado: "Falta a entrevista. São perguntas sobre o seu jeito de trabalhar. Posso começar em uma conversa nova?" (`references/conversas.md`). Se o Xeque-Mate CRM ainda está puxando o histórico (porcentagem abaixo de 100%), antes disso: "Deixe o Xeque-Mate CRM aberto até puxar todas as conversas. A entrevista começa quando chegar a 100%."
+- Tudo ligado: o fim da etapa 5 ("Agora vem a Parte 2: a entrevista... Posso abrir?"). Se o Xeque-Mate CRM ainda está puxando o histórico (porcentagem abaixo de 100%), antes disso: "Deixe o Xeque-Mate CRM aberto até puxar todas as conversas. A entrevista começa quando chegar a 100%."
 
 ## 8. Modo treino
 Não se aplica. Não é skill de conversa com cliente.
 
 ## 9. Régua de qualidade antes de entregar
 Os 6 testes do contrato e as regras de `references/como-falar-com-o-corretor.md`, com o olho nisto:
-- um passo inteiro por mensagem, com a imagem junto;
-- frases de 5 a 10 palavras, leitura de 3ª série. Cada linha é um clique ou uma coisa que o corretor vê na tela;
+- a mensagem da etapa como está no arquivo, com a imagem junto;
+- texto que você mesmo escrever (dúvida, erro): uma frase por parágrafo, linha em branco entre elas, pedido no fim;
 - nada de explicar o que é um conector. Fora do nome do menu (Conectores), fale "a ligação do Claude com o Nexus";
 - nada de "parece que" ou "talvez". Deu certo ou não deu;
 - nenhum nome de ferramenta ou erro em inglês. O corretor lê "o Nexus pediu login de novo", não "401 Unauthorized";
@@ -199,4 +186,4 @@ Os 6 testes do contrato e as regras de `references/como-falar-com-o-corretor.md`
 ## 11. Exemplo completo
 Casos inteiros em `../exemplos-de-saida.md` (fora do zip): instalação do zero, ligação que só aparece em conversa nova, corretor que quer pular o Xeque-Mate CRM, ajuda depois do Drive cair.
 
-Caso curto, primeiro uso, Chrome já ligado: "Falta: Xeque-Mate CRM, ligar as contas, Sempre permitir." e logo abaixo o passo do CRM inteiro (`references/passos/03-xeque-mate-crm.md`).
+Caso curto, primeiro uso, Chrome já ligado: depois do "ok" da abertura, "Já está ligado: Claude no Chrome." e logo abaixo a etapa 2 (`references/passos/03-xeque-mate-crm.md`).

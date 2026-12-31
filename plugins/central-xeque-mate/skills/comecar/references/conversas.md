@@ -4,6 +4,12 @@ Algumas etapas vão em conversa nova, porque pesam. Só existe quando o Projeto 
 
 No dia a dia, vale a regra das instruções do Projeto: pedido com entrega ganha conversa própria, sem perguntar. O que está abaixo é das etapas da instalação e da entrevista.
 
+## Na instalação, passe o contexto
+Quem abre uma conversa da instalação escreve para ela em que etapa está e o que seguir:
+- "Entrevista": "instalação, etapas 6 a 9, skill entrevista".
+- "Meu jeito de escrever": "instalação, etapas 10 a 12, skill entrevista. Use o arquivo já salvo em entregas/, se houver, e siga até a etapa 12."
+- "Meus imóveis": "instalação, etapa 13, skill comecar, seção 6b até o fim (etapas 13 a 15)."
+
 ## Abrir a próxima
 Pergunte antes, em uma linha: "Agora vem [etapa]. Vai em uma conversa nova. Posso abrir?"
 - Sim, e você tem como pedir ou abrir uma conversa do Projeto (ex.: mandar mensagem ao coordenador): peça, com o que ela deve fazer em uma frase ("minha voz", "entrevista", "trazer minha carteira"). Depois: "Abri. Ela está na lista de conversas, com o nome [etapa]. Clique nela."
