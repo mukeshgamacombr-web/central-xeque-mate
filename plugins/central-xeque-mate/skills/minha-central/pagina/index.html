@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.22">
+<meta name="central-versao" content="3.23">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 15 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -240,9 +240,10 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 #tand textarea{width:100%;min-height:88px;margin-top:12px;font-size:16px}
 .avt{position:sticky;top:66px;z-index:3;margin:0 0 4px;padding:12px 16px;border-radius:12px;background:#1d2b26;border:1px solid #35504a}#taba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0 4px;padding:4px;border-radius:16px;background:#121715;border:1px solid var(--ln);max-width:640px}#taba button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:6px 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;font:600 15px/1.15 var(--t);color:var(--ap)}#taba button[aria-pressed=true]{background:var(--gz);color:#12241e}#taba button:focus-visible{outline:2px solid var(--gz);outline-offset:2px}#taba i{flex:none;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;display:grid;place-items:center;font:700 13px/1 var(--t);background:#35504a;color:var(--gz)}#taba i.al{background:#f3aaa1;color:#2a100c}.nvo{display:inline-block;vertical-align:2px;margin-right:8px;padding:3px 8px;border-radius:99px;background:#f3aaa1;color:#2a100c;font:700 12.5px/1.2 var(--t);letter-spacing:0}.vz3{padding:26px 0}#tand:empty{display:none}#taba+#tand:not(:empty){margin-top:18px}
 @media(max-width:760px){#taba button{font-size:14px;padding:6px 5px;gap:5px}}
-</style><script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script></head><body>
+</style><script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script><style>#btut{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 14px 0 10px;border-radius:99px;border:1.5px solid var(--ln);color:var(--gz);font:700 14px var(--d)}#btut b{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:var(--me);color:#060807;font:800 14px var(--d)}#btut:focus-visible{outline:2px solid var(--gz);outline-offset:3px}@media(max-width:1180px){#btut{padding:0}#btut span{display:none}}
+#tut{position:fixed;inset:0;z-index:10001}#tutf{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,8,7,.78);outline:3px solid var(--me);pointer-events:none}#tutb{position:fixed;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:#EEF3F0;color:#101614;border-radius:16px;padding:18px}#tutb small{font:600 13px var(--t);color:#4c5a55}#tutb h2{font:800 20px/1.2 var(--d);margin:4px 0 8px;color:#060807}#tutb p{margin:0 0 16px;font:500 16px/1.45 var(--t)}#tutb div{display:flex;gap:10px;justify-content:space-between}#tutb button{background:#060807;border-color:#060807;color:#fff}#tutb button.x{background:none;border-color:#060807;color:#060807}#tutb button:last-child{margin-left:auto}</style></head><body>
 <div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button></div></div>
-<div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button></div>
+<div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button><button type="button" id="btut" aria-label="Ver o tutorial"><b>?</b><span>Tutorial</span></button></div>
 <button type="button" id="fala" data-v="gm">Falar com o GM</button>
 <button type="button" id="avE" hidden></button>
 <main class="cp"><button type="button" class="anda" id="anda" hidden></button><div id="v-hoje">
@@ -1531,13 +1532,49 @@ let lendo=0,ultima=0;
 async function atualiza(){
   if(lendo||!mcp&&!ex)return;lendo=1;$('atu').disabled=true;$('atu').textContent='Lendo...';
   await Promise.all(Object.entries(FONTES).map(async([k,f])=>{try{D[k]={ok:true,v:await f()}}catch(e){D[k]={ok:false,erro:e};console.log('leitura falhou:',k,(e&&(e.code||e.message))||e)}tudo()}));
-  ultima=Date.now();lendo=0;$('atu').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();avisaNovo();
+  ultima=Date.now();lendo=0;$('atu').disabled=false;$('atu').textContent='Atualizar';$('atu').title='Lido às '+hm(ultima);anotaLig();avisaNovo();setTimeout(tutAuto,300);
   if(ok('membro')&&v('membro').membro===false){$('fala').hidden=true;fora('A Central é só para quem é membro da Rede Xeque-Mate.')}
 }
-const FORA='.duas,.leu,.top nav,#bger,#fala,#atu,#tst';
+const FORA='.duas,.leu,.top nav,#bger,#btut,#fala,#atu,#tst';
 function fora(x){$('v-hoje').dataset.fora=1;vai('hoje');hoje();$('oi').textContent=x;for(const n of document.querySelectorAll(FORA))n.hidden=true;$('ronda').textContent='';$('guia').hidden=true}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vai(b.dataset.v));$('atu').onclick=atualiza;
 addEventListener('focus',()=>{if(ultima&&Date.now()-ultima>3e5)atualiza()});
+/* tutorial: abre sozinho uma vez e depois fica no botão "?" */
+const PASSOS=[
+ [()=>{const c=$('fd').getClientRects().length;return c?$('fdr').querySelector('.ac')||$('fdr'):$('lista').firstElementChild||$('lista')},'Aqui fica o trabalho para você aprovar','A sua equipe de IA prepara o trabalho. Você lê e toca no botão para aprovar.'],
+ [()=>$('fala'),'Aqui você pede o que precisar','Toque em Falar com o GM e escreva do seu jeito. Ele chama quem faz esse trabalho.'],
+ [()=>$('bger'),'Aqui você pede ajuda para atrair clientes','Toque em Gerar clientes e diga se quer proprietários ou compradores. A equipe mostra o que fazer.'],
+ [()=>document.querySelector('.top nav'),'Aqui está o resto da Central','Em Jornadas ficam os seus negócios. Em Automático fica o que a equipe faz sozinha. O Placar mostra os pontos do seu trabalho. Na Equipe ficam os seus pedidos.'],
+ [()=>$('btut'),'O tutorial fica neste botão','Quer ver de novo? É só tocar aqui.']];
+let tutN=0,tutRel=0,tutAntes=null,tutVisto=null,tutTentou=0;
+const tutDoc=async()=>{const b=banco||await claude.use('db');return b&&b.collection('preferencias').doc('tutorial')};
+function tutPoe(){
+  const t=$('tut');if(!t)return;const f=$('tutf'),q=$('tutb'),a=PASSOS[tutN][0]();if(!a)return;
+  const fixo=tutN>0||!!$('fd').getClientRects().length;
+  scrollTo(0,0);if(!fixo){const y=a.getBoundingClientRect().top-($('avE').hidden?0:$('avE').offsetHeight)-96;scrollTo(0,Math.max(0,y))}
+  const r=a.getBoundingClientRect(),H=innerHeight,W=innerWidth,bh=q.offsetHeight,bw=q.offsetWidth,y=Math.max(4,r.top-6),h=Math.min(r.height+12,H-y-(fixo?4:bh+28));
+  Object.assign(f.style,{left:Math.max(4,r.left-6)+'px',top:y+'px',width:Math.min(r.width+12,W-8)+'px',height:h+'px'});
+  const baixo=y+h+14;q.style.top=(baixo+bh<=H-8?baixo:Math.max(8,y-bh-14))+'px';q.style.left=Math.min(Math.max(12,r.left+(r.width-bw)/2),W-bw-12)+'px';
+}
+function tutFim(){const t=$('tut');if(!t)return;t.remove();clearInterval(tutRel);removeEventListener('resize',tutPoe);tutVisto=1;
+  try{localStorage.setItem(K+'-tutorial','1')}catch(e){}
+  (async()=>{try{const d=await tutDoc();if(d)await d.set({visto:true,em:Date.now(),versao:VERSAO})}catch(e){}})();
+  scrollTo(0,0);tutAntes&&tutAntes.focus&&tutAntes.focus({preventScroll:true})}
+function tutMostra(){const u=tutN===PASSOS.length-1,q=$('tutb');q.querySelector('small').textContent=`${tutN+1} de ${PASSOS.length}`;q.querySelector('h2').textContent=PASSOS[tutN][1];q.querySelector('p').textContent=PASSOS[tutN][2];
+  const c=bt(u?'Começar a usar':'Continuar',()=>{if(u)tutFim();else{tutN++;tutMostra()}});q.querySelector('div').replaceChildren(...(u?[c]:[bt('Pular',tutFim,'x'),c]));tutPoe();c.focus({preventScroll:true})}
+function tutAbre(){if($('tut'))return;vai('hoje');tutAntes=document.activeElement;tutN=0;
+  const q=el('section',{id:'tutb'},el('small'),el('h2',{id:'tuth'}),el('p'),el('div')),t=el('div',{id:'tut',role:'dialog'},el('div',{id:'tutf'}),q);
+  t.setAttribute('aria-modal','true');t.setAttribute('aria-labelledby','tuth');
+  t.addEventListener('keydown',e=>{if(e.key==='Escape')return tutFim();if(e.key==='Tab'){const b=[...q.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}});
+  document.body.append(t);addEventListener('resize',tutPoe);tutRel=setInterval(tutPoe,400);tutMostra()}
+/* sozinho: só depois de ler os dados, para membro, e se a pessoa nunca fechou o tutorial em aparelho nenhum */
+async function tutAuto(){
+  if(tutTentou||ex||$('btut').hidden||$('v-hoje').hidden)return;
+  try{if(localStorage.getItem(K+'-tutorial'))return}catch(e){}
+  tutTentou=1;
+  try{const d=await tutDoc();if(!d)return;const s=await d.get();if(s.exists){try{localStorage.setItem(K+'-tutorial','1')}catch(e){}return}if(s.metadata&&s.metadata.fromCache)return}catch(e){return}
+  const vez=()=>{if(tutVisto||$('tut'))return;if($('avB')||$('v-hoje').hidden||document.querySelector('dialog[open]'))return setTimeout(vez,1500);tutAbre()};vez()}
+$('btut').onclick=tutAbre;
 // sem as ligações, a tela diz o que falta
 function semLig(){
   for(const k in D)delete D[k];faixa();$('faixa').textContent='A sua Central ainda não lê os seus dados.';
@@ -1597,7 +1634,7 @@ function avisaNovo(){ // o que entrou no Hoje desde a última leitura, de 7h às
 }
 const avMarca=(k,v)=>{try{if(v===undefined)return localStorage.getItem(K+'-avisos-'+k);localStorage.setItem(K+'-avisos-'+k,v)}catch(e){}};
 function avBoas(){ // primeira vez que o app instalado abre: o pedido vem na frente, com um botão só
-  if($('avB'))return;const sai=()=>{b.remove();document.removeEventListener('keydown',tc)},nao=()=>{avMarca('nao','1');sai();avTela()},tc=e=>{if(e.key==='Escape')nao()};
+  if($('avB')||$('tut'))return;const sai=()=>{b.remove();document.removeEventListener('keydown',tc)},nao=()=>{avMarca('nao','1');sai();avTela()},tc=e=>{if(e.key==='Escape')nao()};
   const lg=bt('Ligar os avisos',async()=>{sai();await avLiga()}),b=el('div',{id:'avB',role:'dialog'},el('div',{className:'avx'},el('div',{className:'avr'},...['GM','Consultor de captação','Designer'].map(k=>cara(k,'mini'))),el('h2',{id:'avBt',textContent:'Quer que a equipe te avise?'}),el('p',{textContent:'Um aviso aparece no seu computador quando um trabalho termina ou entra algo novo no Hoje. Toque em Ligar e depois em permitir.'}),el('div',{className:'ac'},lg,bt('Agora não',nao,'x'))));
   b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','avBt');document.addEventListener('keydown',tc);document.body.append(b);lg.focus();
 }
