@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.24">
+<meta name="central-versao" content="3.25">
 <meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 15 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos, com opção de tela clara ou nas cores da marca do corretor.">
 <script>try{if(localStorage.getItem('central-tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1731,6 +1731,7 @@ const PASSOS=[
  [()=>$('fala'),'Aqui você pede o que precisar','Toque em Falar com o GM e escreva do seu jeito. Ele chama quem faz esse trabalho.'],
  [()=>$('bger'),'Aqui você pede ajuda para atrair clientes','Toque em Gerar clientes e diga se quer proprietários ou compradores. A equipe mostra o que fazer.'],
  [()=>document.querySelector('.top nav'),'Aqui está o resto da Central','Em Jornadas ficam os seus negócios. Em Automático fica o que a equipe faz sozinha. O Placar mostra os pontos do seu trabalho. Na Equipe ficam os seus pedidos.'],
+ [()=>$('btema'),'Aqui você muda a cara da Central','Toque neste botão para escolher tela escura, clara ou com as cores da sua marca.'],
  [()=>$('btut'),'O tutorial fica neste botão','Quer ver de novo? É só tocar aqui.']];
 let tutN=0,tutRel=0,tutAntes=null,tutVisto=null,tutTentou=0;
 const tutDoc=async()=>{const b=banco||await claude.use('db');return b&&b.collection('preferencias').doc('tutorial')};
