@@ -57,7 +57,7 @@ O que é obrigatório e o que é opcional:
 | 2 | Xeque-Mate CRM (WhatsApp), versão 1.11 ou mais | obrigatório | ler as conversas, deixar mensagem pronta para o seu OK, avisar no computador e contar o placar |
 | 3 | Ligar as contas no plugin: Rede Xeque-Mate, Google Drive, Agenda, Sheets, Docs, Nexus, Xeque-Mate CRM | obrigatório | skills da Rede, pasta, visitas, clientes e imóveis |
 | 3 | No mesmo passo: My eXp e Meta Ads | opcional, recomendado | a linha na eXp e os anúncios |
-| 3 | No mesmo passo: Canva | opcional | editar os seus materiais impressos |
+| 3 | No mesmo passo: Canva | opcional | editar os seus materiais impressos e decorar foto de cômodo vazio |
 | 4 | Sempre permitir | obrigatório | a ronda não para pedindo licença |
 
 Gmail não entra.
