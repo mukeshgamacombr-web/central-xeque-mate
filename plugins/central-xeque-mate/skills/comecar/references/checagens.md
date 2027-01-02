@@ -75,7 +75,7 @@ Uma linha. Copie e ajuste só o estado.
 `➖ Meta Ads: não ligado. Sem ele não tem gestor de tráfego nem campanha. Vale ligar antes do primeiro imóvel captado.`
 
 **Canva (opcional)**
-`➖ Canva: não ligado. Você recebe os materiais prontos para a gráfica. Para editar os materiais, ligue o Canva.`
+`➖ Canva: não ligado. Você recebe os materiais prontos para a gráfica. Para editar os materiais e decorar foto de cômodo vazio, ligue o Canva.`
 
 **Qualquer item fora do ar**
 `⚠️ [Item]: o conector não respondeu agora. Tente de novo em alguns minutos. Se continuar, avise a Rede.`
