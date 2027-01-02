@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Central do corretor</title>
-<meta name="central-versao" content="3.23">
-<meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 15 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos.">
+<meta name="central-versao" content="3.24">
+<meta name="claude:search" content="Central do corretor. Mostra o dia, os negócios por etapa, o que está no automático, a equipe de 15 personagens de xadrez e o placar, lidos na hora dos conectores de quem abre. A pessoa fala com o GM, que responde ou chama alguém da equipe, e pede ideias em Gerar clientes. Fundo preto com menta e retratos coloridos, com opção de tela clara ou nas cores da marca do corretor.">
+<script>try{if(localStorage.getItem('central-tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#060807;--f2:#0C1110;--cx:#121715;--ln:#28302d;--me:#A9DCCB;--gz:#EEF3F0;--ap:#C9D2CE;--cz:#94a39e;--d:'Red Hat Display',system-ui,sans-serif;--t:'Red Hat Text',system-ui,sans-serif}
@@ -241,9 +242,144 @@ body.feed #fala{right:14px;bottom:calc(140px + var(--corta,0px) + env(safe-area-
 .avt{position:sticky;top:66px;z-index:3;margin:0 0 4px;padding:12px 16px;border-radius:12px;background:#1d2b26;border:1px solid #35504a}#taba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0 4px;padding:4px;border-radius:16px;background:#121715;border:1px solid var(--ln);max-width:640px}#taba button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:6px 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;font:600 15px/1.15 var(--t);color:var(--ap)}#taba button[aria-pressed=true]{background:var(--gz);color:#12241e}#taba button:focus-visible{outline:2px solid var(--gz);outline-offset:2px}#taba i{flex:none;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;display:grid;place-items:center;font:700 13px/1 var(--t);background:#35504a;color:var(--gz)}#taba i.al{background:#f3aaa1;color:#2a100c}.nvo{display:inline-block;vertical-align:2px;margin-right:8px;padding:3px 8px;border-radius:99px;background:#f3aaa1;color:#2a100c;font:700 12.5px/1.2 var(--t);letter-spacing:0}.vz3{padding:26px 0}#tand:empty{display:none}#taba+#tand:not(:empty){margin-top:18px}
 @media(max-width:760px){#taba button{font-size:14px;padding:6px 5px;gap:5px}}
 </style><script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script><style>#btut{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 14px 0 10px;border-radius:99px;border:1.5px solid var(--ln);color:var(--gz);font:700 14px var(--d)}#btut b{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:var(--me);color:#060807;font:800 14px var(--d)}#btut:focus-visible{outline:2px solid var(--gz);outline-offset:3px}@media(max-width:1180px){#btut{padding:0}#btut span{display:none}}
-#tut{position:fixed;inset:0;z-index:10001}#tutf{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,8,7,.78);outline:3px solid var(--me);pointer-events:none}#tutb{position:fixed;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:#EEF3F0;color:#101614;border-radius:16px;padding:18px}#tutb small{font:600 13px var(--t);color:#4c5a55}#tutb h2{font:800 20px/1.2 var(--d);margin:4px 0 8px;color:#060807}#tutb p{margin:0 0 16px;font:500 16px/1.45 var(--t)}#tutb div{display:flex;gap:10px;justify-content:space-between}#tutb button{background:#060807;border-color:#060807;color:#fff}#tutb button.x{background:none;border-color:#060807;color:#060807}#tutb button:last-child{margin-left:auto}</style></head><body>
+#tut{position:fixed;inset:0;z-index:10001}#tutf{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,8,7,.78);outline:3px solid var(--me);pointer-events:none}#tutb{position:fixed;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:#EEF3F0;color:#101614;border-radius:16px;padding:18px}#tutb small{font:600 13px var(--t);color:#4c5a55}#tutb h2{font:800 20px/1.2 var(--d);margin:4px 0 8px;color:#060807}#tutb p{margin:0 0 16px;font:500 16px/1.45 var(--t)}#tutb div{display:flex;gap:10px;justify-content:space-between}#tutb button{background:#060807;border-color:#060807;color:#fff}#tutb button.x{background:none;border-color:#060807;color:#060807}#tutb button:last-child{margin-left:auto}</style>
+<style id="tema-claro">
+:root[data-tema=claro]{color-scheme:light;--bg:#F4F7F5;--f2:#EAF0ED;--cx:#FFFFFF;--ln:#D3DDD9;--me:#1B6B52;--gz:#0F1A16;--ap:#33423D;--cz:#556660}
+:where(:root[data-tema=claro]) .top nav button{color:var(--gz);background:#fff;border-color:var(--ln)}
+:where(:root[data-tema=claro]) .top nav button[aria-current=page]{background:var(--gz);color:#fff;border-color:var(--gz)}
+:where(:root[data-tema=claro]) .top nav [aria-current=page] .bd{background:#fff;color:var(--gz)}
+:where(:root[data-tema=claro]) button,:where(:root[data-tema=claro]) .b{color:#fff}
+:where(:root[data-tema=claro]) button.g,:where(:root[data-tema=claro]) a.b.g{color:var(--me)}
+:where(:root[data-tema=claro]) button.x{color:var(--ap)}
+:where(:root[data-tema=claro]) .rec,:where(:root[data-tema=claro]) .l2 .ev{color:#fff}
+:where(:root[data-tema=claro]) .l1 .ev{background:#E3F1EB;border-color:#9CC9B7}
+:where(:root[data-tema=claro]) .tela{border-color:var(--ln);box-shadow:0 18px 40px #0f1a161a}
+:where(:root[data-tema=claro]) .leu .nao,:where(:root[data-tema=claro]) .par,:where(:root[data-tema=claro]) .er,:where(:root[data-tema=claro]) .ng.para>summary small{color:#B3261E}
+:where(:root[data-tema=claro]) .leu .nao{border-color:#D9938C}
+:where(:root[data-tema=claro]) .ng.para>summary:before,:where(:root[data-tema=claro]) .prd1{background:#C4382E}
+:where(:root[data-tema=claro]) .anc.prn,:where(:root[data-tema=claro]) #tand .anc.prn{border-color:#D9938C}
+:where(:root[data-tema=claro]) .op input:checked+span{color:#fff}
+:where(:root[data-tema=claro]) .av{color:#fff}
+:where(:root[data-tema=claro]) .av #atu,:where(:root[data-tema=claro]) .av #modo{color:#fff}
+:where(:root[data-tema=claro]) #modo{background:#fff;color:var(--gz);border-color:#fff}
+:where(:root[data-tema=claro]) #guia{color:#fff;box-shadow:0 14px 30px #0f1a1633}
+:where(:root[data-tema=claro]) #guia button{background:#fff;color:var(--gz);border-color:#fff}
+:where(:root[data-tema=claro]) #btut b{color:#fff}
+:where(:root[data-tema=claro]) .eq button[aria-pressed=true],:where(:root[data-tema=claro]) .gen[aria-pressed=true]{background:#E3F1EB}
+:where(:root[data-tema=claro]) .pct{background:#EAF4F0;border-color:#BBD8CC}
+:where(:root[data-tema=claro]) .pct .rg{border-color:#BBD8CC}
+:where(:root[data-tema=claro]) .seg button{color:var(--me)}
+:where(:root[data-tema=claro]) .seg button[aria-pressed=true],:where(:root[data-tema=claro]) .cs .a,:where(:root[data-tema=claro]) #taba button[aria-pressed=true]{color:#fff}
+:where(:root[data-tema=claro]) .bd{background:#DCE5E1}
+:where(:root[data-tema=claro]) .pisca .bd{color:#fff}
+:where(:root[data-tema=claro]) #novaq{background:#fff;box-shadow:0 14px 30px #0f1a1626}
+:where(:root[data-tema=claro]) .cs .f{background:#CBD8D3}
+:where(:root[data-tema=claro]) .sem i{background:#B9C9C2}
+:where(:root[data-tema=claro]) .sem .rt i{background:var(--gz)}
+:where(:root[data-tema=claro]) .tab div:nth-child(even){background:#DDE7E3}
+:where(:root[data-tema=claro]) .ng.smt>summary:before{background:#9AA8A3}
+:where(:root[data-tema=claro]) .cp:has(#v-gm:not([hidden])){background:radial-gradient(70% 460px at 50% 0,#F5E4B0,#FBF3DC 55%,transparent) no-repeat}
+:where(:root[data-tema=claro]) .cp:has(#v-gerar:not([hidden])){background:radial-gradient(70% 460px at 50% 0,#C6E8DB,#E4F3ED 55%,transparent) no-repeat}
+:where(:root[data-tema=claro]) :is(#gfo,#mfo){background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#6fc7aa,#2f8a6d 45%,#1F6F57) border-box;box-shadow:0 10px 40px #6fc7aa33}
+:where(:root[data-tema=claro]) #mfo{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#e2c57f,#b8953f 45%,#8a6d2c) border-box}
+:where(:root[data-tema=claro]) :is(#gen,#men){color:#fff}
+:where(:root[data-tema=claro]) :is(#gen,#men) svg{stroke:#fff}
+:where(:root[data-tema=claro]) #bger{color:#060807}
+:where(:root[data-tema=claro]) :is(#gch,#mch) .g{border-color:#BBD0C8;color:var(--gz);background:#ffffffcc}
+:where(:root[data-tema=claro]) .idea{background:#fff;border-color:var(--ln);box-shadow:0 18px 50px #0f1a161f}
+:where(:root[data-tema=claro]) .ig li,:where(:root[data-tema=claro]) .vem,:where(:root[data-tema=claro]) #man div,:where(:root[data-tema=claro]) .idea>.vem:first-child{border-color:var(--ln)}
+:where(:root[data-tema=claro]) .seu{background:#CFEADF}
+:where(:root[data-tema=claro]) .volta,:where(:root[data-tema=claro]) .pd{background:#F6F9F8;border-color:var(--ln)}
+:where(:root[data-tema=claro]) .pd.nv{border-color:#B8953F}
+:where(:root[data-tema=claro]) .pd.nv small{color:#7A5B12}
+:where(:root[data-tema=claro]) .faz:before{background:#C29A36}
+:where(:root[data-tema=claro]) .peca0,:where(:root[data-tema=claro]) textarea.peca{border:1px solid var(--ln)}
+:where(:root[data-tema=claro]) .blf{background:#E3EEE9}
+:where(:root[data-tema=claro]) .eph,:where(:root[data-tema=claro]) .epl b,:where(:root[data-tema=claro]) .avc h3,:where(:root[data-tema=claro]) .avx h2,:where(:root[data-tema=claro]) .rve b{color:var(--gz)}
+:where(:root[data-tema=claro]) .rvb,:where(:root[data-tema=claro]) .rve li{border-color:var(--ln)}
+:where(:root[data-tema=claro]) .rvb{background:#0f1a1617}
+:where(:root[data-tema=claro]) .anda{background:#fff;color:var(--gz);border-color:#9CC9B7}
+:where(:root[data-tema=claro]) .vis .abas button{border-color:#BBD0C8}
+:where(:root[data-tema=claro]) .vis .abas button[aria-pressed=true]{color:#fff}
+:where(:root[data-tema=claro]) .palco{background:#E9EFEC}
+:where(:root[data-tema=claro]) .palco .folha{background:#fff}
+:where(:root[data-tema=claro]) #ver,:where(:root[data-tema=claro]) #ver::backdrop{background:var(--bg)}
+:where(:root[data-tema=claro]) .avt{background:#E3F1EB;border-color:#9CC9B7}
+:where(:root[data-tema=claro]) #taba{background:#E5ECE9}
+:where(:root[data-tema=claro]) #taba i{background:#CBD8D3}
+:where(:root[data-tema=claro]) #taba i.al{background:#B3261E;color:#fff}
+:where(:root[data-tema=claro]) .nvo{background:#B3261E;color:#fff}
+:where(:root[data-tema=claro]) #avE{background:var(--gz);color:#fff;box-shadow:0 12px 30px #0f1a1640}
+:where(:root[data-tema=claro]) #fala{background:#fff;color:#3d3008;border-color:#B8953F;box-shadow:0 10px 30px #0f1a1633}
+:where(:root[data-tema=claro]) #tutb{box-shadow:0 10px 40px #0004}
+:where(:root[data-tema=claro]) .sl,:where(:root[data-tema=claro]) .sl.lon .c>.ac{background-color:var(--bg)}
+:where(:root[data-tema=claro]) .sl .fig{border-bottom-color:var(--bg)}
+:where(:root[data-tema=claro]) .sl .fig:after{background:linear-gradient(transparent,var(--bg))}
+:where(:root[data-tema=claro]) .sl .c{background:none}
+:where(:root[data-tema=claro]) .sl.lon .c>.ac{box-shadow:0 104px 0 var(--bg)}
+:where(:root[data-tema=claro]) .sl .c>.ac{background:linear-gradient(transparent,var(--bg) 14px)}
+:where(:root[data-tema=claro]) .desceu .fdt{background:linear-gradient(var(--bg) 72%,transparent)}
+:where(:root[data-tema=claro]) .desceu .fdt p{color:var(--gz);text-shadow:none}
+:where(:root[data-tema=claro]) .desceu #fdl{background:#0f1a16}
+:where(:root[data-tema=claro]) #fdb i{background:#ffffffb3}
+:where(:root[data-tema=claro]) #fdb i.a{background:#0f1a16}
+@media(max-width:760px){
+:where(:root[data-tema=claro]) body:not(.ex) .av{color:var(--ap)}
+:where(:root[data-tema=claro]) body:not(.ex) .av #atu,:where(:root[data-tema=claro]) body:not(.ex) .av #modo{color:var(--gz)}
+:where(:root[data-tema=claro]) .fdt .anda{background:#fffffff0}
+:where(:root[data-tema=claro]) .top nav{background:#ffffffe8;border-color:var(--ln);box-shadow:0 12px 32px #0f1a1633}
+:where(:root[data-tema=claro]) .top nav button{color:var(--ap);background:none}
+:where(:root[data-tema=claro]) .top nav button[aria-current=page]{background:#DCEDE6;color:var(--gz)}
+:where(:root[data-tema=claro]) .top nav .bd,:where(:root[data-tema=claro]) .top nav [aria-current=page] .bd{background:var(--me);color:#fff}
+:where(:root[data-tema=claro]) #fala{background:#fff}
+}
+:where(:root[data-tema=claro]) .top img{filter:brightness(.52) saturate(1.5)}
+#btema{all:unset;box-sizing:border-box;cursor:pointer;flex:none;order:9;display:grid;place-items:center;width:44px;height:44px;border-radius:99px;border:1.5px solid var(--ln);color:var(--gz)}
+#btema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#btema:focus-visible{outline:2px solid var(--gz);outline-offset:3px}
+:root:not([data-tema=claro]) #btema .lua,:root[data-tema=claro] #btema .sol{display:none}
+@media(max-width:760px){#btema{order:0}.top{gap:4px 6px;padding-inline:14px}#bger{padding-inline:13px}}
+</style><style id="tema-marca">
+:root[data-marca]{background:var(--bg)}
+:where(:root[data-marca]) body{background:none}
+:root[data-marca] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fundo)}
+:where(:root[data-marca]) button,:where(:root[data-marca]) .b{background:var(--g);background-origin:border-box;border-color:transparent;color:var(--gt)}
+:where(:root[data-marca]) button.g,:where(:root[data-marca]) a.b.g{background:none;border-color:var(--me);color:var(--me)}
+:where(:root[data-marca]) button.x{background:none;color:var(--ap)}
+:where(:root[data-marca]) .seg button{background:none;border-color:var(--me);color:var(--me)}
+:where(:root[data-marca]) .seg button[aria-pressed=true],:where(:root[data-marca]) .op input:checked+span,:where(:root[data-marca]) .vis .abas button[aria-pressed=true]{background:var(--g);color:var(--gt);border-color:transparent}
+:where(:root[data-marca]) #bger{background:var(--g);color:var(--gt);box-shadow:0 4px 18px #0003}
+:where(:root[data-marca]) #bger svg{fill:currentColor}
+:where(:root[data-marca]) :is(#gen,#men){background:var(--g);color:var(--gt)}
+:where(:root[data-marca]) :is(#gen,#men) svg{stroke:var(--gt)}
+:where(:root[data-marca]) #btut b,:where(:root[data-marca]) .pisca .bd{background:var(--me);color:var(--sobre)}
+:where(:root[data-marca]) .l1 .ev,:where(:root[data-marca]) .pct,:where(:root[data-marca]) .eq button[aria-pressed=true],:where(:root[data-marca]) .gen[aria-pressed=true],:where(:root[data-marca]) #novaq,:where(:root[data-marca]) .avt,:where(:root[data-marca]) .seu,:where(:root[data-marca]) .blf{background:color-mix(in srgb,var(--me) 14%,var(--cx));border-color:var(--ln);color:var(--gz)}
+:where(:root[data-marca]) .seu b{color:var(--gz)}
+:where(:root[data-marca]) .pct .rg,:where(:root[data-marca]) .anda,:where(:root[data-marca]) .ig li,:where(:root[data-marca]) .vem,:where(:root[data-marca]) #man div,:where(:root[data-marca]) :is(#gch,#mch) .g,:where(:root[data-marca]) .vis .abas button,:where(:root[data-marca]) .volta,:where(:root[data-marca]) .pd,:where(:root[data-marca]) .idea{border-color:var(--ln)}
+:where(:root[data-marca]) .idea,:where(:root[data-marca]) .volta,:where(:root[data-marca]) .pd{background:var(--cx)}
+:where(:root[data-marca]) :is(#gch,#mch) .g{background:var(--cx);color:var(--gz)}
+:where(:root[data-marca]) .cp:has(#v-gerar:not([hidden])){background:radial-gradient(70% 460px at 50% 0,color-mix(in srgb,var(--me) 28%,transparent),transparent 70%) no-repeat}
+:where(:root[data-marca]) :is(#gfo,#mfo){background:linear-gradient(var(--cx),var(--cx)) padding-box,var(--g) border-box;box-shadow:0 10px 40px #0002}
+:where(:root[data-marca]) .top{background:color-mix(in srgb,var(--cx) 78%,transparent);border-bottom:3px solid transparent;border-image:var(--g) 1}
+:where(:root[data-marca]) .sl{background:linear-gradient(180deg,var(--bg),var(--f2) 40%,var(--s3) calc(100% - 270px))}
+:where(:root[data-marca]) .sl .fig{border-bottom:0;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+:where(:root[data-marca]) .sl .fig:after{display:none}
+:where(:root[data-marca]) .sl .c>.ac{background:none}
+:where(:root[data-marca]) .sl.lon .c>.ac{background-color:var(--s3);box-shadow:0 104px 0 var(--s3)}
+:where(:root[data-marca]) .sl .quem,:where(:root[data-marca]) .cg,:where(:root[data-marca]) .lk,:where(:root[data-marca]) .foi{color:var(--me)}
+:where(:root[data-marca]) .desceu .fdt{background:linear-gradient(var(--bg) 72%,transparent)}
+:where(:root[data-marca]) .anda,:where(:root[data-marca]) .fdt .anda{background:var(--cx);color:var(--gz);border-color:var(--ln)}
+@media(max-width:760px){:where(:root[data-marca]) .top nav{background:color-mix(in srgb,var(--cx) 90%,transparent);border-color:var(--ln)}
+:where(:root[data-marca]) .top nav button[aria-current=page]{background:color-mix(in srgb,var(--me) 20%,transparent);color:var(--gz)}
+}
+#apar{position:fixed;z-index:20;right:12px;top:var(--apy,64px);width:min(300px,calc(100vw - 24px));box-sizing:border-box;padding:14px;border-radius:16px;background:var(--cx);border:1px solid var(--ln);box-shadow:0 18px 50px #0006;color:var(--ap)}
+#apar b{display:block;font:700 15px var(--d);color:var(--gz);margin-bottom:8px}#apar .fx{display:flex;flex-wrap:wrap;gap:6px}#apar .fx+b,#apar .mm+b{margin-top:14px}
+#apar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;border:1.5px solid var(--ln);color:var(--gz);font:700 14px var(--d)}
+#apar button[aria-pressed=true]{border-color:var(--me);box-shadow:inset 0 0 0 1px var(--me)}#apar button:focus-visible,#apar input:focus-visible{outline:2px solid var(--gz);outline-offset:2px}
+#apar .mm{margin-top:14px}#apar .mm .nota{margin:0 0 8px}#apar .cor{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px}#apar .cor span{flex:1}#apar input{width:52px;height:40px;padding:2px;border:1px solid var(--ln);border-radius:10px;background:none;cursor:pointer}
+#apar .ex{width:44px;padding:0}
+</style></head><body>
 <div class="av"><p id="faixa"></p><div><button type="button" id="atu">Atualizar</button></div></div>
-<div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button><button type="button" id="btut" aria-label="Ver o tutorial"><b>?</b><span>Tutorial</span></button></div>
+<div class="top"><img src="torre.svg" alt=""><b>Central do corretor</b><nav aria-label="Telas"><button type="button" data-v="hoje" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Hoje</span></button><button type="button" data-v="jorn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 5h13l-3 4 3 4H5"/></svg><span>Jornadas</span></button><button type="button" data-v="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span>Automático</span></button><button type="button" data-v="placar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Placar</span></button><button type="button" data-v="equipe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.300 3.300 0 010 6.300M18.500 14.500c2 .9 3 2.800 3 5.500"/></svg><span>Equipe</span></button></nav><button type="button" data-v="gerar" id="bger"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.7 7.3L20 10l-7.300 2.7L10 20l-2.700-7.300L0 10l7.300-2.700z"/></svg><span>Gerar clientes</span></button><button type="button" id="btema" aria-label="Aparência" title="Aparência" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" style="fill:currentColor"/></svg></button><button type="button" id="btut" aria-label="Ver o tutorial"><b>?</b><span>Tutorial</span></button></div>
 <button type="button" id="fala" data-v="gm">Falar com o GM</button>
 <button type="button" id="avE" hidden></button>
 <main class="cp"><button type="button" class="anda" id="anda" hidden></button><div id="v-hoje">
@@ -1539,6 +1675,56 @@ const FORA='.duas,.leu,.top nav,#bger,#btut,#fala,#atu,#tst';
 function fora(x){$('v-hoje').dataset.fora=1;vai('hoje');hoje();$('oi').textContent=x;for(const n of document.querySelectorAll(FORA))n.hidden=true;$('ronda').textContent='';$('guia').hidden=true}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vai(b.dataset.v));$('atu').onclick=atualiza;
 addEventListener('focus',()=>{if(ultima&&Date.now()-ultima>3e5)atualiza()});
+/* aparência: escuro (padrão), claro ou as cores da marca em degradê */
+{const R=document.documentElement,B=document.getElementById('btema'),VARS=['--bg','--f2','--cx','--ln','--me','--gz','--ap','--cz','--g','--gt','--fundo','--s3','--sobre'];
+const le=k=>{try{return localStorage.getItem(k)}catch(e){return null}},poe=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let tema=le('central-tema')||'escuro',cores=['#0E2A47','#1F7A8C','#C8A24A'],fundo=le('central-marca-fundo')||'auto';
+try{const c=JSON.parse(le('central-marca'));if(c&&c.length&&c.every(x=>/^#[0-9a-f]{6}$/i.test(x)))cores=c.slice(0,3)}catch(e){}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),mix=(a,b,t)=>hex(rgb(a).map((v,i)=>v+(rgb(b)[i]-v)*t));
+const lum=h=>rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ct=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+/* mistura a cor com o alvo só o quanto precisa para passar no teste */
+const ate=(c,alvo,ok)=>{for(let t=0;t<=1.001;t+=.04){const m=mix(c,alvo,Math.min(t,1));if(ok(m))return m}return alvo};
+function paleta(){
+  const claro=fundo==='auto'?cores.reduce((a,c)=>a+lum(c),0)/cores.length>.3:fundo==='claro',tres=[cores[0],cores[1]||cores[0],cores[2]||cores[1]||cores[0]];
+  const S=tres.map(c=>claro?ate(c,'#ffffff',m=>lum(m)>=.7):ate(c,'#000000',m=>lum(m)<=.04)),bg=S[0],cx=claro?'#ffffff':mix(S[1],'#ffffff',.05);
+  const viva=[...cores].sort((a,b)=>(Math.max(...rgb(b))-Math.min(...rgb(b)))-(Math.max(...rgb(a))-Math.min(...rgb(a))))[0];
+  const me=ate(viva,claro?'#000000':'#ffffff',m=>[...S,cx,mix(cx,m,.14)].every(f=>ct(m,f)>=4.6));
+  const min=(t,L)=>Math.min(...L.map(c=>ct(t,c))),gt=min('#ffffff',cores)>=min('#0b0e10',cores)?'#ffffff':'#0b0e10';
+  const bt=cores.map(c=>ate(c,gt==='#ffffff'?'#000000':'#ffffff',m=>ct(gt,m)>=4.6));
+  return{claro,v:{'--bg':bg,'--f2':claro?mix(S[1],'#ffffff',.5):mix(S[1],'#ffffff',.04),'--cx':cx,'--ln':claro?mix(S[1],'#000000',.12):mix(S[1],'#ffffff',.17),'--me':me,
+   '--gz':claro?'#0f1416':'#f2f5f6','--ap':claro?'#2e383c':'#d3dade','--cz':claro?'#465257':'#b4bec2','--g':`linear-gradient(110deg,${bt.length>1?bt.join(','):bt[0]+','+bt[0]})`,'--gt':gt,
+   '--fundo':`linear-gradient(165deg,${S[0]},${S[1]} 55%,${S[2]})`,'--s3':S[2],'--sobre':claro?'#ffffff':'#0b0e10'}}}
+function aplica(){
+  VARS.forEach(k=>R.style.removeProperty(k));delete R.dataset.marca;delete R.dataset.tema;
+  if(tema==='claro')R.dataset.tema='claro';
+  if(tema==='marca'){const p=paleta();R.dataset.marca='1';if(p.claro)R.dataset.tema='claro';for(const k in p.v)R.style.setProperty(k,p.v[k])}}
+/* cores da marca: a skill grava em preferencias/marca (campo marca); o que ele muda aqui fica no campo tela */
+const vale=c=>Array.isArray(c)&&c.length&&c.length<=3&&c.every(x=>/^#[0-9a-f]{6}$/i.test(x))?c:null;
+let daMarca=vale((()=>{try{return JSON.parse(le('central-marca-minha'))}catch(e){return null}})()),mexeu=!!le('central-marca-mexeu'),espera=0;
+const doc=async()=>{const b=banco||await claude.use('db');return b&&b.collection('preferencias').doc('marca')};
+const local=()=>{poe('central-tema',tema);poe('central-marca',JSON.stringify(cores));poe('central-marca-fundo',fundo);poe('central-marca-minha',JSON.stringify(daMarca));poe('central-marca-mexeu',mexeu?'1':'')};
+const guarda=()=>{local();clearTimeout(espera);espera=setTimeout(async()=>{try{const d=await doc();if(!d)return;const s=await d.get(),a=s&&s.exists?s.data():{};await d.set({...a,...(vale(a.marca)||!daMarca?{}:{marca:daMarca}),tela:mexeu?cores:null,fundo,em:Date.now()})}catch(e){}},800)};
+const troca=c=>{cores=[...c];mexeu=true};
+(async()=>{try{const d=await doc(),s=d&&await d.get();if(!s||!s.exists)return;const x=s.data();daMarca=vale(x.marca);const t=vale(x.tela);mexeu=!!t;
+  if(t||daMarca)cores=[...(t||daMarca)];if(['auto','claro','escuro'].includes(x.fundo))fundo=x.fundo;local();aplica();desenha()}catch(e){}})();
+const no=(t,p,...f)=>{const e=Object.assign(document.createElement(t),p);e.append(...f);return e};
+const bot=(x,on,f,p={})=>{const e=no('button',{type:'button',textContent:x,onclick:f,...p});if(on!==null)e.setAttribute('aria-pressed',on);return e};
+const muda=f=>()=>{f();aplica();guarda();desenha()};
+function desenha(){const P=document.getElementById('apar');if(!P)return;const foco=[...P.querySelectorAll('button,input')].indexOf(document.activeElement);
+  P.replaceChildren(no('b',{textContent:'Aparência'}),no('div',{className:'fx'},...[['escuro','Escuro'],['claro','Claro'],['marca','Minha marca']].map(([k,n])=>bot(n,tema===k,muda(()=>tema=k)))));
+  if(tema==='marca'){
+    const aviso=no('p',{className:'nota',textContent:daMarca?(mexeu?'Você mudou as cores aqui.':'Estas são as cores da sua marca.'):'Ainda não achei as cores da sua marca. Escolha as cores aqui.'});
+    const linhas=cores.map((c,i)=>no('div',{className:'cor'},no('span',{textContent:'Cor '+(i+1)}),cores.length>1?bot('Tirar',null,muda(()=>troca(cores.filter((_,j)=>j!==i)))):'',
+      no('input',{type:'color',value:c,ariaLabel:'Cor '+(i+1),oninput:e=>{cores[i]=e.target.value;mexeu=true;aplica();guarda()},onchange:()=>desenha()})));
+    P.append(no('div',{className:'mm'},aviso,...linhas,cores.length<3?bot('Adicionar cor',null,muda(()=>troca([...cores,cores[cores.length-1]]))):''),
+      no('b',{textContent:'Fundo'}),no('div',{className:'fx'},...[['auto','Conforme as cores'],['claro','Claro'],['escuro','Escuro']].map(([k,n])=>bot(n,fundo===k,muda(()=>fundo=k)))),
+      ...(daMarca?(mexeu?[no('div',{className:'fx',style:'margin-top:14px'},bot('Voltar às cores da minha marca',null,muda(()=>{cores=[...daMarca];mexeu=false})))]:[]):[no('b',{textContent:'Exemplos de cores'}),no('div',{className:'fx'},...[['#0E2A47','#1F7A8C','#C8A24A'],['#5B1A2E','#B23A48','#E8A87C'],['#111111','#5A4A1F','#D4AF37'],['#F2B705','#F26A1B','#D7263D']].map((c,i)=>
+        bot('',null,muda(()=>troca(c)),{className:'ex',ariaLabel:'Exemplo '+(i+1),style:`background:linear-gradient(110deg,${c})`})))]))}
+  if(foco>=0)P.querySelectorAll('button,input')[foco]?.focus()}
+function fecha(){document.getElementById('apar')?.remove();B.setAttribute('aria-expanded','false')}
+B.onclick=()=>{if(document.getElementById('apar'))return fecha();const P=no('div',{id:'apar',role:'dialog',ariaLabel:'Aparência'});P.style.setProperty('--apy',B.getBoundingClientRect().bottom+8+'px');document.body.append(P);B.setAttribute('aria-expanded','true');desenha()};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#apar,#btema'))fecha()});addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+aplica()}
 /* tutorial: abre sozinho uma vez e depois fica no botão "?" */
 const PASSOS=[
  [()=>{const c=$('fd').getClientRects().length;return c?$('fdr').querySelector('.ac')||$('fdr'):$('lista').firstElementChild||$('lista')},'Aqui fica o trabalho para você aprovar','A sua equipe de IA prepara o trabalho. Você lê e toca no botão para aprovar.'],
